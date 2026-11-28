@@ -57,9 +57,9 @@ Frames a **60 fps**. Distancias en **unidades de Unity** (1 u = 64 px).
 | Saltar | 3 (subir / punto alto / caer) |
 | Ligero | 4 |
 | Fuerte | 6 |
-| Bloquear | 1–2 |
+| Bloquear | 1–2 · **Pose estándar para todos:** antebrazos cruzados frente a la cara, cabeza agachada, rodillas flexionadas (ver Leo). Con arma: un brazo cubre la cara o el arma sirve de escudo |
 | Recibir golpe | 2 |
-| KO | 4 |
+| KO | 4 · **Estándar para todos:** golpe que echa la cabeza atrás → cae de espaldas → rebota en el piso → queda acostado boca arriba (ver Leo) |
 | Especial | 4–6 |
 | Super | 6–8 + efecto |
 | Victoria | 2–4 (opcional) |
