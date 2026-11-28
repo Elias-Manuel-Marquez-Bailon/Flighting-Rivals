@@ -41,14 +41,15 @@
 Ninguno. La Embestida es un `Attacking` que mueve al personaje con velocidad fija mientras dura la ventana activa.
 
 ## 6. Animaciones (además de las comunes)
+- **Idle:** postura de guardia dando tragos a la Chela Brava (sube la botella, bebe, la baja; bucle).
 - Botellazo (F).
 - Invocar la moto, subirse, avanzar (bucle de 2–3 frames) y bajarse.
 - **Moto como sprite aparte** (objeto de PixelLab, vista lateral, 2 frames de ruedas girando + humo del escape).
-- Super: trago + encendedor + llamarada (efecto de fuego aparte, reutilizable) + pasada en moto.
+- Super: trago + encendedor + llamarada (efecto de fuego aparte, reutilizable: chorro de fuego cuya punta toma forma de **calavera en llamas** con ojos brillantes) + pasada en moto.
 - Burla y victoria brindando con la Chela Brava.
 
 ## 7. Visión final (después del prototipo)
 - Aliento de fuego como especial propio (proyectil corto) si se decide darle 2 especiales.
 - Arrancón: cargar la moto manteniendo E para avanzar más lejos.
-- Lanzar la botella como proyectil.
+- Lanzar un **barril de cerveza** como proyectil (ataque a distancia). El sprite del barril se prepara desde ya (objeto aparte, sin logos reales; el giro lo hace Unity).
 - Super con cinemática completa (encender la moto, acelerar, salto con rampa).
