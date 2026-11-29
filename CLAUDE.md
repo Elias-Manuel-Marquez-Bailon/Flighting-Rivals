@@ -11,6 +11,15 @@ The imported `AGENTS.md` above covers stack, layout, conventions and gotchas. Th
 - `Docs/PROJECT_MASTER.md` is the scope source of truth: §11 lists the *proposed* script names/responsibilities (`FighterController`, `FighterInput`, `Health`, `CombatResolver`, `CPUController`, `RoundManager`, `CombatHUD`, ...), §12 the fighter state machine (start with Idle/Moving/Attacking/Hitstun/KO), §13 combat rules, §18 the phase plan (Phases 2–6 done; Phase 7 = Android/touch is next). Work one phase at a time.
 - Code should stay simple and readable for someone learning Unity — no enterprise patterns, no third-party packages without justification.
 
+## Música con derechos de autor (solo demo en clase)
+- El juego **no se publicará**; solo se presenta en clase, así que se permite usar canciones con copyright **localmente**.
+- **Nunca subirlas a git/GitHub** (subirlas = distribuirlas). Guardarlas en `Assets/_Project/Audio/Musica_Local/` y agregar esa carpeta (con su `.meta`) al `.gitignore` antes de usarla. Compartirlas con el equipo por Drive/USB.
+- Registrar en `Docs/ASSET_SOURCES.md` qué canciones se usan, marcadas como "solo demo en clase, no distribuible".
+- No subir videos del juego con esas canciones a YouTube/redes (bloqueo de audio). Alternativa sin derechos: música/SFX generados con PixelLab.
+
+## Arte con PixelLab (retomar aquí)
+- Al retomar el trabajo de sprites/arte, leer primero `Docs/Ideas_Sprites_y_Jefe.md`: resultados de la prueba de PixelLab, presupuesto, prompts para Gemini, poses por personaje, ficha del jefe final «El Sinodal» y siguientes pasos.
+
 ## Running / validating
 There is no CLI build or lint step; work happens in the Unity Editor (6000.6.0f1). No asmdefs exist, so scripts compile into `Assembly-CSharp` / `Assembly-CSharp-Editor`.
 
