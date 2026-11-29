@@ -49,3 +49,10 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Secretos locales (API keys)
+.env
+.env.*
+
+# Fotos reales de la universidad (pueden tener personas): solo locales, no subir
+Fotos_Escenarios/
