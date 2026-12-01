@@ -14,5 +14,11 @@ namespace FightingRivals.Data
 
         [Tooltip("Segundos entre el K.O. (o fin del tiempo) y la pantalla de resultado.")]
         public float resultDelay = 1.5f;
+
+        [Tooltip("Rondas que hay que ganar para llevarse la pelea (2 = al mejor de 3).")]
+        public int roundsToWin = 2;
+
+        [Tooltip("Máximo de rondas; si se llega aquí (por empates) gana quien lleve más rondas.")]
+        public int maxRounds = 3;
     }
 }

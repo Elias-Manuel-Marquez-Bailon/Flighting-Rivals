@@ -149,6 +149,21 @@ namespace FightingRivals.Characters
             }
         }
 
+        // RoundManager lo usa al empezar una nueva ronda: vida llena, de pie y en su posición inicial.
+        public void ResetForNewRound(Vector3 startPosition)
+        {
+            Attack.CancelAttack();
+            moveInput = 0f;
+            blockHeld = false;
+            stunTimer = 0f;
+            State = FighterState.Idle;
+            body.linearVelocity = Vector2.zero;
+            body.position = startPosition;
+            transform.position = startPosition;
+            Health.Initialize(stats != null ? stats.maxHealth : 1000);
+            FaceOpponent();
+        }
+
         public bool CanAct()
         {
             if (!ControlEnabled)

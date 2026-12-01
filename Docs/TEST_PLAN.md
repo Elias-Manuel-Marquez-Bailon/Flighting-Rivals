@@ -93,6 +93,15 @@ Pausa y opciones
 -   [ ] En Opciones, los sliders de Música y Efectos se guardan al volver a
     entrar al juego (se escuchan cuando haya audio asignado).
 
+## Pelea al mejor de 3 rondas
+
+- [ ] Al empezar se muestra "RONDA 1" y luego "¡PELEA!"; nadie se mueve hasta "¡PELEA!".
+- [ ] Al ganar una ronda (K.O. o tiempo), ambos vuelven a su posición inicial con la vida llena y empieza "RONDA 2".
+- [ ] Ganar 2 rondas termina la pelea: aparece GANASTE o PERDISTE.
+- [ ] Con 1-1 la tercera ronda dice "RONDA FINAL".
+- [ ] Una ronda empatada no suma; al terminar la ronda 3 gana quien lleve más rondas (con las mismas rondas: EMPATE).
+- [ ] El luchador que quedó en K.O. se levanta (anima Idle) al empezar la siguiente ronda.
+
 ## Fase 7 --- Android (pendiente)
 
 Se añadirá cuando existan controles táctiles y una build de Android.

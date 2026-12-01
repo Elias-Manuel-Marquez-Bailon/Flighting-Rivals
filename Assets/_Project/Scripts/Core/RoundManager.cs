@@ -5,14 +5,17 @@ using UnityEngine;
 
 namespace FightingRivals.Core
 {
-    // Controla el round: cuenta regresiva, detecta K.O. o fin del tiempo
-    // y muestra el resultado. Va en el objeto GameSystems de FightScene.
+    // Controla la pelea al mejor de 3 rondas: cuenta regresiva, detecta K.O. o fin
+    // del tiempo, suma rondas ganadas y muestra el resultado final.
+    // Va en el objeto GameSystems de FightScene.
     //
-    // El round pasa por estas fases:
-    //   Intro    -> se muestra "¡PELEA!" y nadie se puede mover.
+    // Cada ronda pasa por estas fases:
+    //   Intro    -> se muestra "RONDA N" y luego "¡PELEA!"; nadie se puede mover.
     //   Fighting -> corre el tiempo y se pelea.
-    //   Ending   -> se muestra "K.O." o "¡TIEMPO!" unos segundos.
-    //   Finished -> se muestra la pantalla de resultado.
+    //   Ending   -> se muestra "K.O." o "¡TIEMPO!" unos segundos. Si nadie ha
+    //               ganado las rondas necesarias, empieza la siguiente ronda.
+    //   Finished -> se muestra la pantalla de resultado de la pelea.
+    // Una ronda empatada no le suma a nadie.
     public class RoundManager : MonoBehaviour
     {
         private enum RoundPhase
@@ -39,11 +42,16 @@ namespace FightingRivals.Core
         public bool IsFighting => phase == RoundPhase.Fighting;
         public bool IsRoundOver => phase == RoundPhase.Ending || phase == RoundPhase.Finished;
         public float TimeLeft { get; private set; }
+        public int CurrentRound { get; private set; } = 1;
+        public int PlayerRoundWins { get; private set; }
+        public int CpuRoundWins { get; private set; }
 
         private RoundPhase phase = RoundPhase.Intro;
         private RoundResult result;
         private float phaseTimer;
         private bool knockoutPending;
+        private Vector3 playerStartPosition;
+        private Vector3 cpuStartPosition;
 
         private void Start()
         {
@@ -56,6 +64,9 @@ namespace FightingRivals.Core
 
             player.Health.Died += OnFighterDied;
             cpu.Health.Died += OnFighterDied;
+
+            playerStartPosition = player.transform.position;
+            cpuStartPosition = cpu.transform.position;
 
             TimeLeft = settings.roundTime;
             UpdateTimerDisplay();
@@ -81,6 +92,12 @@ namespace FightingRivals.Core
             {
                 case RoundPhase.Intro:
                     phaseTimer -= Time.deltaTime;
+                    // La primera mitad dice "RONDA N", la segunda "¡PELEA!".
+                    if (phaseTimer <= settings.introDuration * 0.5f)
+                    {
+                        ShowMessage("¡PELEA!");
+                    }
+
                     if (phaseTimer <= 0f)
                     {
                         StartFighting();
@@ -100,7 +117,14 @@ namespace FightingRivals.Core
                     phaseTimer -= Time.deltaTime;
                     if (phaseTimer <= 0f)
                     {
-                        ShowResult();
+                        if (IsMatchOver())
+                        {
+                            ShowResult();
+                        }
+                        else
+                        {
+                            StartNextRound();
+                        }
                     }
                     break;
             }
@@ -123,9 +147,36 @@ namespace FightingRivals.Core
         private void StartIntro()
         {
             phase = RoundPhase.Intro;
-            phaseTimer = settings.introDuration;
+            // El intro dura el doble para que se lean "RONDA N" y "¡PELEA!".
+            phaseTimer = settings.introDuration * 2f;
             SetFightersControl(false);
-            ShowMessage("¡PELEA!");
+            ShowMessage(IsFinalRound() ? "RONDA FINAL" : "RONDA " + CurrentRound);
+        }
+
+        private void StartNextRound()
+        {
+            CurrentRound++;
+            knockoutPending = false;
+            player.ResetForNewRound(playerStartPosition);
+            cpu.ResetForNewRound(cpuStartPosition);
+            TimeLeft = settings.roundTime;
+            UpdateTimerDisplay();
+            StartIntro();
+        }
+
+        // Es la última ronda posible, o ambos están a una ronda de ganar.
+        private bool IsFinalRound()
+        {
+            var lastWin = settings.roundsToWin - 1;
+            return CurrentRound >= settings.maxRounds ||
+                   (lastWin > 0 && PlayerRoundWins == lastWin && CpuRoundWins == lastWin);
+        }
+
+        private bool IsMatchOver()
+        {
+            return PlayerRoundWins >= settings.roundsToWin ||
+                   CpuRoundWins >= settings.roundsToWin ||
+                   CurrentRound >= settings.maxRounds;
         }
 
         private void StartFighting()
@@ -141,7 +192,17 @@ namespace FightingRivals.Core
             phaseTimer = settings.resultDelay;
             SetFightersControl(false);
 
+            knockoutPending = false;
             result = GetResult();
+
+            if (result == RoundResult.PlayerWins)
+            {
+                PlayerRoundWins++;
+            }
+            else if (result == RoundResult.CpuWins)
+            {
+                CpuRoundWins++;
+            }
 
             if (timeUp)
             {
@@ -182,7 +243,18 @@ namespace FightingRivals.Core
                 return;
             }
 
-            switch (result)
+            // El resultado de la pelea depende de las rondas ganadas, no de la última ronda.
+            var matchResult = RoundResult.Draw;
+            if (PlayerRoundWins > CpuRoundWins)
+            {
+                matchResult = RoundResult.PlayerWins;
+            }
+            else if (CpuRoundWins > PlayerRoundWins)
+            {
+                matchResult = RoundResult.CpuWins;
+            }
+
+            switch (matchResult)
             {
                 case RoundResult.PlayerWins:
                     resultPanel.ShowVictory();
