@@ -118,8 +118,11 @@ namespace FightingRivals.EditorTools
 
             var lightData = AssetDatabase.LoadAssetAtPath<AttackData>(LightAttackPath);
             var heavyData = AssetDatabase.LoadAssetAtPath<AttackData>(HeavyAttackPath);
-            var lightDuration = lightData != null ? lightData.TotalDuration : 0.4f;
-            var heavyDuration = heavyData != null ? heavyData.TotalDuration : 0.7f;
+            // La animación del ataque dura solo el arranque + golpe + un poco de recuperación;
+            // el resto de la recuperación se queda en el último cuadro. Así se ve más rápida
+            // sin cambiar los tiempos del combate (AttackData).
+            var lightDuration = lightData != null ? GetAnimationDuration(lightData) : 0.26f;
+            var heavyDuration = heavyData != null ? GetAnimationDuration(heavyData) : 0.5f;
 
             // Clips: carpeta, ¿se repite?, cuadros por segundo (o duración total para ataques).
             var idle = BuildClip(root, "Idle", outFolder, true, 6f);
@@ -189,6 +192,14 @@ namespace FightingRivals.EditorTools
             transition.hasExitTime = false;
             transition.duration = 0f;
             transition.canTransitionToSelf = true;
+        }
+
+        // Fracción de la recuperación que todavía se anima (0 = el clip acaba justo al terminar el golpe).
+        private const float AnimatedRecoveryFraction = 0.4f;
+
+        private static float GetAnimationDuration(AttackData attack)
+        {
+            return attack.startup + attack.active + attack.recovery * AnimatedRecoveryFraction;
         }
 
         private static AnimationClip BuildClipWithDuration(string root, string folder, string outFolder, float duration)
