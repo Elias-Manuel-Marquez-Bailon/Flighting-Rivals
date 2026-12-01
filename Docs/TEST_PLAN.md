@@ -102,6 +102,13 @@ Pausa y opciones
 - [ ] Una ronda empatada no suma; al terminar la ronda 3 gana quien lleve más rondas (con las mismas rondas: EMPATE).
 - [ ] El luchador que quedó en K.O. se levanta (anima Idle) al empezar la siguiente ronda.
 
+## Personaje elegido en la pelea
+
+- [ ] `Fighting Rivals > Sprites en combate...` → "Generar los 6 personajes" crea `Data/Characters/<Nombre>.asset` y `CharacterRoster.asset` sin errores.
+- [ ] "Probar pelea" con cualquier combinación (p. ej. Pedro vs Oscar) abre FightScene y cada lado muestra el personaje elegido, del mismo tamaño y con los pies en el suelo.
+- [ ] Caminar, saltar, atacar ligero/pesado, bloquear, recibir golpe y K.O. usan las animaciones del personaje elegido.
+- [ ] Entrar a Play normal (sin "Probar pelea", tras reiniciar Unity) usa los personajes de los prefabs.
+
 ## Fase 7 --- Android (pendiente)
 
 Se añadirá cuando existan controles táctiles y una build de Android.

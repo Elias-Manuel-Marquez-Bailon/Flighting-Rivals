@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d1d9948743df84fb0e5e0d7f7d5b04, type: 3}
+  m_Name: Alex
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.CharacterData
+  displayName: Alex
+  animator: {fileID: 9100000, guid: 71306341c0b0d384d97f3481e92c4baf, type: 2}
+  visualScale: 3.3043478
+  idleSprite: {fileID: 21300000, guid: c86824b5d59374c4a8a3e04c749a0e94, type: 3}

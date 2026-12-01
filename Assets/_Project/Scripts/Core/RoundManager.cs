@@ -53,6 +53,27 @@ namespace FightingRivals.Core
         private Vector3 playerStartPosition;
         private Vector3 cpuStartPosition;
 
+        // Antes de que empiece todo, se pone a cada luchador el personaje elegido en la selección.
+        private void Awake()
+        {
+            ApplyChosenCharacter(player, MatchSetup.PlayerCharacter);
+            ApplyChosenCharacter(cpu, MatchSetup.CpuCharacter);
+        }
+
+        private static void ApplyChosenCharacter(FighterController fighter, CharacterData character)
+        {
+            if (fighter == null || character == null)
+            {
+                return;
+            }
+
+            var visual = fighter.GetComponentInChildren<FighterVisual>(true);
+            if (visual != null)
+            {
+                visual.ApplyCharacter(character);
+            }
+        }
+
         private void Start()
         {
             if (settings == null || player == null || cpu == null)

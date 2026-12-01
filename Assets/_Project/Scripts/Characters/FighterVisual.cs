@@ -54,6 +54,49 @@ namespace FightingRivals.Characters
                 animator = GetComponent<Animator>();
             }
 
+            CacheAnimatorParameters();
+        }
+
+        // Cambia el aspecto del luchador por el personaje elegido (lo llama RoundManager al cargar la pelea).
+        public void ApplyCharacter(CharacterData character)
+        {
+            if (character == null || character.animator == null)
+            {
+                return;
+            }
+
+            // Puede llamarse antes que Awake, por eso se buscan aquí los componentes.
+            if (spriteRenderer == null)
+            {
+                spriteRenderer = GetComponent<SpriteRenderer>();
+            }
+
+            if (animator == null)
+            {
+                animator = GetComponent<Animator>();
+            }
+
+            if (animator == null)
+            {
+                animator = gameObject.AddComponent<Animator>();
+            }
+
+            animator.runtimeAnimatorController = character.animator;
+            transform.localScale = new Vector3(character.visualScale, character.visualScale, 1f);
+            if (character.idleSprite != null)
+            {
+                spriteRenderer.sprite = character.idleSprite;
+            }
+
+            spriteRenderer.color = Color.white;
+            baseColor = Color.white;
+            usePlaceholderEffects = false;
+            CacheAnimatorParameters();
+        }
+
+        private void CacheAnimatorParameters()
+        {
+            animatorParameters.Clear();
             if (animator != null && animator.runtimeAnimatorController != null)
             {
                 foreach (var parameter in animator.parameters)

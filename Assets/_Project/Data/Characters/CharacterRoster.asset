@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c914259dd408ff4990cc218b0cd9851, type: 3}
+  m_Name: CharacterRoster
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.CharacterRoster
+  characters:
+  - {fileID: 11400000, guid: d3226af3dc9cfbc4a8b5a1fcb200971a, type: 2}
+  - {fileID: 11400000, guid: cf15685e674606d49bcf26099f88602c, type: 2}
+  - {fileID: 11400000, guid: b9854008de3df1843832a5486590d6b4, type: 2}
+  - {fileID: 11400000, guid: 494469371d87e674e92880bc72f5bb0e, type: 2}
+  - {fileID: 11400000, guid: 8f070c799e7cd9c48994c002722abe5f, type: 2}
+  - {fileID: 11400000, guid: 0c54610e59c34fd48bf2dcd9ff9d0211, type: 2}
