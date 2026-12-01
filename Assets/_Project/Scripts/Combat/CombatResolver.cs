@@ -5,18 +5,25 @@ namespace FightingRivals.Combat
 {
     // ÚNICO lugar donde se decide qué pasa cuando un golpe conecta:
     // ¿lo bloqueó? ¿cuánto daño recibe? Ningún otro script aplica daño.
+    public enum HitResult
+    {
+        None,
+        Hit,
+        Blocked
+    }
+
     public static class CombatResolver
     {
-        public static void ResolveHit(FighterController attacker, FighterController defender, AttackData attack)
+        public static HitResult ResolveHit(FighterController attacker, FighterController defender, AttackData attack)
         {
             if (attacker == null || defender == null || attack == null)
             {
-                return;
+                return HitResult.None;
             }
 
             if (defender.State == FighterState.KO)
             {
-                return;
+                return HitResult.None;
             }
 
             var attackerX = attacker.Body.position.x;
@@ -26,11 +33,12 @@ namespace FightingRivals.Combat
             if (defender.IsBlockingAgainst(attackerX))
             {
                 defender.ReceiveBlock(attack, pushDirection);
-                return;
+                return HitResult.Blocked;
             }
 
             defender.ReceiveHit(attack, pushDirection);
             defender.Health.TakeDamage(attack.damage);
+            return HitResult.Hit;
         }
     }
 }

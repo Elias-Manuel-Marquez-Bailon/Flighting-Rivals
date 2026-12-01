@@ -13,6 +13,9 @@ namespace FightingRivals.Combat
         public bool showDebugHitbox = true;
         public SpriteRenderer debugRenderer;
 
+        [Tooltip("Efecto que aparece donde conecta el golpe (amarillo) o el bloqueo (azul).")]
+        public HitEffectData hitEffect;
+
         public bool IsActive => attack != null;
 
         private readonly List<FighterController> alreadyHit = new List<FighterController>();
@@ -91,8 +94,27 @@ namespace FightingRivals.Combat
                 }
 
                 alreadyHit.Add(target);
-                CombatResolver.ResolveHit(owner, target, attack);
+                var result = CombatResolver.ResolveHit(owner, target, attack);
+                if (result != HitResult.None)
+                {
+                    HitEffect.Spawn(hitEffect, GetImpactPoint(target), result == HitResult.Blocked);
+                }
             }
+        }
+
+        // Punto donde se ve el impacto: el borde del rival que mira al atacante, a la altura del golpe.
+        private Vector3 GetImpactPoint(FighterController target)
+        {
+            var center = GetWorldCenter();
+            var targetBounds = GetBodyBounds(target);
+            var x = owner.FacingDirection > 0 ? targetBounds.min.x : targetBounds.max.x;
+            return new Vector3(x, center.y, 0f);
+        }
+
+        private static Bounds GetBodyBounds(FighterController target)
+        {
+            var body = target.GetComponent<Collider2D>();
+            return body != null ? body.bounds : new Bounds(target.transform.position, Vector3.one);
         }
 
         private void SetDebugVisible(bool visible)

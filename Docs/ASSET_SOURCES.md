@@ -97,3 +97,14 @@ Fecha de descarga: 27/11/2026
 Uso en el juego: Assets/_Project/Art/Characters/Oscar/
 Cambios realizados: Selección de frames, efectos no deseados eliminados con script, «Recibir golpe» armado con pose de Gemini, antebrazos del bloqueo recoloreados a biomasa, piel y tenis del super recoloreados a los tonos de la pose base, piezas del tentáculo (Biomasa/) recortadas del látigo, saturación +15 %; importados como Sprite, filtro Point, sin compresión
 ```
+
+``` text
+Nombre: Efecto de impacto (7 cuadros golpe + 7 cuadros bloqueo)
+Autor: Generado por el equipo con el VFX workbench de PixelLab (preset impact_burst ajustado; plan de pago)
+URL de origen: https://pixellab.ai
+Licencia: Términos de servicio de PixelLab; uso propio
+¿Requiere atribución?: No
+Fecha de descarga: 01/12/2026
+Uso en el juego: Assets/_Project/Art/Efectos/Impacto/
+Cambios realizados: Escalado a 96x96, cuadros vacíos del final quitados; versión de bloqueo (ImpactoBloqueo_XX) con el tono girado de naranja a azul por script; importados como Sprite, filtro Point, sin compresión
+```

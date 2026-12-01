@@ -105,8 +105,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d691e0791d5069221b527851208fad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Combat.AttackHitbox
-  showDebugHitbox: 1
+  showDebugHitbox: 0
   debugRenderer: {fileID: 2961352019194736351}
+  hitEffect: {fileID: 11400000, guid: 143881512ab194749ba73a7c92627bac, type: 2}
 --- !u!1 &3837925901668090352
 GameObject:
   m_ObjectHideFlags: 0
