@@ -16,3 +16,30 @@ MonoBehaviour:
   animator: {fileID: 9100000, guid: 71306341c0b0d384d97f3481e92c4baf, type: 2}
   visualScale: 3.3043478
   idleSprite: {fileID: 21300000, guid: c86824b5d59374c4a8a3e04c749a0e94, type: 3}
+  idleFrames:
+  - {fileID: 21300000, guid: c86824b5d59374c4a8a3e04c749a0e94, type: 3}
+  - {fileID: 21300000, guid: b1ff36e2193522745b683ee57b9ac773, type: 3}
+  - {fileID: 21300000, guid: 3755f3391d78e56479b1157418874b7e, type: 3}
+  - {fileID: 21300000, guid: ee51a4c62298c274396d1b1549e0c80c, type: 3}
+  portraitBounds:
+    serializedVersion: 2
+    x: 0.14903846
+    y: 0.14583333
+    width: 0.43269232
+    height: 0.5989583
+  abilities:
+  - name: Palma de fuego
+    type: Ataque ligero
+    icon: {fileID: 21300000, guid: 367e96b30c443a647aaec838fe30e8f3, type: 3}
+  - name: "Patada carmes\xED"
+    type: Ataque pesado
+    icon: {fileID: 21300000, guid: c5cda0d0043e8de41a9600542c3163bc, type: 3}
+  - name: Bloqueo
+    type: Bloqueo
+    icon: {fileID: 21300000, guid: 8bb29d80bec61104f9f049f7c8f85cb0, type: 3}
+  - name: "Guardia del drag\xF3n"
+    type: Especial
+    icon: {fileID: 21300000, guid: d5e3820cbd685ae44b540a4dc78b553d, type: 3}
+  - name: "Drag\xF3n carmes\xED"
+    type: "S\xFAper"
+    icon: {fileID: 21300000, guid: 42ed5b548cdf61d4c90fc8eae956a88a, type: 3}

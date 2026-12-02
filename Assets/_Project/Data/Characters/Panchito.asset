@@ -16,3 +16,30 @@ MonoBehaviour:
   animator: {fileID: 9100000, guid: aa0b9f1a0878b864a9376692f609b76e, type: 2}
   visualScale: 3.4959998
   idleSprite: {fileID: 21300000, guid: b82ed3a34bdf549409735d1a87c58206, type: 3}
+  idleFrames:
+  - {fileID: 21300000, guid: b82ed3a34bdf549409735d1a87c58206, type: 3}
+  - {fileID: 21300000, guid: c3f628b6a3f7a0e4fa9f7518323bd680, type: 3}
+  - {fileID: 21300000, guid: 46bd8769d658cb7489ccdb19d50e4523, type: 3}
+  - {fileID: 21300000, guid: 0a59512991c31364da22f950dad9f310, type: 3}
+  portraitBounds:
+    serializedVersion: 2
+    x: 0.25
+    y: 0.03846154
+    width: 0.328125
+    height: 0.625
+  abilities:
+  - name: "Pu\xF1etazo"
+    type: Ataque ligero
+    icon: {fileID: 21300000, guid: 3c67c3e15142e6b449ad6f1f8bbd3bc5, type: 3}
+  - name: Demoledor
+    type: Ataque pesado
+    icon: {fileID: 21300000, guid: 0a4ce3be53689a04cae3315f221224e5, type: 3}
+  - name: Bloqueo
+    type: Bloqueo
+    icon: {fileID: 21300000, guid: 8bb29d80bec61104f9f049f7c8f85cb0, type: 3}
+  - name: Tornado
+    type: Especial
+    icon: {fileID: 21300000, guid: 5acb2ab92111c0a4a8deed4e52a8a6bc, type: 3}
+  - name: "Demolici\xF3n"
+    type: "S\xFAper"
+    icon: {fileID: 21300000, guid: e272be5069bb368448d757fba898a05d, type: 3}

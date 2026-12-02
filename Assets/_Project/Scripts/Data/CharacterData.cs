@@ -18,5 +18,26 @@ namespace FightingRivals.Data
 
         [Tooltip("Primer cuadro de Idle (se usa en la selección y antes de que arranque el Animator).")]
         public Sprite idleSprite;
+
+        [Tooltip("Cuadros del Idle para el retrato animado de la selección.")]
+        public Sprite[] idleFrames;
+
+        [Tooltip("Parte del cuadro donde está el personaje (0 a 1, sin el espacio transparente). " +
+                 "Sirve para centrarlo y que todos se vean del mismo tamaño en la selección.")]
+        public Rect portraitBounds = new Rect(0f, 0f, 1f, 1f);
+
+        [Tooltip("Habilidades que se muestran en la selección de personaje (solo informativo).")]
+        public Ability[] abilities;
+    }
+
+    // Una habilidad para el panel "Habilidades" de la selección.
+    [System.Serializable]
+    public class Ability
+    {
+        public string name = "Habilidad";
+        [Tooltip("Tipo: Ligero, Pesado, Bloqueo, Especial...")]
+        public string type = "Ligero";
+        [Tooltip("Ícono 1:1 (opcional; si está vacío se ve un cuadro de color).")]
+        public Sprite icon;
     }
 }

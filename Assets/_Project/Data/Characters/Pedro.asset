@@ -16,3 +16,30 @@ MonoBehaviour:
   animator: {fileID: 9100000, guid: ad10f099864e2b24e860e3e719c746df, type: 2}
   visualScale: 3.3043478
   idleSprite: {fileID: 21300000, guid: 1b06dd1b3603c5d4cbf060339ac1a182, type: 3}
+  idleFrames:
+  - {fileID: 21300000, guid: 1b06dd1b3603c5d4cbf060339ac1a182, type: 3}
+  - {fileID: 21300000, guid: 111275c501804d042a195204a42bb951, type: 3}
+  - {fileID: 21300000, guid: 536496106dda138479a2dda69bc8438d, type: 3}
+  - {fileID: 21300000, guid: ab2593717d1afd84eb8a118ec84ce7f3, type: 3}
+  portraitBounds:
+    serializedVersion: 2
+    x: 0.215625
+    y: 0.03846154
+    width: 0.290625
+    height: 0.57211536
+  abilities:
+  - name: "Pu\xF1etazo"
+    type: Ataque ligero
+    icon: {fileID: 21300000, guid: 0e5932a1b931f31498a18f44fc01c771, type: 3}
+  - name: Botellazo
+    type: Ataque pesado
+    icon: {fileID: 21300000, guid: 16662869fc341364593e96e20afd383e, type: 3}
+  - name: Bloqueo
+    type: Bloqueo
+    icon: {fileID: 21300000, guid: 8bb29d80bec61104f9f049f7c8f85cb0, type: 3}
+  - name: Embestida en moto
+    type: Especial
+    icon: {fileID: 21300000, guid: ba53ebb52f84e304088473999cd518a0, type: 3}
+  - name: "Aliento de drag\xF3n"
+    type: "S\xFAper"
+    icon: {fileID: 21300000, guid: 0ce8dc089d258df4d9f268761528b462, type: 3}

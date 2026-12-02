@@ -14,10 +14,10 @@ namespace FightingRivals.UI
             ClosePanels();
         }
 
-        // JUGAR abre el mapa del campus (modo historia).
+        // JUGAR abre la selección de personaje y luego el mapa del campus (modo historia).
         public void Play()
         {
-            GetGameManager().LoadMapScene();
+            GetGameManager().LoadSelectScene();
         }
 
         public void OpenOptions()

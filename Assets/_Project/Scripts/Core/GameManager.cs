@@ -8,10 +8,16 @@ namespace FightingRivals.Core
         public const string MainMenuSceneName = "MainMenu";
         public const string FightSceneName = "FightScene";
         public const string MapSceneName = "MapScene";
+        public const string SelectSceneName = "SelectScene";
 
         public void LoadMainMenu()
         {
             LoadScene(MainMenuSceneName);
+        }
+
+        public void LoadSelectScene()
+        {
+            LoadScene(SelectSceneName);
         }
 
         public void LoadMapScene()

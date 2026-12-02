@@ -15,7 +15,7 @@ namespace FightingRivals.UI
     // siempre en el penúltimo punto. El último punto es el jefe (El Sinodal).
     // Mientras no exista El Sinodal, el último punto usa al rival del penúltimo.
     //
-    // Mientras no exista la pantalla de selección, el personaje se cambia aquí con < >.
+    // El personaje viene de la selección (MatchSetup.PlayerCharacter).
     public class CampusMapController : MonoBehaviour
     {
         [System.Serializable]
@@ -103,6 +103,12 @@ namespace FightingRivals.UI
             MatchSetup.MapNodeIndex = index;
             MatchSetup.LastStars = 0;
             GetGameManager().LoadFightScene();
+        }
+
+        // Regresa a la selección de personaje.
+        public void ChangeCharacter()
+        {
+            GetGameManager().LoadSelectScene();
         }
 
         public void ResetProgress()

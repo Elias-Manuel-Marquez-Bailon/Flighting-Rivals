@@ -16,3 +16,30 @@ MonoBehaviour:
   animator: {fileID: 9100000, guid: 59d4e6395cb7ac146a08a298bbcb8622, type: 2}
   visualScale: 3.275862
   idleSprite: {fileID: 21300000, guid: 239d77c6f0b047c497c6edb439be8715, type: 3}
+  idleFrames:
+  - {fileID: 21300000, guid: 239d77c6f0b047c497c6edb439be8715, type: 3}
+  - {fileID: 21300000, guid: 2478b21eea2f468b8f1c43def8019ae7, type: 3}
+  - {fileID: 21300000, guid: 21640faaf8a34787890e428d5d07da94, type: 3}
+  - {fileID: 21300000, guid: e7e7f60ec4a14185b6ed8d6d645df2f8, type: 3}
+  portraitBounds:
+    serializedVersion: 2
+    x: 0.1388889
+    y: 0.033653848
+    width: 0.375
+    height: 0.5576923
+  abilities:
+  - name: Zarpazo
+    type: Ataque ligero
+    icon: {fileID: 21300000, guid: 58608e5a7dca2a840b1cb67b39cf5158, type: 3}
+  - name: "L\xE1tigo de biomasa"
+    type: Ataque pesado
+    icon: {fileID: 21300000, guid: 316be5bdf4bdeee4f9c6aa035e17be2b, type: 3}
+  - name: Bloqueo
+    type: Bloqueo
+    icon: {fileID: 21300000, guid: 8bb29d80bec61104f9f049f7c8f85cb0, type: 3}
+  - name: "Tent\xE1culo atractor"
+    type: Especial
+    icon: {fileID: 21300000, guid: 973e33e215aea4448bc43de8d28f5ed7, type: 3}
+  - name: "Frenes\xED simbi\xF3tico"
+    type: "S\xFAper"
+    icon: {fileID: 21300000, guid: 994ae262428c5334687588352184927a, type: 3}

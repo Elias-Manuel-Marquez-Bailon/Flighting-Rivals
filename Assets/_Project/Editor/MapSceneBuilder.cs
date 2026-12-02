@@ -63,14 +63,11 @@ namespace FightingRivals.EditorTools
             var characterLabel = CreateText("CharacterLabel", topBar.transform, "Personaje:", 30, MutedColor, TextAnchor.MiddleRight);
             Place(characterLabel.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-520f, 0f), new Vector2(220f, 60f));
 
-            var previousButton = CreateButton("PreviousCharacterButton", topBar.transform, "<", 36);
-            Place(previousButton.GetComponent<RectTransform>(), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-430f, 0f), new Vector2(70f, 70f));
-
             var characterText = CreateText("CharacterName", topBar.transform, "Alex", 36, TextColor, TextAnchor.MiddleCenter, FontStyle.Bold);
-            Place(characterText.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-130f, 0f), new Vector2(290f, 70f));
+            Place(characterText.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-330f, 0f), new Vector2(200f, 70f));
 
-            var nextButton = CreateButton("NextCharacterButton", topBar.transform, ">", 36);
-            Place(nextButton.GetComponent<RectTransform>(), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-40f, 0f), new Vector2(70f, 70f));
+            var changeButton = CreateButton("ChangeCharacterButton", topBar.transform, "CAMBIAR", 26);
+            Place(changeButton.GetComponent<RectTransform>(), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-40f, 0f), new Vector2(260f, 70f));
 
             // Barra inferior: info del punto, volver y reiniciar progreso.
             var bottomBar = CreateImage("BottomBar", canvas.transform, PanelColor);
@@ -118,8 +115,7 @@ namespace FightingRivals.EditorTools
 
             map.nodes = nodes.ToArray();
 
-            UnityEventTools.AddPersistentListener(previousButton.onClick, map.PreviousCharacter);
-            UnityEventTools.AddPersistentListener(nextButton.onClick, map.NextCharacter);
+            UnityEventTools.AddPersistentListener(changeButton.onClick, map.ChangeCharacter);
             UnityEventTools.AddPersistentListener(backButton.onClick, map.BackToMenu);
             UnityEventTools.AddPersistentListener(resetButton.onClick, map.ResetProgress);
 
@@ -129,16 +125,23 @@ namespace FightingRivals.EditorTools
             Debug.Log("Escena del mapa construida: " + MapScenePath);
         }
 
-        // Agrega MapScene como tercera escena de Build Settings (después de MainMenu y FightScene).
+        // Build Settings en orden: MainMenu, FightScene, MapScene, SelectScene (las que existan).
         private static void EnsureMapInBuildSettings()
         {
-            var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
-            if (scenes.Exists(s => s.path == MapScenePath))
+            var scenes = new List<EditorBuildSettingsScene>
             {
-                return;
+                new EditorBuildSettingsScene(MainMenuPath, true),
+                new EditorBuildSettingsScene(FightScenePath, true)
+            };
+
+            foreach (var path in new[] { MapScenePath, SelectScenePath })
+            {
+                if (System.IO.File.Exists(path))
+                {
+                    scenes.Add(new EditorBuildSettingsScene(path, true));
+                }
             }
 
-            scenes.Add(new EditorBuildSettingsScene(MapScenePath, true));
             EditorBuildSettings.scenes = scenes.ToArray();
         }
 

@@ -16,3 +16,30 @@ MonoBehaviour:
   animator: {fileID: 9100000, guid: 2e91410fba7d43a46b38730be8c89eb8, type: 2}
   visualScale: 3.1932774
   idleSprite: {fileID: 21300000, guid: aa6d1235a09fac54dad5fe5c5d06d1cc, type: 3}
+  idleFrames:
+  - {fileID: 21300000, guid: aa6d1235a09fac54dad5fe5c5d06d1cc, type: 3}
+  - {fileID: 21300000, guid: b024f2360977b9f4ab82e661046ed88c, type: 3}
+  - {fileID: 21300000, guid: 31f913794a8008349905ac175d803b83, type: 3}
+  - {fileID: 21300000, guid: 2f7f9d108cef904418f9aa8ce80de1bc, type: 3}
+  portraitBounds:
+    serializedVersion: 2
+    x: 0.2578125
+    y: 0.14534883
+    width: 0.4375
+    height: 0.69186044
+  abilities:
+  - name: "Pu\xF1etazo"
+    type: Ataque ligero
+    icon: {fileID: 21300000, guid: 3ea26d66f8c9a514d9d6ae19e59e221d, type: 3}
+  - name: Guitarrazo
+    type: Ataque pesado
+    icon: {fileID: 21300000, guid: ee13c7b4b227a644597f92199e5aebd6, type: 3}
+  - name: Bloqueo
+    type: Bloqueo
+    icon: {fileID: 21300000, guid: 8bb29d80bec61104f9f049f7c8f85cb0, type: 3}
+  - name: "Onda ac\xFAstica"
+    type: Especial
+    icon: {fileID: 21300000, guid: 1b09ae95911262a44a2495f836793760, type: 3}
+  - name: Concierto final
+    type: "S\xFAper"
+    icon: {fileID: 21300000, guid: 412d664794ea16849b7cbb41e46325e1, type: 3}
