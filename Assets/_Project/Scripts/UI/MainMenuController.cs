@@ -14,9 +14,10 @@ namespace FightingRivals.UI
             ClosePanels();
         }
 
+        // JUGAR abre el mapa del campus (modo historia).
         public void Play()
         {
-            GetGameManager().LoadFightScene();
+            GetGameManager().LoadMapScene();
         }
 
         public void OpenOptions()

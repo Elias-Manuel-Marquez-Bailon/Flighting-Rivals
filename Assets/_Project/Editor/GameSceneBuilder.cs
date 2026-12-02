@@ -27,7 +27,7 @@ namespace FightingRivals.EditorTools
     //   - Los PREFABS y los DATOS solo se crean si no existen, así no se pierden los sprites
     //     ni los valores ajustados por el equipo. Para recrear los prefabs usa
     //     "Regenerar prefabs de luchadores".
-    public static class GameSceneBuilder
+    public static partial class GameSceneBuilder
     {
         public const string MainMenuPath = "Assets/_Project/Scenes/MainMenu.unity";
         public const string FightScenePath = "Assets/_Project/Scenes/FightScene.unity";
@@ -99,6 +99,12 @@ namespace FightingRivals.EditorTools
                 new EditorBuildSettingsScene(MainMenuPath, true),
                 new EditorBuildSettingsScene(FightScenePath, true)
             };
+
+            // Si ya existe el mapa, se conserva en Build Settings.
+            if (File.Exists(MapScenePath))
+            {
+                EnsureMapInBuildSettings();
+            }
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();

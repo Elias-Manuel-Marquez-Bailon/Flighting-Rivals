@@ -92,7 +92,40 @@ namespace FightingRivals.UI
             if (pausePanel != null)
             {
                 pausePanel.SetActive(true);
+                AddMapButton();
             }
+        }
+
+        // Si la pelea vino del mapa, se agrega "VOLVER AL MAPA" debajo de "MENÚ PRINCIPAL".
+        // Se crea copiando el botón "MenuButton" para no tener que editar la escena.
+        private void AddMapButton()
+        {
+            var menuButton = pausePanel.transform.Find("MenuButton");
+            if (!MatchSetup.IsFromMap || menuButton == null || pausePanel.transform.Find("MapButton") != null)
+            {
+                return;
+            }
+
+            var copy = Instantiate(menuButton.gameObject, pausePanel.transform);
+            copy.name = "MapButton";
+
+            var rect = copy.GetComponent<RectTransform>();
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, rect.anchoredPosition.y - 110f);
+
+            var button = copy.GetComponent<UnityEngine.UI.Button>();
+            button.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            button.onClick.AddListener(ReturnToMap);
+
+            var label = copy.GetComponentInChildren<UnityEngine.UI.Text>(true);
+            if (label != null)
+            {
+                label.text = "VOLVER AL MAPA";
+            }
+        }
+
+        public void ReturnToMap()
+        {
+            GetGameManager().LoadMapScene();
         }
 
         public void Resume()

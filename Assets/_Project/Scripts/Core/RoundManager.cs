@@ -275,6 +275,8 @@ namespace FightingRivals.Core
                 matchResult = RoundResult.CpuWins;
             }
 
+            SaveMapProgress(matchResult == RoundResult.PlayerWins);
+
             switch (matchResult)
             {
                 case RoundResult.PlayerWins:
@@ -287,6 +289,30 @@ namespace FightingRivals.Core
                     resultPanel.ShowDraw();
                     break;
             }
+        }
+
+        // Si la pelea vino del mapa, calcula y guarda las estrellas:
+        // 1 por ganar, 2 si no perdió ninguna ronda, 3 si además terminó con más de la mitad de vida.
+        private void SaveMapProgress(bool playerWon)
+        {
+            MatchSetup.LastStars = 0;
+            if (!playerWon || !MatchSetup.IsFromMap || MatchSetup.PlayerCharacter == null)
+            {
+                return;
+            }
+
+            int stars = 1;
+            if (CpuRoundWins == 0)
+            {
+                stars = 2;
+                if (player.Health.CurrentHealth * 2 > player.Health.MaxHealth)
+                {
+                    stars = 3;
+                }
+            }
+
+            MatchSetup.LastStars = stars;
+            CampaignProgress.SaveStars(MatchSetup.PlayerCharacter.displayName, MatchSetup.MapNodeIndex, stars);
         }
 
         private void SetFightersControl(bool enabled)

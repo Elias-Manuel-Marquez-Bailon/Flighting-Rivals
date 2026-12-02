@@ -38,6 +38,61 @@ namespace FightingRivals.EditorTools
         [MenuItem("Fighting Rivals/Fondos/Entrada de noche")]
         public static void InstallEntradaNoche() => Install("EntradaNoche/fondo_entrada_noche_anim_sheet.png");
 
+        public const string StagesDataPath = "Assets/_Project/Data/Stages/";
+
+        // Nombre del archivo de datos -> (nombre visible, hoja del fondo).
+        public static readonly string[,] Stages =
+        {
+            { "JardinFuente", "Jardín de la fuente", "JardinFuente/fondo_jardin_fuente_anim_sheet.png" },
+            { "Pasillo", "Pasillo", "Pasillo/fondo_pasillo_anim_sheet.png" },
+            { "Andador", "Andador", "Andador/fondo_andador_anim_sheet.png" },
+            { "Estacionamiento", "Estacionamiento", "Estacionamiento/fondo_estacionamiento_anim_sheet.png" },
+            { "Canchas", "Canchas", "Canchas/fondo_canchas_anim_sheet.png" },
+            { "EntradaNoche", "Entrada de noche", "EntradaNoche/fondo_entrada_noche_anim_sheet.png" },
+        };
+
+        // Crea (o actualiza) un StageData por escenario en Data/Stages/, para que el mapa
+        // pueda elegir el fondo de cada pelea sin tocar FightScene.
+        [MenuItem("Fighting Rivals/Fondos/Crear datos de escenarios")]
+        public static void CreateStageAssets()
+        {
+            if (!AssetDatabase.IsValidFolder("Assets/_Project/Data/Stages"))
+            {
+                AssetDatabase.CreateFolder("Assets/_Project/Data", "Stages");
+            }
+
+            for (int i = 0; i < Stages.GetLength(0); i++)
+            {
+                string path = StagesDataPath + Stages[i, 0] + ".asset";
+                Sprite[] frames = ImportSheet(FondosPath + Stages[i, 2]);
+                if (frames.Length != FrameCount)
+                {
+                    Debug.LogError("No se pudieron cortar los cuadros del fondo: " + Stages[i, 2]);
+                    continue;
+                }
+
+                var stage = AssetDatabase.LoadAssetAtPath<Data.StageData>(path);
+                if (stage == null)
+                {
+                    stage = ScriptableObject.CreateInstance<Data.StageData>();
+                    AssetDatabase.CreateAsset(stage, path);
+                }
+
+                stage.displayName = Stages[i, 1];
+                stage.frames = frames;
+                stage.framesPerSecond = 8f;
+                EditorUtility.SetDirty(stage);
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log("Datos de escenarios creados en " + StagesDataPath);
+        }
+
+        public static Data.StageData LoadStage(string fileName)
+        {
+            return AssetDatabase.LoadAssetAtPath<Data.StageData>(StagesDataPath + fileName + ".asset");
+        }
+
         private static void Install(string relativeSheetPath)
         {
             string sheetPath = FondosPath + relativeSheetPath;

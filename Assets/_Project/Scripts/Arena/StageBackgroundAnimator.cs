@@ -1,3 +1,4 @@
+using FightingRivals.Core;
 using UnityEngine;
 
 namespace FightingRivals.Arena
@@ -19,6 +20,15 @@ namespace FightingRivals.Arena
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
+
+            // Si el mapa eligió un escenario, se usa ese en lugar del que trae la escena.
+            var stage = MatchSetup.Stage;
+            if (stage != null && stage.frames != null && stage.frames.Length > 0)
+            {
+                frames = stage.frames;
+                framesPerSecond = stage.framesPerSecond;
+                spriteRenderer.sprite = frames[0];
+            }
         }
 
         private void Update()
