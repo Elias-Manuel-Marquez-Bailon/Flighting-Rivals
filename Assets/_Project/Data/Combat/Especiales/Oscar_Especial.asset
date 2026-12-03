@@ -14,23 +14,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.AttackData
   attackName: "Tent\xE1culo Atractor"
   damage: 20
+  farDamage: 0
+  fullDamageDistance: 2
   startup: 0.23333333
   active: 0.12
   recovery: 0.43333334
   hitboxOffset: {x: 4.1, y: 1.2}
   hitboxSize: {x: 3.8, y: 0.6}
-  hitstun: 0.55
+  hitstun: 0.8
   blockstun: 0.2
   knockback: 0
   kind: 0
-  cooldown: 0
+  cooldown: 3
+  charges: 1
   superCost: 0
+  hitCount: 1
+  armorHits: 0
+  destroysProjectiles: 0
+  dashDistance: 0
+  stopDashOnHit: 0
+  activeEffectFrames: []
+  activeEffectGrow: 1
+  waveFrames: []
+  auraFrames: []
+  auraScale: 1
+  hitEffectOverride: {fileID: 0}
+  impactOffset: {x: 0, y: 0}
+  invisibleDuringActive: 0
+  ghostFrames: []
+  scatterImpacts: 0
+  finalHitDamage: 0
+  finalHitEffect: {fileID: 0}
+  finalHitShake: 0
+  counterAttack: {fileID: 0}
+  teleportBehindDistance: 0
+  teleportEffect: {fileID: 0}
   pullToDistance: 1.8
+  followUpOnHit: {fileID: 11400000, guid: c25b8acb9e4732c4abff1fb2fbd9b350, type: 2}
   stretchSegment: {fileID: 21300000, guid: 1a5944018a0147bb86f8930b0d52243d, type: 3}
   stretchTip: {fileID: 21300000, guid: 4b7f77b71560496696e44338bc436a45, type: 3}
   projectileFrames: []
   projectileSpeed: 9
   projectileHeight: 0.9
   projectileFramesPerSecond: 12
+  projectileCount: 1
+  projectileSpreadAngle: 0
+  projectileSpin: 0
+  projectileWobble: 1
   swingSound: {fileID: 0}
   hitSound: {fileID: 0}

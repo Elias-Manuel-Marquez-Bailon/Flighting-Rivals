@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using FightingRivals.Combat;
 using FightingRivals.Data;
 using UnityEngine;
@@ -23,15 +24,25 @@ namespace FightingRivals.Characters
         public AttackHitbox hitbox;
 
         public event Action<AttackData> AttackStarted;
+        // Aguantó un golpe con armadura (FighterVisual parpadea en rojo).
+        public event Action ArmorAbsorbed;
 
         public AttackData CurrentAttack { get; private set; }
         public AttackPhase Phase { get; private set; } = AttackPhase.None;
         public bool IsAttacking => CurrentAttack != null;
-        public bool HasProjectile => projectile != null;
+        // ¿Le queda algún proyectil volando? (Unity pone en null los destruidos.)
+        public bool HasProjectile
+        {
+            get
+            {
+                projectiles.RemoveAll(p => p == null);
+                return projectiles.Count > 0;
+            }
+        }
 
         private FighterController fighter;
         private float timer;
-        private Projectile projectile;
+        private readonly List<Projectile> projectiles = new List<Projectile>();
         private StretchEffect stretch;
         private int armorLeft;
         private SpriteRenderer activeEffect;
@@ -43,9 +54,20 @@ namespace FightingRivals.Characters
         // La embestida ya conectó y se detuvo (súper de Alex y Panchito).
         public bool DashStopped { get; private set; }
 
+        // Remate automático pendiente (zarpazo de Oscar tras atrapar con el tentáculo).
+        private AttackData pendingFollowUp;
+        private float followUpTimer;
+        private const float FollowUpMaxWait = 0.5f;
+
         // Lo llama AttackHitbox cuando el golpe conecta (no bloqueado).
         public void OnHitConnected()
         {
+            if (CurrentAttack != null && CurrentAttack.followUpOnHit != null)
+            {
+                pendingFollowUp = CurrentAttack.followUpOnHit;
+                followUpTimer = 0f;
+            }
+
             if (CurrentAttack != null && CurrentAttack.stopDashOnHit)
             {
                 DashStopped = true;
@@ -67,6 +89,7 @@ namespace FightingRivals.Characters
             }
 
             armorLeft--;
+            ArmorAbsorbed?.Invoke();
             return true;
         }
 
@@ -83,6 +106,7 @@ namespace FightingRivals.Characters
         public void StartAttack(AttackData attack)
         {
             CurrentAttack = attack;
+            pendingFollowUp = null;
             timer = 0f;
             Phase = AttackPhase.Startup;
             armorLeft = attack.armorHits;
@@ -118,10 +142,30 @@ namespace FightingRivals.Characters
             }
 
             CurrentAttack = null;
+            pendingFollowUp = null;
             Phase = AttackPhase.None;
             RemoveStretch();
             RemoveActiveEffect();
             RemoveAura();
+        }
+
+        // Lanza el remate cuando el rival jalado ya está a su alcance (o tras una espera máxima).
+        private void UpdateFollowUp()
+        {
+            if (pendingFollowUp == null)
+            {
+                return;
+            }
+
+            followUpTimer += Time.deltaTime;
+            var rival = fighter.opponent;
+            var distance = rival != null ? Mathf.Abs(rival.Body.position.x - fighter.Body.position.x) : 0f;
+            if (distance <= pendingFollowUp.Reach - 0.2f || followUpTimer >= FollowUpMaxWait)
+            {
+                var followUp = pendingFollowUp;
+                pendingFollowUp = null;
+                fighter.StartFollowUp(followUp);
+            }
         }
 
         // Destello al desaparecer/reaparecer: el efecto propio del ataque (eléctrico en Elias)
@@ -265,11 +309,15 @@ namespace FightingRivals.Characters
         // Se usa al empezar una ronda nueva para que no quede un proyectil volando.
         public void DestroyProjectile()
         {
-            if (projectile != null)
+            foreach (var projectile in projectiles)
             {
-                Destroy(projectile.gameObject);
-                projectile = null;
+                if (projectile != null)
+                {
+                    Destroy(projectile.gameObject);
+                }
             }
+
+            projectiles.Clear();
         }
 
         private void Update()
@@ -285,6 +333,12 @@ namespace FightingRivals.Characters
             if (stretch != null)
             {
                 stretch.SetAmount(GetStretchAmount(attack));
+            }
+
+            UpdateFollowUp();
+            if (CurrentAttack != attack)
+            {
+                return; // Empezó el remate.
             }
 
             UpdateActiveEffect(attack);
@@ -312,7 +366,13 @@ namespace FightingRivals.Characters
                 else if (attack.kind == AttackKind.Projectile)
                 {
                     // El proyectil sale de la mano y avanza solo; la hitbox del luchador no se usa.
-                    projectile = Projectile.Spawn(attack, fighter, hitbox != null ? hitbox.hitEffect : null);
+                    // Con varios (Lluvia de Exámenes) salen en abanico, centrados en la línea recta.
+                    var count = Mathf.Max(1, attack.projectileCount);
+                    for (var i = 0; i < count; i++)
+                    {
+                        var angle = (i - (count - 1) * 0.5f) * attack.projectileSpreadAngle;
+                        projectiles.Add(Projectile.Spawn(attack, fighter, hitbox != null ? hitbox.hitEffect : null, angle));
+                    }
                 }
                 else if (hitbox != null)
                 {

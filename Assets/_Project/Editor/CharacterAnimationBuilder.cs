@@ -66,6 +66,9 @@ namespace FightingRivals.EditorTools
             public float superAnimSpeed = 1f;       // >1 = el súper se ve más rápido.           // Orden propio de los cuadros del súper (repetir el puñetazo de Alex).            // >0 = el especial se repite en bucle a estos cuadros por segundo (Tornado).                   // true = tiene pesado propio (Data/Combat/Especiales/<Nombre>_Pesado).
             public string super;
             public bool isBoss;                     // true = jefe final: se genera, pero no sale en la selección.
+            public bool ownLight;                   // true = ligero propio (Data/Combat/Especiales/<Nombre>_Ligero).
+            public string extraSpecial;             // Carpeta del segundo especial (solo CPU; Sello del jefe).
+            public int maxHealth;                   // Vida propia (0 = la normal).
 
             public CharacterConfig(string name, string lightAttack, string heavyAttack,
                 float sizeMultiplier = 1f, float lightAnimSpeed = 1f, float heavyAnimSpeed = 1f, float blockAnimSpeed = 1f)
@@ -100,8 +103,10 @@ namespace FightingRivals.EditorTools
             new CharacterConfig("Pedro", "Punetazo", "Botellazo", 1f, 1.25f, 1.25f, 1.25f) { super = "SuperEncendedor+SuperEscupir", superAnimSpeed = 1.6f, special = "EmbestidaMoto", specialAnimSpeed = 1f },
             // El Sinodal (jefe final, solo CPU). Tamaño 1.3: su Idle mide también el martillo sobre el
             // hombro, así que sin compensar se vería más chico que los demás; así queda un poco más grande.
-            // Especiales y súper se agregan en el paso de programar al jefe.
-            new CharacterConfig("Sinodal", "Punetazo", "Gabinetazo", 1.3f, 1.25f, 1.25f, 1.25f) { isBoss = true },
+            // Vida 1500; ligero y pesado propios; especial = Lluvia de Exámenes; especial 2 (solo CPU) = Sello.
+            new CharacterConfig("Sinodal", "Punetazo", "Gabinetazo", 1.3f, 1.25f, 1.25f, 1.25f)
+                { isBoss = true, maxHealth = 1500, ownLight = true, ownHeavy = true, special = "LluviaDeExamenes",
+                  specialAnimSpeed = 1f, extraSpecial = "SelloDeReprobado", super = "SuperCarga+SuperMartillazo" },
         };
 
         private int playerIndex = 0;
@@ -221,6 +226,9 @@ namespace FightingRivals.EditorTools
             data.specialAttack = EnsureSpecialAttack(character);
             data.heavyAttack = EnsureOwnHeavyAttack(character);
             data.superAttack = EnsureSuperAttack(character);
+            data.lightAttack = EnsureOwnLightAttack(character);
+            data.extraSpecialAttack = EnsureExtraSpecialAttack(character);
+            data.maxHealth = character.maxHealth;
             EditorUtility.SetDirty(data);
             return data;
         }
@@ -298,7 +306,7 @@ namespace FightingRivals.EditorTools
                 AssetDatabase.CreateFolder(root, "Animaciones");
             }
 
-            var lightData = AssetDatabase.LoadAssetAtPath<AttackData>(LightAttackPath);
+            var lightData = EnsureOwnLightAttack(character) ?? AssetDatabase.LoadAssetAtPath<AttackData>(LightAttackPath);
             // Si el personaje tiene pesado propio (Oscar, Panchito) la animación usa sus tiempos.
             var heavyData = EnsureOwnHeavyAttack(character) ?? AssetDatabase.LoadAssetAtPath<AttackData>(HeavyAttackPath);
             // La animación del ataque dura solo el arranque + golpe + un poco de recuperación;
@@ -358,6 +366,16 @@ namespace FightingRivals.EditorTools
             if (special != null)
             {
                 AddAttackTransition(machine, AddState(machine, "Especial", special), 3);
+            }
+
+            var extraData = EnsureExtraSpecialAttack(character);
+            if (extraData != null)
+            {
+                var extraClip = BuildClipWithDuration(root, character.extraSpecial, outFolder, extraData.TotalDuration);
+                if (extraClip != null)
+                {
+                    AddAttackTransition(machine, AddState(machine, "Especial2", extraClip), 6);
+                }
             }
 
             var superData = EnsureSuperAttack(character);
@@ -441,8 +459,90 @@ namespace FightingRivals.EditorTools
                     attack.knockback = 7f;
                     attack.armorHits = 1;
                     break;
+
+                case "Sinodal":
+                    // Gabinetazo: barrido con el martillo-gabinete. Lento, pero aguanta 1 golpe (armadura).
+                    attack.attackName = "Gabinetazo";
+                    attack.damage = 140;
+                    attack.startup = 16f / 60f;
+                    attack.active = 4f / 60f;
+                    attack.recovery = 20f / 60f;
+                    attack.hitboxOffset = new Vector2(2.1f, 0.2f);
+                    attack.hitboxSize = new Vector2(2.6f, 1.4f);
+                    attack.hitstun = 0.5f;
+                    attack.blockstun = 0.25f;
+                    attack.knockback = 6f;
+                    attack.armorHits = 1;
+                    break;
             }
 
+            AssetDatabase.CreateAsset(attack, path);
+            return attack;
+        }
+
+        // Ligero propio (solo el jefe): copia el ligero común y cambia daño y alcance. Solo se crea si falta.
+        private static AttackData EnsureOwnLightAttack(CharacterConfig character)
+        {
+            if (!character.ownLight)
+            {
+                return null;
+            }
+
+            var path = SpecialsFolder + "/" + character.name + "_Ligero.asset";
+            var attack = AssetDatabase.LoadAssetAtPath<AttackData>(path);
+            if (attack != null)
+            {
+                return attack;
+            }
+
+            var common = AssetDatabase.LoadAssetAtPath<AttackData>(LightAttackPath);
+            attack = common != null ? Instantiate(common) : CreateInstance<AttackData>();
+            // Puñetazo del Sinodal: rápido para interrumpir (ficha: 6/3/10 frames).
+            attack.attackName = "Puñetazo";
+            attack.damage = 60;
+            attack.startup = 6f / 60f;
+            attack.active = 3f / 60f;
+            attack.recovery = 10f / 60f;
+            attack.hitboxOffset = new Vector2(1.7f, 0.5f);
+            attack.hitboxSize = new Vector2(1.8f, 0.9f);
+            AssetDatabase.CreateAsset(attack, path);
+            return attack;
+        }
+
+        // Segundo especial, solo CPU (Sello de Reprobado del jefe). Solo se crea si falta.
+        private static AttackData EnsureExtraSpecialAttack(CharacterConfig character)
+        {
+            if (string.IsNullOrEmpty(character.extraSpecial))
+            {
+                return null;
+            }
+
+            var path = SpecialsFolder + "/" + character.name + "_Especial2.asset";
+            var attack = AssetDatabase.LoadAssetAtPath<AttackData>(path);
+            if (attack != null)
+            {
+                return attack;
+            }
+
+            // Azota el martillo y sale una onda eléctrica que avanza por el piso a 6 u/s.
+            // Hay que saltarla o bloquearla; la recuperación larga lo deja castigable.
+            attack = CreateInstance<AttackData>();
+            attack.attackName = "Sello de Reprobado";
+            attack.kind = AttackKind.Projectile;
+            attack.damage = 120;
+            attack.startup = 18f / 60f;
+            attack.active = 0.05f;
+            attack.recovery = 24f / 60f + 0.2f;
+            attack.hitboxOffset = new Vector2(1.6f, -1.3f);   // A ras de suelo.
+            attack.hitboxSize = new Vector2(1.4f, 0.7f);
+            attack.hitstun = 0.5f;
+            attack.blockstun = 0.25f;
+            attack.knockback = 4f;
+            attack.projectileFrames = LoadFrames(CharactersFolder + "/Sinodal/Efectos/OndaSello", false).ToArray();
+            attack.projectileSpeed = 6f;
+            attack.projectileHeight = 0.9f;
+            attack.projectileFramesPerSecond = 12f;
+            attack.projectileWobble = false;
             AssetDatabase.CreateAsset(attack, path);
             return attack;
         }
@@ -572,6 +672,30 @@ namespace FightingRivals.EditorTools
                     attack.cooldown = 4f;
                     attack.armorHits = 1;           // Aguanta 1 golpe de frente sin perder la moto.
                     break;
+
+                case "Sinodal":
+                    // Lluvia de Exámenes: 3 hojas en abanico que giran, 40 c/u. Solo 1 ráfaga en pantalla.
+                    attack.attackName = "Lluvia de Exámenes";
+                    attack.kind = AttackKind.Projectile;
+                    attack.damage = 40;
+                    attack.startup = 12f / 60f;
+                    attack.active = 0.05f;
+                    attack.recovery = 16f / 60f;
+                    attack.hitboxOffset = new Vector2(1.4f, 0.9f);
+                    attack.hitboxSize = new Vector2(0.6f, 0.6f);
+                    attack.hitstun = 0.3f;
+                    attack.blockstun = 0.15f;
+                    attack.knockback = 2f;
+                    attack.projectileFrames = LoadFrames(CharactersFolder + "/Sinodal/Efectos/HojaExamen", false).ToArray();
+                    attack.projectileSpeed = 8f;
+                    attack.projectileHeight = 0.6f;
+                    attack.projectileFramesPerSecond = 10f;
+                    attack.projectileCount = 3;
+                    attack.projectileSpreadAngle = 9f;
+                    attack.projectileSpin = 360f;
+                    attack.projectileWobble = false;
+                    attack.cooldown = 3f;           // Barra verde de espera (el Sello no la comparte).
+                    break;
             }
 
             AssetDatabase.CreateAsset(attack, path);
@@ -686,6 +810,23 @@ namespace FightingRivals.EditorTools
                     attack.activeEffectFrames = LoadFrames(CharactersFolder + "/Pedro/Efectos/AlientoDragon", false).ToArray();
                     attack.activeEffectGrow = 1.7f;  // La llamarada crece mientras sale.
                     break;
+
+                case "Sinodal":
+                    // Examen Extraordinario: se carga de electricidad (rayos) y da dos martillazos:
+                    // 250 + martillazo final de 100 = 350. Se puede bloquear (sin daño).
+                    attack.attackName = "Examen Extraordinario";
+                    attack.damage = 250;
+                    attack.finalHitDamage = 100;
+                    attack.finalHitShake = 0.45f;
+                    attack.hitCount = 2;
+                    attack.startup = 0.6f;          // La carga con rayos.
+                    attack.active = 0.3f;
+                    attack.recovery = 35f / 60f;
+                    attack.hitstun = 0.6f;
+                    attack.knockback = 6f;
+                    attack.hitboxOffset = new Vector2(2.0f, 0.2f);
+                    attack.hitboxSize = new Vector2(3.2f, 3.0f);
+                    break;
             }
 
             AssetDatabase.CreateAsset(attack, path);
@@ -758,12 +899,51 @@ namespace FightingRivals.EditorTools
                 EditorUtility.SetDirty(attack);
             }
 
+            if (character.name == "Oscar" && attack.pullToDistance > 0f && attack.followUpOnHit == null)
+            {
+                // Tentáculo: si atrapa, zarpazo automático de 60 (total 80). Espera de 3 s con barra verde.
+                attack.followUpOnHit = EnsureOscarFollowUp();
+                attack.cooldown = 3f;
+                attack.hitstun = 0.8f;   // Que el rival siga aturdido cuando llega el zarpazo.
+                EditorUtility.SetDirty(attack);
+            }
+
+            if (character.name == "Sinodal" && attack.superCost > 0 && (attack.auraFrames == null || attack.auraFrames.Length == 0))
+            {
+                // Rayos rojos y verdes alrededor del cuerpo y onda eléctrica en el piso con el martillazo final.
+                attack.auraFrames = LoadFrames(CharactersFolder + "/Sinodal/Efectos/Rayos", false).ToArray();
+                attack.auraScale = 2.2f;
+                attack.finalHitEffect = EnsureEffect("Sinodal_OndaSello", CharactersFolder + "/Sinodal/Efectos/OndaSello", 16f, 3.2f);
+                EditorUtility.SetDirty(attack);
+            }
+
             if (character.name == "Elias" && attack.teleportBehindDistance > 0f && attack.teleportEffect == null)
             {
                 attack.teleportEffect = EnsureEffect("Elias_DestelloElectrico",
                     CharactersFolder + "/Elias/Efectos/DestelloElectrico", 30f, 1.9f);
                 EditorUtility.SetDirty(attack);
             }
+        }
+
+        // Zarpazo automático tras el tentáculo de Oscar: copia el ligero común con más daño y el efecto de garras.
+        private static AttackData EnsureOscarFollowUp()
+        {
+            var path = SpecialsFolder + "/Oscar_Remate.asset";
+            var attack = AssetDatabase.LoadAssetAtPath<AttackData>(path);
+            if (attack != null)
+            {
+                return attack;
+            }
+
+            var common = AssetDatabase.LoadAssetAtPath<AttackData>(LightAttackPath);
+            attack = common != null ? Instantiate(common) : CreateInstance<AttackData>();
+            attack.attackName = "Zarpazo (remate)";
+            attack.damage = 60;
+            attack.hitstun = 0.45f;
+            attack.knockback = 5f;
+            attack.hitEffectOverride = EnsureEffect("Oscar_Zarpazo", CharactersFolder + "/Oscar/Efectos/Zarpazo", 40f, 2.6f);
+            AssetDatabase.CreateAsset(attack, path);
+            return attack;
         }
 
         // Crea un HitEffectData con los cuadros de una carpeta (pivote al centro).

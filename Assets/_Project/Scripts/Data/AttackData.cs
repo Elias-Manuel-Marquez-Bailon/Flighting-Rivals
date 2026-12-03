@@ -118,6 +118,9 @@ namespace FightingRivals.Data
         [Tooltip("Si es mayor que 0 y el golpe conecta (no bloqueado), el rival es jalado hasta quedar a esta distancia.")]
         public float pullToDistance = 0f;
 
+        [Tooltip("Ataque que sale solo cuando este conecta (no bloqueado), p. ej. el zarpazo tras el tentáculo de Oscar.")]
+        public AttackData followUpOnHit;
+
         [Header("Extremidad que se estira (p. ej. tentáculo)")]
         [Tooltip("Tramo que se repite desde el inicio de la hitbox hasta la punta. Vacío = no se dibuja nada.")]
         public Sprite stretchSegment;
@@ -131,6 +134,14 @@ namespace FightingRivals.Data
         [Tooltip("Altura con la que se ve el proyectil (unidades del mundo).")]
         public float projectileHeight = 0.9f;
         public float projectileFramesPerSecond = 12f;
+        [Tooltip("Proyectiles que salen a la vez, en abanico (Lluvia de Exámenes = 3).")]
+        public int projectileCount = 1;
+        [Tooltip("Grados entre un proyectil y el siguiente del abanico.")]
+        public float projectileSpreadAngle = 0f;
+        [Tooltip("Grados por segundo que gira el proyectil (0 = no gira; las hojas del Sinodal giran).")]
+        public float projectileSpin = 0f;
+        [Tooltip("Si está activo, sube, baja y palpita (ondas de Leo). Apagado = avanza recto (onda del Sello).")]
+        public bool projectileWobble = true;
 
         [Header("Sonidos (opcionales)")]
         [Tooltip("Suena al lanzar el ataque.")]

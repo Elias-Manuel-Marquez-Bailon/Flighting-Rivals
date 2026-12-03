@@ -23,7 +23,10 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
-  heavyAttack: {fileID: 0}
-  specialAttack: {fileID: 0}
-  superAttack: {fileID: 0}
+  maxHealth: 1500
+  lightAttack: {fileID: 11400000, guid: fa2188d31f489824387ac903f71b2fc7, type: 2}
+  heavyAttack: {fileID: 11400000, guid: 7e1c4ee616a38024d9e277160f71f889, type: 2}
+  specialAttack: {fileID: 11400000, guid: cf1d6754920512348ae2155d7dae3296, type: 2}
+  superAttack: {fileID: 11400000, guid: 48c0098048825c84dbfd2d9dad992453, type: 2}
+  extraSpecialAttack: {fileID: 11400000, guid: 7eca491ed6f0a9b48ba0604d6615e421, type: 2}
   abilities: []

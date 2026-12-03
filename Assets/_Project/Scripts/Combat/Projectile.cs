@@ -21,9 +21,11 @@ namespace FightingRivals.Combat
         private int direction;
         private float animationTimer;
         private Vector3 baseScale = Vector3.one;
-        private float baseY;
+        private Vector2 velocity;
+        private Vector3 center;   // Punto que avanza en línea recta (el bamboleo se suma encima).
 
-        public static Projectile Spawn(AttackData attack, FighterController owner, HitEffectData hitEffect)
+        // angle: grados hacia arriba (+) o hacia abajo (-) para los abanicos (Lluvia de Exámenes).
+        public static Projectile Spawn(AttackData attack, FighterController owner, HitEffectData hitEffect, float angle = 0f)
         {
             var direction = owner.FacingDirection;
             var start = owner.Body.position + new Vector2(attack.hitboxOffset.x * direction, attack.hitboxOffset.y);
@@ -36,6 +38,9 @@ namespace FightingRivals.Combat
             projectile.owner = owner;
             projectile.hitEffect = hitEffect;
             projectile.direction = direction;
+            var radians = angle * Mathf.Deg2Rad;
+            projectile.velocity = new Vector2(direction * Mathf.Cos(radians), Mathf.Sin(radians)) * attack.projectileSpeed;
+            projectile.center = start;
             projectile.SetupSprite();
             return projectile;
         }
@@ -68,11 +73,6 @@ namespace FightingRivals.Combat
             transform.localScale = baseScale;
         }
 
-        private void Start()
-        {
-            baseY = transform.position.y;
-        }
-
         private void Update()
         {
             Animate();
@@ -80,7 +80,8 @@ namespace FightingRivals.Combat
 
         private void FixedUpdate()
         {
-            transform.position += new Vector3(direction * attack.projectileSpeed * Time.fixedDeltaTime, 0f, 0f);
+            center += (Vector3)(velocity * Time.fixedDeltaTime);
+            transform.position = center + WobbleOffset();
 
             if (IsOutsideArena())
             {
@@ -116,14 +117,19 @@ namespace FightingRivals.Combat
         {
             animationTimer += Time.deltaTime;
 
-            // Movimiento de onda: sube y baja un poco y "late" (crece y se encoge).
-            // Así se ve vivo aunque los cuadros del dibujo cambien poco.
-            var wave = Mathf.Sin(animationTimer * 18f);
-            var position = transform.position;
-            position.y = baseY + wave * 0.08f;
-            transform.position = position;
-            var pulse = 1f + Mathf.Sin(animationTimer * 25f) * 0.08f;
-            transform.localScale = new Vector3(baseScale.x * pulse, baseScale.y * (2f - pulse), 1f);
+            transform.position = center + WobbleOffset();
+            if (attack.projectileWobble)
+            {
+                // "Late" (crece y se encoge). Así se ve vivo aunque los cuadros del dibujo cambien poco.
+                var pulse = 1f + Mathf.Sin(animationTimer * 25f) * 0.08f;
+                transform.localScale = new Vector3(baseScale.x * pulse, baseScale.y * (2f - pulse), 1f);
+            }
+
+            if (attack.projectileSpin != 0f)
+            {
+                // Las hojas giran en el sentido en que avanzan.
+                transform.rotation = Quaternion.Euler(0f, 0f, -direction * attack.projectileSpin * animationTimer);
+            }
 
             var frames = attack.projectileFrames;
             if (frames == null || frames.Length < 2)
@@ -133,6 +139,12 @@ namespace FightingRivals.Combat
 
             var index = (int)(animationTimer * attack.projectileFramesPerSecond) % frames.Length;
             spriteRenderer.sprite = frames[index];
+        }
+
+        // Movimiento de onda: sube y baja un poco (solo si projectileWobble está activo).
+        private Vector3 WobbleOffset()
+        {
+            return attack.projectileWobble ? new Vector3(0f, Mathf.Sin(animationTimer * 18f) * 0.08f, 0f) : Vector3.zero;
         }
 
         private void CheckHit()
@@ -165,7 +177,8 @@ namespace FightingRivals.Combat
             }
 
             var x = transform.position.x;
-            return x < arena.LeftLimit - 1f || x > arena.RightLimit + 1f;
+            var y = transform.position.y;
+            return x < arena.LeftLimit - 1f || x > arena.RightLimit + 1f || Mathf.Abs(y) > 20f;
         }
 
         private void OnDrawGizmos()

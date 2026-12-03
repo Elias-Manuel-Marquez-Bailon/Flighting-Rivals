@@ -89,6 +89,14 @@ namespace FightingRivals.Characters
                                  Attack.CurrentAttack != null && Attack.CurrentAttack.dashDistance > 0f &&
                                  !Attack.DashStopped;
 
+        // El ligero propio del personaje (si tiene) o el común.
+        public AttackData LightAttackData =>
+            Character != null && Character.lightAttack != null ? Character.lightAttack : stats != null ? stats.lightAttack : null;
+
+        // Vida máxima: la propia del personaje (jefe = 1500) o la de FighterStats.
+        public int MaxHealthValue =>
+            Character != null && Character.maxHealth > 0 ? Character.maxHealth : stats != null ? stats.maxHealth : 1000;
+
         // El pesado propio del personaje (si tiene) o el común.
         public AttackData HeavyAttackData =>
             Character != null && Character.heavyAttack != null ? Character.heavyAttack : stats != null ? stats.heavyAttack : null;
@@ -119,7 +127,7 @@ namespace FightingRivals.Characters
             if (stats != null)
             {
                 body.gravityScale = stats.gravityScale;
-                Health.Initialize(stats.maxHealth);
+                Health.Initialize(MaxHealthValue);
             }
             else
             {
@@ -191,7 +199,13 @@ namespace FightingRivals.Characters
 
         public void LightAttack()
         {
-            TryAttack(stats != null ? stats.lightAttack : null);
+            TryAttack(LightAttackData);
+        }
+
+        // Segundo especial (Sello de Reprobado del jefe). Solo lo usa la CPU.
+        public void ExtraSpecialAttack()
+        {
+            TryAttack(Character != null ? Character.extraSpecialAttack : null);
         }
 
         public void HeavyAttack()
@@ -212,6 +226,13 @@ namespace FightingRivals.Characters
         public void SetCharacter(CharacterData character)
         {
             Character = character;
+            // RoundManager puede llamar esto antes que nuestro Awake.
+            if (Health == null)
+            {
+                Health = GetComponent<Health>();
+            }
+
+            Health.Initialize(MaxHealthValue);
         }
 
         // Suma (o resta) barra de súper. Lo llaman CombatResolver y TryAttack.
@@ -253,7 +274,7 @@ namespace FightingRivals.Characters
             body.linearVelocity = Vector2.zero;
             body.position = startPosition;
             transform.position = startPosition;
-            Health.Initialize(stats != null ? stats.maxHealth : 1000);
+            Health.Initialize(MaxHealthValue);
             FaceOpponent();
         }
 
@@ -358,6 +379,20 @@ namespace FightingRivals.Characters
             Attack.StartAttack(counter);
             State = FighterState.Attacking;
             FloatingText.Spawn("¡CONTRA!", (Vector3)body.position + Vector3.up * 2.4f, new Color(1f, 0.55f, 0.1f));
+        }
+
+        // Remate automático tras un golpe que conectó (zarpazo de Oscar después del tentáculo).
+        public void StartFollowUp(AttackData followUp)
+        {
+            if (State == FighterState.KO)
+            {
+                return;
+            }
+
+            Attack.CancelAttack();
+            FaceOpponent();
+            Attack.StartAttack(followUp);
+            State = FighterState.Attacking;
         }
 
         public void ReceiveBlock(AttackData attack, int pushDirection)

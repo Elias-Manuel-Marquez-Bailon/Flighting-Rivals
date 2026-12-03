@@ -27,12 +27,18 @@ namespace FightingRivals.Data
         public Rect portraitBounds = new Rect(0f, 0f, 1f, 1f);
 
         [Header("Ataques propios del personaje")]
+        [Tooltip("Vida propia (el jefe tiene 1500). 0 = la vida normal de FighterStats.")]
+        public int maxHealth = 0;
+        [Tooltip("Ataque ligero propio (botón J). Vacío = usa el ligero común de FighterStats.")]
+        public AttackData lightAttack;
         [Tooltip("Ataque pesado propio (botón K). Vacío = usa el pesado común de FighterStats.")]
         public AttackData heavyAttack;
         [Tooltip("Ataque especial (botón E). Vacío = este personaje todavía no tiene especial.")]
         public AttackData specialAttack;
         [Tooltip("Súper (botón S). Cuesta la barra de súper completa.")]
         public AttackData superAttack;
+        [Tooltip("Segundo especial que solo usa la CPU (Sello de Reprobado del jefe). Vacío = no tiene.")]
+        public AttackData extraSpecialAttack;
 
         [Tooltip("Habilidades que se muestran en la selección de personaje (solo informativo).")]
         public Ability[] abilities;

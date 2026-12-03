@@ -14,7 +14,7 @@ namespace FightingRivals.Characters
     //       State (Int)       0 Idle, 1 Moving, 2 Jumping, 3 Attacking, 4 Blocking, 5 Hitstun, 6 KO
     //       SpeedX (Float)    velocidad horizontal absoluta
     //       Grounded (Bool)   true si está en el suelo
-    //       AttackType (Int)  1 ligero, 2 pesado, 3 especial, 4 súper, 5 contraataque (se fija al empezar el ataque)
+    //       AttackType (Int)  1 ligero, 2 pesado, 3 especial, 4 súper, 5 contraataque, 6 especial 2 (jefe) (se fija al empezar el ataque)
     //       Attack (Trigger)  se dispara al empezar un ataque
     //       Hit (Trigger)     se dispara al recibir un golpe
     //   - Cuando haya animaciones reales, desmarca "Use Placeholder Effects" para quitar
@@ -38,6 +38,7 @@ namespace FightingRivals.Characters
         private FighterAttack fighterAttack;
         private SpriteRenderer spriteRenderer;
         private Color baseColor;
+        private float armorFlashTimer;
         private Vector3 baseLocalPosition;
         private float flashTimer;
 
@@ -117,6 +118,7 @@ namespace FightingRivals.Characters
             if (fighterAttack != null)
             {
                 fighterAttack.AttackStarted += OnAttackStarted;
+                fighterAttack.ArmorAbsorbed += OnArmorAbsorbed;
             }
         }
 
@@ -131,6 +133,7 @@ namespace FightingRivals.Characters
             if (fighterAttack != null)
             {
                 fighterAttack.AttackStarted -= OnAttackStarted;
+                fighterAttack.ArmorAbsorbed -= OnArmorAbsorbed;
             }
         }
 
@@ -175,6 +178,12 @@ namespace FightingRivals.Characters
                 return 3;
             }
 
+            // 6 = segundo especial (Sello de Reprobado del jefe).
+            if (character != null && attack == character.extraSpecialAttack)
+            {
+                return 6;
+            }
+
             // 5 = contraataque de la guardia (Alex).
             if (character != null && character.specialAttack != null && attack == character.specialAttack.counterAttack)
             {
@@ -188,6 +197,12 @@ namespace FightingRivals.Characters
         {
             flashTimer = 0.08f;
             SetAnimatorTrigger(HitParam);
+        }
+
+        // Aguantó un golpe con armadura (Gabinetazo, Demoledor, Moto): parpadeo rojo.
+        private void OnArmorAbsorbed()
+        {
+            armorFlashTimer = 0.15f;
         }
 
         private void UpdateAnimator()
@@ -205,7 +220,12 @@ namespace FightingRivals.Characters
         // y azul hielo cuando el rival quedó congelado por el contraataque.
         private void UpdateSpecialTint()
         {
-            if (fighter.Attack != null && fighter.Attack.IsGuarding)
+            if (armorFlashTimer > 0f)
+            {
+                armorFlashTimer -= Time.deltaTime;
+                spriteRenderer.color = new Color(1f, 0.35f, 0.35f);
+            }
+            else if (fighter.Attack != null && fighter.Attack.IsGuarding)
             {
                 var pulse = 0.35f + 0.25f * Mathf.Sin(Time.time * 30f);
                 spriteRenderer.color = Color.Lerp(Color.white, new Color(1f, 0.5f, 0.1f), pulse);

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e55e4a5cb1b5e9460b3897e7178805f3, type: 3}
+  m_Name: Sinodal_Ligero
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.AttackData
+  attackName: "Pu\xF1etazo"
+  damage: 60
+  farDamage: 0
+  fullDamageDistance: 2
+  startup: 0.1
+  active: 0.05
+  recovery: 0.16666667
+  hitboxOffset: {x: 1.7, y: 0.5}
+  hitboxSize: {x: 1.8, y: 0.9}
+  hitstun: 0.3
+  blockstun: 0.15
+  knockback: 3
+  kind: 0
+  cooldown: 0
+  charges: 1
+  superCost: 0
+  hitCount: 1
+  armorHits: 0
+  destroysProjectiles: 0
+  dashDistance: 0
+  stopDashOnHit: 0
+  activeEffectFrames: []
+  activeEffectGrow: 1
+  waveFrames: []
+  auraFrames: []
+  auraScale: 1
+  hitEffectOverride: {fileID: 0}
+  impactOffset: {x: 0, y: 0}
+  invisibleDuringActive: 0
+  ghostFrames: []
+  scatterImpacts: 0
+  finalHitDamage: 0
+  finalHitEffect: {fileID: 0}
+  finalHitShake: 0
+  counterAttack: {fileID: 0}
+  teleportBehindDistance: 0
+  teleportEffect: {fileID: 0}
+  pullToDistance: 0
+  stretchSegment: {fileID: 0}
+  stretchTip: {fileID: 0}
+  projectileFrames: []
+  projectileSpeed: 9
+  projectileHeight: 0.9
+  projectileFramesPerSecond: 12
+  projectileCount: 1
+  projectileSpreadAngle: 0
+  projectileSpin: 0
+  projectileWobble: 1
+  swingSound: {fileID: 0}
+  hitSound: {fileID: 0}

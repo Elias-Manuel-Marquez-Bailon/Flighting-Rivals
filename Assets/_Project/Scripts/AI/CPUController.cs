@@ -143,6 +143,17 @@ namespace FightingRivals.AI
                 return;
             }
 
+            // Jefe: Sello de Reprobado (onda por el suelo) a media o larga distancia.
+            var extra = fighter.Character != null ? fighter.Character.extraSpecialAttack : null;
+            if (extra != null && distance > settings.attackRange * 1.5f && attackCooldown <= 0f &&
+                Random.value < settings.specialChance * 0.5f)
+            {
+                fighter.ExtraSpecialAttack();
+                attackCooldown = Random.Range(settings.minAttackCooldown, settings.maxAttackCooldown);
+                intent = Intent.Wait;
+                return;
+            }
+
             // Especial a media o larga distancia: el proyectil de lejos; los de cuerpo a cuerpo
             // (tentáculo, embestida...) solo si el rival está dentro de su alcance.
             var special = fighter.Character != null ? fighter.Character.specialAttack : null;
