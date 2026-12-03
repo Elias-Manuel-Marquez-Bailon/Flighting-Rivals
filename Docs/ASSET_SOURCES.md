@@ -119,3 +119,36 @@ Fecha de descarga: 02/12/2026
 Uso en el juego: Assets/_Project/Art/Characters/Elias/Efectos/DestelloElectrico/
 Cambios realizados: Cortado de la hoja de 32 cuadros (se quitaron los 10 finales casi vacíos); importados como Sprite, filtro Point, sin compresión
 ```
+
+``` text
+Nombre: Aura de fuego y golpe de fuego del súper de Alex (8 + 9 cuadros)
+Autor: Generados por el equipo con el VFX workbench de PixelLab (presets aura y explosion ajustados; plan de pago)
+URL de origen: https://pixellab.ai
+Licencia: Términos de servicio de PixelLab; uso propio
+¿Requiere atribución?: No
+Fecha de descarga: 03/12/2026
+Uso en el juego: Assets/_Project/Art/Characters/Alex/Efectos/AuraFuego/ y GolpeFuego/
+Cambios realizados: Cortados de sus hojas (se quitaron los cuadros vacíos del golpe); importados como Sprite, filtro Point, sin compresión
+```
+
+``` text
+Nombre: Zarpazo del súper de Oscar (6 cuadros)
+Autor: Generado por el equipo con el VFX workbench de PixelLab (preset slash_arc en rojo y blanco; plan de pago)
+URL de origen: https://pixellab.ai
+Licencia: Términos de servicio de PixelLab; uso propio
+¿Requiere atribución?: No
+Fecha de descarga: 03/12/2026
+Uso en el juego: Assets/_Project/Art/Characters/Oscar/Efectos/Zarpazo/
+Cambios realizados: Cortado de su hoja (se quitó el cuadro vacío final); importados como Sprite, filtro Point, sin compresión
+```
+
+``` text
+Nombre: Terremoto del súper de Panchito (13 cuadros)
+Autor: Generado por el equipo con el VFX workbench de PixelLab (preset shockwave + piezas ground_cracks y debris_burst en tonos de piedra; plan de pago)
+URL de origen: https://pixellab.ai
+Licencia: Términos de servicio de PixelLab; uso propio
+¿Requiere atribución?: No
+Fecha de descarga: 03/12/2026
+Uso en el juego: Assets/_Project/Art/Characters/Panchito/Efectos/Terremoto/
+Cambios realizados: Cortado de su hoja (se quitó el cuadro vacío final); importados como Sprite, filtro Point, sin compresión
+```
