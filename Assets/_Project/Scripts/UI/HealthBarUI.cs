@@ -21,6 +21,8 @@ namespace FightingRivals.UI
         private static readonly Color SuperReadyColor = new Color(1f, 0.85f, 0.1f, 1f);
 
         private Health health;
+        private RectTransform secondFill;   // Segunda barra del jefe (fase 2), detrás de la primera.
+        private static readonly Color SecondBarColor = new Color(0.85f, 0.15f, 0.2f, 1f);
         private RectTransform superFill;
         private Image superFillImage;
         private Text superText;
@@ -41,6 +43,7 @@ namespace FightingRivals.UI
             }
 
             health = fighter.Health;
+            CreateSecondBar();
             health.HealthChanged += Refresh;
             Refresh(health.CurrentHealth, health.MaxHealth);
 
@@ -171,8 +174,37 @@ namespace FightingRivals.UI
                 return;
             }
 
+            // Jefe con barra doble: la de arriba es la fase 1 y debajo queda la roja de la fase 2.
+            var phaseTwo = PhaseTwoHealth;
+            if (secondFill != null && phaseTwo > 0 && phaseTwo < max)
+            {
+                SetFill(fill, Mathf.Clamp01((float)(current - phaseTwo) / (max - phaseTwo)));
+                SetFill(secondFill, Mathf.Clamp01((float)current / phaseTwo));
+                return;
+            }
+
             var amount = max > 0 ? Mathf.Clamp01((float)current / max) : 0f;
             SetFill(fill, amount);
+        }
+
+        private int PhaseTwoHealth => fighter != null && fighter.Character != null ? fighter.Character.phaseTwoHealth : 0;
+
+        // Copia del relleno en rojo, puesta detrás: se ve cuando se vacía la primera barra.
+        private void CreateSecondBar()
+        {
+            if (PhaseTwoHealth <= 0 || fill == null)
+            {
+                return;
+            }
+
+            secondFill = Instantiate(fill.gameObject, fill.parent).GetComponent<RectTransform>();
+            secondFill.name = "FillFase2";
+            secondFill.SetSiblingIndex(fill.GetSiblingIndex());
+            var image = secondFill.GetComponent<Image>();
+            if (image != null)
+            {
+                image.color = SecondBarColor;
+            }
         }
 
         // Ajusta el ancho del relleno (desde la izquierda, o desde la derecha en la barra de la CPU).

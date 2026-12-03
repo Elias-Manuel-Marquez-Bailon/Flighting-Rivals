@@ -29,4 +29,20 @@ MonoBehaviour:
   specialAttack: {fileID: 11400000, guid: cf1d6754920512348ae2155d7dae3296, type: 2}
   superAttack: {fileID: 11400000, guid: 48c0098048825c84dbfd2d9dad992453, type: 2}
   extraSpecialAttack: {fileID: 11400000, guid: 7eca491ed6f0a9b48ba0604d6615e421, type: 2}
+  isBoss: 1
+  phaseTwoHealth: 750
+  phaseTwoSpeed: 1.2
+  phaseTwoAuraFrames:
+  - {fileID: 21300000, guid: e7bd51d47d5f4503b24e088a3a7b0330, type: 3}
+  - {fileID: 21300000, guid: 388bd0cac984441fa61c4caa620f6636, type: 3}
+  - {fileID: 21300000, guid: 3a44e05b034942b1ae76387d081effb7, type: 3}
+  - {fileID: 21300000, guid: 3d7c3ff2f5244593bd15bd54e6753430, type: 3}
+  - {fileID: 21300000, guid: 8fcd7aca328c441381be54784b26f53b, type: 3}
+  - {fileID: 21300000, guid: 4a16b30a55e7437a878c87e4c401e5f8, type: 3}
+  - {fileID: 21300000, guid: de79c3933f574dfd8c96a8cfef4b48cb, type: 3}
+  - {fileID: 21300000, guid: 7d017b45fdcc45dbbd4a2989942d3787, type: 3}
+  - {fileID: 21300000, guid: f9cfa36f79ca4b16af85b32a63dafb3d, type: 3}
+  - {fileID: 21300000, guid: 89163f3a6fe048ddaddf713983303e98, type: 3}
+  - {fileID: 21300000, guid: cca41308dd7544a8aad48df1c6f3b955, type: 3}
+  - {fileID: 21300000, guid: 2ade8e33fc0647ed89e71cfa2a6565c5, type: 3}
   abilities: []

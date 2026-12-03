@@ -86,7 +86,8 @@ namespace FightingRivals.AI
                 return;
             }
 
-            attackCooldown -= Time.deltaTime;
+            // Fase 2 del jefe: piensa y ataca más seguido.
+            attackCooldown -= fighter.InPhaseTwo ? Time.deltaTime * 1.5f : Time.deltaTime;
             decisionTimer -= Time.deltaTime;
 
             // Mientras bloquea, no hace nada más.

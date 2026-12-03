@@ -39,6 +39,8 @@ namespace FightingRivals.Characters
         private SpriteRenderer spriteRenderer;
         private Color baseColor;
         private float armorFlashTimer;
+        private SpriteRenderer phaseTwoAura;
+        private float phaseTwoTimer;
         private Vector3 baseLocalPosition;
         private float flashTimer;
 
@@ -147,6 +149,7 @@ namespace FightingRivals.Characters
             spriteRenderer.flipX = fighter.FacingDirection < 0;
             spriteRenderer.enabled = !fighter.IsInvisible; // Blink de Elias.
             UpdateAnimator();
+            UpdatePhaseTwoAura();
 
             if (usePlaceholderEffects)
             {
@@ -197,6 +200,40 @@ namespace FightingRivals.Characters
         {
             flashTimer = 0.08f;
             SetAnimatorTrigger(HitParam);
+        }
+
+        // Rayos alrededor del jefe durante la fase 2 (detrás de él, apoyados en sus pies).
+        private void UpdatePhaseTwoAura()
+        {
+            var frames = fighter.Character != null ? fighter.Character.phaseTwoAuraFrames : null;
+            var show = fighter.InPhaseTwo && fighter.State != FighterState.KO && frames != null && frames.Length > 0;
+            if (!show)
+            {
+                if (phaseTwoAura != null)
+                {
+                    phaseTwoAura.enabled = false;
+                }
+
+                return;
+            }
+
+            if (phaseTwoAura == null)
+            {
+                var auraObject = new GameObject("Rayos fase 2");
+                auraObject.transform.SetParent(transform.parent, false);
+                phaseTwoAura = auraObject.AddComponent<SpriteRenderer>();
+                phaseTwoAura.sortingLayerID = spriteRenderer.sortingLayerID;
+                phaseTwoAura.sortingOrder = spriteRenderer.sortingOrder - 1;
+            }
+
+            // Mismo tamaño de pixel que el personaje (x2.2, como los rayos del súper).
+            var scale = Mathf.Abs(transform.localScale.y) * 2.2f;
+            phaseTwoAura.transform.localScale = new Vector3(scale, scale, 1f);
+            var halfHeight = frames[0].bounds.size.y * scale * 0.5f;
+            phaseTwoAura.transform.localPosition = new Vector3(0f, transform.localPosition.y + halfHeight * 0.72f, 0f);
+            phaseTwoAura.enabled = spriteRenderer.enabled;
+            phaseTwoTimer += Time.deltaTime;
+            phaseTwoAura.sprite = frames[(int)(phaseTwoTimer * 12f) % frames.Length];
         }
 
         // Aguantó un golpe con armadura (Gabinetazo, Demoledor, Moto): parpadeo rojo.

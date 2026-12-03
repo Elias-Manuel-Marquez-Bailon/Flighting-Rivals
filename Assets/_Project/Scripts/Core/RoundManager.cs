@@ -124,7 +124,12 @@ namespace FightingRivals.Core
             {
                 case RoundPhase.Intro:
                     phaseTimer -= Time.deltaTime;
-                    // La primera mitad dice "RONDA N", la segunda "¡PELEA!".
+                    // La primera mitad dice "RONDA N", la segunda "¡PELEA!" (antes, "¡JEFE FINAL!" con el jefe).
+                    if (phaseTimer <= settings.introDuration * 2f && phaseTimer > settings.introDuration * 1.9f)
+                    {
+                        ShowMessage(IsFinalRound() ? "RONDA FINAL" : "RONDA " + CurrentRound);
+                    }
+
                     if (phaseTimer <= settings.introDuration * 0.5f)
                     {
                         ShowMessage("¡PELEA!");
@@ -182,6 +187,14 @@ namespace FightingRivals.Core
             // El intro dura el doble para que se lean "RONDA N" y "¡PELEA!".
             phaseTimer = settings.introDuration * 2f;
             SetFightersControl(false);
+            // Contra el jefe, la primera ronda empieza con "¡JEFE FINAL!".
+            if (CurrentRound == 1 && cpu.Character != null && cpu.Character.isBoss)
+            {
+                phaseTimer = settings.introDuration * 3f;
+                ShowMessage("¡JEFE FINAL!");
+                return;
+            }
+
             ShowMessage(IsFinalRound() ? "RONDA FINAL" : "RONDA " + CurrentRound);
         }
 

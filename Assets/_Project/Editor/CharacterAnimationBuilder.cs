@@ -229,6 +229,13 @@ namespace FightingRivals.EditorTools
             data.lightAttack = EnsureOwnLightAttack(character);
             data.extraSpecialAttack = EnsureExtraSpecialAttack(character);
             data.maxHealth = character.maxHealth;
+            data.isBoss = character.isBoss;
+            if (character.isBoss)
+            {
+                // Barra doble: la mitad de la vida es la fase 2 (más rápido y con rayos).
+                data.phaseTwoHealth = character.maxHealth / 2;
+                data.phaseTwoAuraFrames = LoadFrames(CharactersFolder + "/" + character.name + "/Efectos/Rayos", false).ToArray();
+            }
             EditorUtility.SetDirty(data);
             return data;
         }

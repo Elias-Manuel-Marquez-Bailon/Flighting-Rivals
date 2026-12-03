@@ -40,6 +40,16 @@ namespace FightingRivals.Data
         [Tooltip("Segundo especial que solo usa la CPU (Sello de Reprobado del jefe). Vacío = no tiene.")]
         public AttackData extraSpecialAttack;
 
+        [Header("Jefe final (El Sinodal)")]
+        [Tooltip("Jefe final: al empezar la pelea se anuncia \"¡JEFE FINAL!\".")]
+        public bool isBoss = false;
+        [Tooltip("Vida a la que empieza la fase 2 (barra doble). 0 = sin fase 2.")]
+        public int phaseTwoHealth = 0;
+        [Tooltip("Multiplicador de velocidad al caminar en la fase 2.")]
+        public float phaseTwoSpeed = 1.2f;
+        [Tooltip("Rayos que salen de su cuerpo durante la fase 2.")]
+        public Sprite[] phaseTwoAuraFrames;
+
         [Tooltip("Habilidades que se muestran en la selección de personaje (solo informativo).")]
         public Ability[] abilities;
     }

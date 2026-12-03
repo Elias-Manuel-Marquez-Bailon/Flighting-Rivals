@@ -29,6 +29,10 @@ namespace FightingRivals.Characters
         public event Action<AttackData> HitBlocked;
         public event Action KnockedOut;
         public event Action<int, int> SuperMeterChanged; // (barra actual, barra máxima)
+        public event Action PhaseTwoStarted;              // El jefe entró a la fase 2.
+
+        // Jefe en fase 2: ya se vació su primera barra de vida.
+        public bool InPhaseTwo { get; private set; }
 
         public FighterState State { get; private set; } = FighterState.Idle;
         public int FacingDirection { get; private set; } = 1; // 1 = derecha, -1 = izquierda.
@@ -136,6 +140,22 @@ namespace FightingRivals.Characters
             }
 
             Health.Died += EnterKO;
+            Health.HealthChanged += CheckPhaseTwo;
+        }
+
+        // Al vaciarse la primera barra del jefe empieza la fase 2: más rápido y con rayos.
+        private void CheckPhaseTwo(int current, int max)
+        {
+            if (InPhaseTwo || Character == null || Character.phaseTwoHealth <= 0 ||
+                current > Character.phaseTwoHealth || current <= 0)
+            {
+                return;
+            }
+
+            InPhaseTwo = true;
+            CameraShake.Shake(0.4f, 0.2f);
+            FloatingText.Spawn("¡FASE 2!", (Vector3)body.position + Vector3.up * 2.8f, new Color(1f, 0.25f, 0.2f));
+            PhaseTwoStarted?.Invoke();
         }
 
         private void Start()
@@ -165,6 +185,7 @@ namespace FightingRivals.Characters
             if (Health != null)
             {
                 Health.Died -= EnterKO;
+                Health.HealthChanged -= CheckPhaseTwo;
             }
         }
 
@@ -270,6 +291,7 @@ namespace FightingRivals.Characters
             specialCooldownTimer = 0f;
             specialUsesSpent = 0;
             Attack.DestroyProjectile();
+            InPhaseTwo = false;
             State = FighterState.Idle;
             body.linearVelocity = Vector2.zero;
             body.position = startPosition;
@@ -594,7 +616,8 @@ namespace FightingRivals.Characters
             }
 
             var walkingBackward = moveInput != 0f && (int)Mathf.Sign(moveInput) != FacingDirection;
-            return walkingBackward ? stats.moveSpeed * stats.backwardSpeedMultiplier : stats.moveSpeed;
+            var speed = walkingBackward ? stats.moveSpeed * stats.backwardSpeedMultiplier : stats.moveSpeed;
+            return InPhaseTwo ? speed * Character.phaseTwoSpeed : speed;
         }
 
         private bool CheckGrounded()
