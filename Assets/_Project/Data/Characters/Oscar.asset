@@ -29,7 +29,7 @@ MonoBehaviour:
     height: 0.5576923
   heavyAttack: {fileID: 11400000, guid: d5b326c82ab62e149843b56e61eb3fef, type: 2}
   specialAttack: {fileID: 11400000, guid: 921c13cb6da7ba847bb7193acb83681c, type: 2}
-  superAttack: {fileID: 0}
+  superAttack: {fileID: 11400000, guid: d7464554fa3b5d741afc79fdb50c4d5a, type: 2}
   abilities:
   - name: Zarpazo
     type: Ataque ligero

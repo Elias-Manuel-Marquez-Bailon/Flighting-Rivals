@@ -29,7 +29,7 @@ MonoBehaviour:
     height: 0.5989583
   heavyAttack: {fileID: 0}
   specialAttack: {fileID: 11400000, guid: f7f4634fb46a89943ad07c6470615eaf, type: 2}
-  superAttack: {fileID: 0}
+  superAttack: {fileID: 11400000, guid: 7f71f0c021646024a8fddf505b2d7f82, type: 2}
   abilities:
   - name: Palma de fuego
     type: Ataque ligero

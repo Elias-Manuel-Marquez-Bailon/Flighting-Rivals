@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69d3ec54897a57d498ae41ea7867f70f, type: 3}
+  m_Name: Oscar_Zarpazo
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.HitEffectData
+  frames:
+  - {fileID: 21300000, guid: f354074d631b4fe1b81302ce8f622ecb, type: 3}
+  - {fileID: 21300000, guid: 62681d7c3d2f4e5988fd8232fcff2681, type: 3}
+  - {fileID: 21300000, guid: c4379a2f55ca4ae8a46dc6da79b697c9, type: 3}
+  - {fileID: 21300000, guid: 67ed850e12e044a2b28d11fba36eb9d9, type: 3}
+  - {fileID: 21300000, guid: d021f58d7e874af6bd2644a4ed6bbc45, type: 3}
+  - {fileID: 21300000, guid: adc6fe77a7af43aaa6dbf68329b2a994, type: 3}
+  blockFrames: []
+  framesPerSecond: 40
+  scale: 2.6
+  hitColor: {r: 1, g: 1, b: 1, a: 1}
+  blockColor: {r: 1, g: 1, b: 1, a: 1}

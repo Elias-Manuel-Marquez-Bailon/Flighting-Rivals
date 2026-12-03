@@ -61,7 +61,9 @@ namespace FightingRivals.EditorTools
             public float specialAnimSpeed = 1.3f;   // >1 = el especial se ve más rápido.
             public bool ownHeavy;
             public float specialLoopFps;
-            public string counter;                  // Carpeta del contraataque (solo Alex).            // >0 = el especial se repite en bucle a estos cuadros por segundo (Tornado).                   // true = tiene pesado propio (Data/Combat/Especiales/<Nombre>_Pesado).
+            public string counter;                  // Carpeta del contraataque (solo Alex).
+            public int[] superFrameOrder;
+            public float superAnimSpeed = 1f;       // >1 = el súper se ve más rápido.           // Orden propio de los cuadros del súper (repetir el puñetazo de Alex).            // >0 = el especial se repite en bucle a estos cuadros por segundo (Tornado).                   // true = tiene pesado propio (Data/Combat/Especiales/<Nombre>_Pesado).
             public string super;
 
             public CharacterConfig(string name, string lightAttack, string heavyAttack,
@@ -79,19 +81,22 @@ namespace FightingRivals.EditorTools
 
         private static readonly CharacterConfig[] Characters =
         {
-            new CharacterConfig("Leo", "Punetazo", "Guitarrazo", 1f, 1.25f, 1.25f, 1.25f) { special = "OndaAcustica" },
+            new CharacterConfig("Leo", "Punetazo", "Guitarrazo", 1f, 1.25f, 1.25f, 1.25f) { super = "ConciertoFinal", special = "OndaAcustica" },
             new CharacterConfig("Alex", "PalmaDeFuego", "PatadaCarmesi", 1f, 1.25f, 1.25f, 1.25f)
-                { special = "GuardiaDelDragon", counter = "Contraataque", specialAnimSpeed = 1f },
+                { super = "DragonCarmesi", superFrameOrder = new[] { 0, 2, 4, 5, 6, 5, 6, 5, 6, 5, 6, 5, 6, 5, 6, 7 }, special = "GuardiaDelDragon", counter = "Contraataque", specialAnimSpeed = 1f },
             //                   nombre      ligero             pesado       tamaño ligero pesado bloqueo
             new CharacterConfig("Elias", "PunetazoSalvaje", "Empujon", 1f, 1.25f, 1.25f, 1.25f)
-                { special = "Desaparecer+Reaparecer", specialAnimSpeed = 1f },
+                { super = "SuperGancho+SuperAereo+SuperRemate",
+                  // 3 cuadros de salto (arranque), 9 invisible (los golpes), 5 de remate (recuperación).
+                  superFrameOrder = new[] { 0, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 8, 9, 10, 11, 12 },
+                  special = "Desaparecer+Reaparecer", specialAnimSpeed = 1f },
             // Oscar: el más agresivo, sobre todo el látigo del simbionte.
-            new CharacterConfig("Oscar", "Zarpazo", "Latigo", 1f, 1.9f, 2.2f, 1.25f) { special = "Tentaculo", ownHeavy = true },
+            new CharacterConfig("Oscar", "Zarpazo", "Latigo", 1f, 1.9f, 2.2f, 1.25f) { super = "SuperTransformacion+SuperLevantar+SuperAzoton", superAnimSpeed = 1.6f, special = "Tentaculo", ownHeavy = true },
             // Panchito: es el tanque, se ve más grande; la bola de metal (Tornado) más rápida.
             // Pesado = Demoledor (une las carpetas DemoledorAlzar y DemoledorAzote); especial = Tornado en bucle.
             new CharacterConfig("Panchito", "Punetazo", "DemoledorAlzar+DemoledorAzote", 1.15f, 1.25f, 1.25f, 1.25f)
-                { special = "Tornado", ownHeavy = true, specialLoopFps = 16f },
-            new CharacterConfig("Pedro", "Punetazo", "Botellazo", 1f, 1.25f, 1.25f, 1.25f) { special = "EmbestidaMoto", specialAnimSpeed = 1f },
+                { super = "SuperAgachar+SuperCarrera+SuperAzote", superAnimSpeed = 1.8f, special = "Tornado", ownHeavy = true, specialLoopFps = 16f },
+            new CharacterConfig("Pedro", "Punetazo", "Botellazo", 1f, 1.25f, 1.25f, 1.25f) { super = "SuperEncendedor+SuperEscupir", superAnimSpeed = 1.6f, special = "EmbestidaMoto", specialAnimSpeed = 1f },
         };
 
         private int playerIndex = 0;
@@ -209,6 +214,7 @@ namespace FightingRivals.EditorTools
             data.idleSprite = GetFirstIdleSprite(controller);
             data.specialAttack = EnsureSpecialAttack(character);
             data.heavyAttack = EnsureOwnHeavyAttack(character);
+            data.superAttack = EnsureSuperAttack(character);
             EditorUtility.SetDirty(data);
             return data;
         }
@@ -346,6 +352,18 @@ namespace FightingRivals.EditorTools
             if (special != null)
             {
                 AddAttackTransition(machine, AddState(machine, "Especial", special), 3);
+            }
+
+            var superData = EnsureSuperAttack(character);
+            if (superData != null)
+            {
+                var superClip = character.superFrameOrder != null
+                    ? BuildClipInOrder(root, character.super, outFolder, character.superFrameOrder, superData.TotalDuration)
+                    : BuildClipWithDuration(root, character.super, outFolder, superData.TotalDuration / character.superAnimSpeed);
+                if (superClip != null)
+                {
+                    AddAttackTransition(machine, AddState(machine, "Super", superClip), 4);
+                }
             }
 
             if (specialData != null && specialData.counterAttack != null && !string.IsNullOrEmpty(character.counter))
@@ -555,6 +573,119 @@ namespace FightingRivals.EditorTools
             return attack;
         }
 
+        // ---------- Súper ----------
+
+        // Súper simplificado (decidido para la entrega): un ataque de ~300 en varios golpes que cuesta
+        // la barra completa, oscurece la pantalla 1 s y se puede bloquear. Solo se crea si falta.
+        private static AttackData EnsureSuperAttack(CharacterConfig character)
+        {
+            if (string.IsNullOrEmpty(character.super))
+            {
+                return null;
+            }
+
+            if (!AssetDatabase.IsValidFolder(SpecialsFolder))
+            {
+                AssetDatabase.CreateFolder("Assets/_Project/Data/Combat", "Especiales");
+            }
+
+            var path = SpecialsFolder + "/" + character.name + "_Super.asset";
+            var attack = AssetDatabase.LoadAssetAtPath<AttackData>(path);
+            if (attack != null)
+            {
+                FillMissingEffects(character, attack);
+                return attack;
+            }
+
+            attack = CreateInstance<AttackData>();
+            attack.superCost = 100;
+            attack.startup = 0.3f;
+            attack.active = 0.6f;
+            attack.recovery = 0.5f;
+            attack.hitstun = 0.45f;     // Más largo que el tiempo entre golpes para que la ráfaga no se corte.
+            attack.blockstun = 0.3f;
+            attack.knockback = 1.5f;
+
+            switch (character.name)
+            {
+                case "Leo":
+                    attack.attackName = "Concierto Final";
+                    attack.waveFrames = LoadFrames(CharactersFolder + "/Leo/Proyectil", false).ToArray();
+                    attack.damage = 60;
+                    attack.hitCount = 5;
+                    attack.hitboxOffset = new Vector2(1.8f, 0.4f);
+                    attack.hitboxSize = new Vector2(2.6f, 2.4f);
+                    break;
+
+                case "Alex":
+                    // Se lanza hacia adelante; si alcanza al rival se detiene y suelta la ráfaga.
+                    attack.attackName = "Dragón Carmesí";
+                    attack.damage = 50;
+                    attack.hitCount = 6;
+                    attack.dashDistance = 4f;
+                    attack.stopDashOnHit = true;
+                    attack.hitboxOffset = new Vector2(1.4f, 0.4f);
+                    attack.hitboxSize = new Vector2(2.2f, 2.2f);
+                    break;
+
+                case "Elias":
+                    // Desaparece y golpea desde todos lados: 12 golpes de 25 con imágenes fantasma
+                    // y chispazos eléctricos en distintos puntos del cuerpo del rival; luego reaparece.
+                    attack.attackName = "Sobredosis de Temp V";
+                    attack.damage = 25;
+                    attack.hitCount = 12;
+                    attack.startup = 0.3f;
+                    attack.active = 0.9f;
+                    attack.recovery = 0.5f;
+                    attack.knockback = 0.5f;
+                    attack.invisibleDuringActive = true;
+                    attack.scatterImpacts = true;
+                    attack.hitboxOffset = new Vector2(1.6f, 0.4f);
+                    attack.hitboxSize = new Vector2(3.0f, 3.0f);
+                    break;
+
+                case "Oscar":
+                    // Zarpazos con las garras del simbionte: 6 cortes de 50 en distintos puntos del rival.
+                    attack.attackName = "Frenesí Simbiótico";
+                    attack.damage = 50;
+                    attack.hitCount = 6;
+                    attack.scatterImpacts = true;
+                    attack.hitboxOffset = new Vector2(1.8f, 0.4f);
+                    attack.hitboxSize = new Vector2(2.6f, 2.8f);
+                    break;
+
+                case "Panchito":
+                    // Corre con armadura de 1 golpe; si alcanza al rival se detiene y lo azota.
+                    attack.attackName = "Demolición";
+                    attack.damage = 40;              // La carrera pega poco...
+                    attack.finalHitDamage = 200;     // ...y el azote final con la bola pega fuerte (total 320).
+                    attack.finalHitShake = 0.35f;
+                    attack.hitCount = 4;
+                    attack.dashDistance = 5f;
+                    attack.stopDashOnHit = true;
+                    attack.armorHits = 1;
+                    attack.startup = 0.35f;
+                    attack.hitboxOffset = new Vector2(1.8f, 0f);
+                    attack.hitboxSize = new Vector2(2.6f, 2.6f);
+                    break;
+
+                case "Pedro":
+                    // Escupe una llamarada larga frente a él (Efectos/AlientoDragon).
+                    attack.attackName = "Aliento de Dragón";
+                    attack.damage = 75;
+                    attack.hitCount = 4;
+                    attack.startup = 0.4f;
+                    attack.hitboxOffset = new Vector2(4.65f, 1.45f); // Desde la boca (~1.4 u adelante) hasta ~7.9 u.
+                    attack.hitboxSize = new Vector2(6.5f, 1.5f);
+                    attack.activeEffectFrames = LoadFrames(CharactersFolder + "/Pedro/Efectos/AlientoDragon", false).ToArray();
+                    attack.activeEffectGrow = 1.7f;  // La llamarada crece mientras sale.
+                    break;
+            }
+
+            AssetDatabase.CreateAsset(attack, path);
+            return attack;
+        }
+
         // Palma de fuego del contraataque de Alex: rápida, 130 de daño y manda lejos al rival.
         private static AttackData EnsureCounterAttack()
         {
@@ -583,7 +714,45 @@ namespace FightingRivals.EditorTools
         // Efectos visuales que se agregaron después de crear el ataque (no pisa los que ya tenga).
         private static void FillMissingEffects(CharacterConfig character, AttackData attack)
         {
-            if (character.name == "Elias" && attack.teleportEffect == null)
+            if (character.name == "Elias" && attack.superCost > 0 && (attack.ghostFrames == null || attack.ghostFrames.Length == 0))
+            {
+                var ghosts = LoadFrames(CharactersFolder + "/Elias/SuperAereo");
+                ghosts.AddRange(LoadFrames(CharactersFolder + "/Elias/SuperRemate"));
+                attack.ghostFrames = ghosts.ToArray();
+                attack.hitEffectOverride = EnsureEffect("Elias_ChispaElectrica", CharactersFolder + "/Elias/Efectos/DestelloElectrico", 40f, 0.8f);
+                attack.teleportEffect = EnsureEffect("Elias_DestelloElectrico", CharactersFolder + "/Elias/Efectos/DestelloElectrico", 30f, 1.9f);
+                EditorUtility.SetDirty(attack);
+            }
+
+            if (character.name == "Panchito" && attack.superCost > 0 && attack.finalHitEffect == null)
+            {
+                attack.finalHitEffect = EnsureEffect("Panchito_Terremoto", CharactersFolder + "/Panchito/Efectos/Terremoto", 16f, 3.2f);
+                EditorUtility.SetDirty(attack);
+            }
+
+            if (character.name == "Oscar" && attack.superCost > 0 && attack.hitEffectOverride == null)
+            {
+                attack.hitEffectOverride = EnsureEffect("Oscar_Zarpazo", CharactersFolder + "/Oscar/Efectos/Zarpazo", 40f, 2.6f);
+                EditorUtility.SetDirty(attack);
+            }
+
+            if (character.name == "Alex" && attack.superCost > 0 && (attack.auraFrames == null || attack.auraFrames.Length == 0))
+            {
+                // Súper de Alex: aura de fuego y explosión de fuego en cada golpe (VFX de PixelLab).
+                attack.auraFrames = LoadFrames(CharactersFolder + "/Alex/Efectos/AuraFuego", false).ToArray();
+                attack.hitEffectOverride = EnsureEffect("Alex_GolpeFuego", CharactersFolder + "/Alex/Efectos/GolpeFuego", 20f, 2.2f);
+                attack.auraScale = 1.6f;                         // Que cubra a Alex completo.
+                attack.impactOffset = new Vector2(2.2f, 1.2f);   // Las explosiones salen del puño.
+                EditorUtility.SetDirty(attack);
+            }
+
+            if (character.name == "Leo" && attack.superCost > 0 && (attack.waveFrames == null || attack.waveFrames.Length == 0))
+            {
+                attack.waveFrames = LoadFrames(CharactersFolder + "/Leo/Proyectil", false).ToArray();
+                EditorUtility.SetDirty(attack);
+            }
+
+            if (character.name == "Elias" && attack.teleportBehindDistance > 0f && attack.teleportEffect == null)
             {
                 attack.teleportEffect = EnsureEffect("Elias_DestelloElectrico",
                     CharactersFolder + "/Elias/Efectos/DestelloElectrico", 30f, 1.9f);
@@ -656,6 +825,32 @@ namespace FightingRivals.EditorTools
             }
 
             return BuildClip(root, folder, outFolder, false, count / Mathf.Max(0.05f, duration));
+        }
+
+        // Clip con los cuadros en un orden propio (se pueden repetir), repartidos en "duration" segundos.
+        private static AnimationClip BuildClipInOrder(string root, string folder, string outFolder, int[] order, float duration)
+        {
+            var frames = LoadFrames(root + "/" + folder);
+            if (frames.Count == 0)
+            {
+                return null;
+            }
+
+            var clip = new AnimationClip { frameRate = 60f };
+            var frameTime = duration / order.Length;
+            var keys = new ObjectReferenceKeyframe[order.Length + 1];
+            for (var i = 0; i < order.Length; i++)
+            {
+                keys[i] = new ObjectReferenceKeyframe { time = i * frameTime, value = frames[Mathf.Clamp(order[i], 0, frames.Count - 1)] };
+            }
+
+            keys[order.Length] = new ObjectReferenceKeyframe { time = order.Length * frameTime, value = keys[order.Length - 1].value };
+            AnimationUtility.SetObjectReferenceCurve(clip, EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite"), keys);
+
+            var clipPath = outFolder + "/" + folder.Replace("+", "") + ".anim";
+            AssetDatabase.DeleteAsset(clipPath);
+            AssetDatabase.CreateAsset(clip, clipPath);
+            return clip;
         }
 
         private static AnimationClip BuildClip(string root, string folder, string outFolder, bool loop, float framesPerSecond)

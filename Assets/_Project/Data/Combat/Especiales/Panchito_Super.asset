@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e55e4a5cb1b5e9460b3897e7178805f3, type: 3}
+  m_Name: Panchito_Super
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.AttackData
+  attackName: "Demolici\xF3n"
+  damage: 40
+  farDamage: 0
+  fullDamageDistance: 2
+  startup: 0.35
+  active: 0.6
+  recovery: 0.5
+  hitboxOffset: {x: 1.8, y: 0}
+  hitboxSize: {x: 2.6, y: 2.6}
+  hitstun: 0.45
+  blockstun: 0.3
+  knockback: 1.5
+  kind: 0
+  cooldown: 0
+  charges: 1
+  superCost: 100
+  hitCount: 4
+  armorHits: 1
+  destroysProjectiles: 0
+  dashDistance: 5
+  stopDashOnHit: 1
+  activeEffectFrames: []
+  waveFrames: []
+  auraFrames: []
+  auraScale: 1
+  hitEffectOverride: {fileID: 0}
+  impactOffset: {x: 0, y: 0}
+  invisibleDuringActive: 0
+  ghostFrames: []
+  scatterImpacts: 0
+  finalHitDamage: 200
+  finalHitEffect: {fileID: 11400000, guid: f3c71eb7c537c7940bb2ae4c7a7e94bf, type: 2}
+  finalHitShake: 0.35
+  counterAttack: {fileID: 0}
+  teleportBehindDistance: 0
+  teleportEffect: {fileID: 0}
+  pullToDistance: 0
+  stretchSegment: {fileID: 0}
+  stretchTip: {fileID: 0}
+  projectileFrames: []
+  projectileSpeed: 9
+  projectileHeight: 0.9
+  projectileFramesPerSecond: 12
+  swingSound: {fileID: 0}
+  hitSound: {fileID: 0}

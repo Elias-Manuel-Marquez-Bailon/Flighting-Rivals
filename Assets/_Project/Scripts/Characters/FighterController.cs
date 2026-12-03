@@ -63,7 +63,8 @@ namespace FightingRivals.Characters
 
         // Invisible e intocable (Blink de Elias, durante su fase activa).
         public bool IsInvisible => State == FighterState.Attacking && Attack.Phase == FighterAttack.AttackPhase.Active &&
-                                   Attack.CurrentAttack != null && Attack.CurrentAttack.teleportBehindDistance > 0f;
+                                   Attack.CurrentAttack != null &&
+                                   (Attack.CurrentAttack.teleportBehindDistance > 0f || Attack.CurrentAttack.invisibleDuringActive);
 
         // Reaparece detrás del rival (del lado de su espalda) y ya mirándolo.
         public void TeleportBehindOpponent(float distance)
@@ -85,7 +86,8 @@ namespace FightingRivals.Characters
 
         // Está en plena embestida (avanza solo y atraviesa al rival).
         public bool IsDashing => State == FighterState.Attacking && Attack.Phase == FighterAttack.AttackPhase.Active &&
-                                 Attack.CurrentAttack != null && Attack.CurrentAttack.dashDistance > 0f;
+                                 Attack.CurrentAttack != null && Attack.CurrentAttack.dashDistance > 0f &&
+                                 !Attack.DashStopped;
 
         // El pesado propio del personaje (si tiene) o el común.
         public AttackData HeavyAttackData =>

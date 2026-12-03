@@ -12,7 +12,8 @@ namespace FightingRivals.Combat
         private SpriteRenderer spriteRenderer;
         private float timer;
 
-        public static void Spawn(HitEffectData data, Vector3 position, bool blocked)
+        // randomRotation = false para efectos que van sobre el piso (el terremoto de Panchito).
+        public static void Spawn(HitEffectData data, Vector3 position, bool blocked, bool randomRotation = true)
         {
             if (data == null || data.frames == null || data.frames.Length == 0)
             {
@@ -23,7 +24,10 @@ namespace FightingRivals.Combat
             effectObject.transform.position = position;
             effectObject.transform.localScale = Vector3.one * data.scale;
             // Giro al azar para que no se vean todos los impactos iguales.
-            effectObject.transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+            if (randomRotation)
+            {
+                effectObject.transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+            }
 
             var effect = effectObject.AddComponent<HitEffect>();
             var useBlockFrames = blocked && data.blockFrames != null && data.blockFrames.Length > 0;

@@ -67,6 +67,40 @@ namespace FightingRivals.Data
         [Header("Embestida (p. ej. Moto de Pedro)")]
         [Tooltip("Distancia que avanza el luchador durante la fase activa. Mientras avanza atraviesa al rival.")]
         public float dashDistance = 0f;
+        [Tooltip("Si conecta, deja de avanzar (para que la ráfaga del súper le pegue completa).")]
+        public bool stopDashOnHit = false;
+
+        [Header("Efecto durante la fase activa (p. ej. llamarada de Pedro)")]
+        [Tooltip("Cuadros que se dibujan sobre la hitbox mientras está activa (estirados a su ancho).")]
+        public Sprite[] activeEffectFrames;
+        [Tooltip("Cuánto crece ese efecto al final de la fase activa (1 = no crece). Crece desde su inicio (la boca).")]
+        public float activeEffectGrow = 1f;
+        [Tooltip("Cuadros de una onda que sale del luchador una vez por cada golpe (solo visual; p. ej. súper de Leo).")]
+        public Sprite[] waveFrames;
+        [Tooltip("Aura que rodea al luchador durante todo el ataque, detrás de él (p. ej. fuego del súper de Alex).")]
+        public Sprite[] auraFrames;
+        [Tooltip("Tamaño del aura (1 = mismo tamaño de pixel que el personaje).")]
+        public float auraScale = 1f;
+        [Tooltip("Efecto de impacto propio de este ataque (vacío = el efecto normal).")]
+        public HitEffectData hitEffectOverride;
+        [Tooltip("Dónde sale el efecto de impacto, medido desde el luchador (p. ej. su puño). (0,0) = en el borde del rival.")]
+        public Vector2 impactOffset = Vector2.zero;
+
+        [Header("Golpes desde todos lados (súper de Elias)")]
+        [Tooltip("Invisible e intocable durante la fase activa (con destello al desaparecer y al reaparecer).")]
+        public bool invisibleDuringActive = false;
+        [Tooltip("Con cada golpe aparece una imagen fantasma del luchador en un lado distinto del rival.")]
+        public Sprite[] ghostFrames;
+        [Tooltip("Cada impacto sale en un punto distinto del cuerpo del rival.")]
+        public bool scatterImpacts = false;
+
+        [Header("Golpe final (súper de Panchito)")]
+        [Tooltip("Daño del ÚLTIMO golpe de un ataque de varios golpes (0 = igual que los demás).")]
+        public int finalHitDamage = 0;
+        [Tooltip("Efecto en el piso con el golpe final (grietas y rocas).")]
+        public HitEffectData finalHitEffect;
+        [Tooltip("Segundos que tiembla la cámara con el golpe final (0 = no tiembla).")]
+        public float finalHitShake = 0f;
 
         [Header("Contraataque (p. ej. Guardia del Dragón de Alex)")]
         [Tooltip("Si tiene un ataque aquí, este ataque es una GUARDIA: si lo golpean cuerpo a cuerpo durante " +

@@ -29,7 +29,7 @@ MonoBehaviour:
     height: 0.57211536
   heavyAttack: {fileID: 0}
   specialAttack: {fileID: 11400000, guid: 41b0dd5ff445b674da2b21ddf249622f, type: 2}
-  superAttack: {fileID: 0}
+  superAttack: {fileID: 11400000, guid: 088523beb66d7514f838ad8f45323734, type: 2}
   abilities:
   - name: "Pu\xF1etazo"
     type: Ataque ligero

@@ -15,8 +15,9 @@ namespace FightingRivals.Combat
     public static class CombatResolver
     {
         // isProjectile = true cuando el golpe viene de un proyectil (la guardia de Alex no lo detiene).
+        // damageOverride >= 0 reemplaza el daño (golpe final del súper de Panchito).
         public static HitResult ResolveHit(FighterController attacker, FighterController defender, AttackData attack,
-            bool isProjectile = false)
+            bool isProjectile = false, int damageOverride = -1)
         {
             if (attacker == null || defender == null || attack == null)
             {
@@ -50,7 +51,7 @@ namespace FightingRivals.Combat
 
             defender.ReceiveHit(attack, pushDirection);
             var distance = UnityEngine.Mathf.Abs(defender.Body.position.x - attackerX);
-            defender.Health.TakeDamage(attack.GetDamage(distance));
+            defender.Health.TakeDamage(damageOverride >= 0 ? damageOverride : attack.GetDamage(distance));
 
             if (attack.pullToDistance > 0f)
             {

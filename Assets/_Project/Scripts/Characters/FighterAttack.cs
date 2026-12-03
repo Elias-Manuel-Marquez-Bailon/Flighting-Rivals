@@ -34,6 +34,23 @@ namespace FightingRivals.Characters
         private Projectile projectile;
         private StretchEffect stretch;
         private int armorLeft;
+        private SpriteRenderer activeEffect;
+        private float activeEffectBaseScale;
+        private int wavesSpawned;
+        private SpriteRenderer aura;
+        private float auraTimer;
+
+        // La embestida ya conectó y se detuvo (súper de Alex y Panchito).
+        public bool DashStopped { get; private set; }
+
+        // Lo llama AttackHitbox cuando el golpe conecta (no bloqueado).
+        public void OnHitConnected()
+        {
+            if (CurrentAttack != null && CurrentAttack.stopDashOnHit)
+            {
+                DashStopped = true;
+            }
+        }
 
         // ¿Está en la fase activa de un ataque que destruye proyectiles? (Tornado de Panchito)
         public bool DestroysProjectiles => Phase == AttackPhase.Active && CurrentAttack != null && CurrentAttack.destroysProjectiles;
@@ -69,6 +86,21 @@ namespace FightingRivals.Characters
             timer = 0f;
             Phase = AttackPhase.Startup;
             armorLeft = attack.armorHits;
+            DashStopped = false;
+            wavesSpawned = 0;
+            RemoveActiveEffect();
+            RemoveAura();
+            if (attack.auraFrames != null && attack.auraFrames.Length > 0)
+            {
+                CreateAura(attack);
+            }
+
+            // Súper: pantalla oscura 1 s y aviso.
+            if (attack.superCost > 0)
+            {
+                ScreenDarken.Show(1f);
+                FloatingText.Spawn("¡SÚPER!", (Vector3)fighter.Body.position + Vector3.up * 2.6f, new Color(1f, 0.85f, 0.1f));
+            }
             RemoveStretch();
             if (attack.stretchSegment != null)
             {
@@ -88,6 +120,8 @@ namespace FightingRivals.Characters
             CurrentAttack = null;
             Phase = AttackPhase.None;
             RemoveStretch();
+            RemoveActiveEffect();
+            RemoveAura();
         }
 
         // Destello al desaparecer/reaparecer: el efecto propio del ataque (eléctrico en Elias)
@@ -102,6 +136,120 @@ namespace FightingRivals.Characters
             else if (hitbox != null)
             {
                 HitEffect.Spawn(hitbox.hitEffect, position, true);
+            }
+        }
+
+        // Efecto que acompaña la fase activa (llamarada de Pedro): se estira al ancho de la hitbox.
+        private void CreateActiveEffect(AttackData attack)
+        {
+            var effectObject = new GameObject("Efecto " + attack.attackName);
+            effectObject.transform.SetParent(transform, false);
+            effectObject.transform.localPosition = new Vector3(attack.hitboxOffset.x * fighter.FacingDirection, attack.hitboxOffset.y, 0f);
+
+            activeEffect = effectObject.AddComponent<SpriteRenderer>();
+            activeEffect.sprite = attack.activeEffectFrames[0];
+            activeEffect.flipX = fighter.FacingDirection < 0;
+            activeEffect.sortingOrder = 50;
+
+            var spriteWidth = attack.activeEffectFrames[0].bounds.size.x;
+            // Empieza más chico y al crecer termina del largo de la hitbox.
+            var startWidth = attack.hitboxSize.x / Mathf.Max(1f, attack.activeEffectGrow);
+            activeEffectBaseScale = spriteWidth > 0f ? startWidth / spriteWidth : 1f;
+            effectObject.transform.localScale = new Vector3(activeEffectBaseScale, activeEffectBaseScale, 1f);
+        }
+
+        private void UpdateActiveEffect(AttackData attack)
+        {
+            if (activeEffect == null || attack.activeEffectFrames == null)
+            {
+                return;
+            }
+
+            var t = Mathf.Clamp01((timer - attack.startup) / Mathf.Max(0.01f, attack.active));
+            var index = Mathf.Min(attack.activeEffectFrames.Length - 1, (int)(t * attack.activeEffectFrames.Length));
+            activeEffect.sprite = attack.activeEffectFrames[index];
+
+            // Crece mientras sale, sin despegarse de su inicio (la boca de Pedro).
+            var grow = Mathf.Lerp(1f, attack.activeEffectGrow, t);
+            var scale = activeEffectBaseScale * grow;
+            activeEffect.transform.localScale = new Vector3(scale, scale, 1f);
+            var startX = attack.hitboxOffset.x - attack.hitboxSize.x * 0.5f;
+            var centerX = startX + attack.hitboxSize.x / Mathf.Max(1f, attack.activeEffectGrow) * grow * 0.5f;
+            activeEffect.transform.localPosition = new Vector3(centerX * fighter.FacingDirection, attack.hitboxOffset.y, 0f);
+        }
+
+        // Ondas visuales repartidas en la fase activa: una por cada golpe (súper de Leo).
+        private void SpawnWaves(AttackData attack)
+        {
+            if (Phase != AttackPhase.Active || attack.waveFrames == null || attack.waveFrames.Length == 0)
+            {
+                return;
+            }
+
+            var total = Mathf.Max(1, attack.hitCount);
+            var due = Mathf.Min(total, 1 + (int)((timer - attack.startup) / (attack.active / total)));
+            while (wavesSpawned < due)
+            {
+                var start = fighter.Body.position + new Vector2(
+                    (attack.hitboxOffset.x - attack.hitboxSize.x * 0.5f) * fighter.FacingDirection, attack.hitboxOffset.y);
+                // Alternan un poco de altura para que no se vean todas iguales.
+                start.y += (wavesSpawned % 2 == 0 ? 0.25f : -0.25f);
+                EffectWave.Spawn(attack.waveFrames, start, fighter.FacingDirection, attack.hitboxSize.x);
+                // Dos ondas chicas en diagonal (arriba y abajo) para que se vea como explosión.
+                EffectWave.Spawn(attack.waveFrames, start, fighter.FacingDirection, attack.hitboxSize.x * 0.7f, 0.55f, 1.2f);
+                EffectWave.Spawn(attack.waveFrames, start, fighter.FacingDirection, attack.hitboxSize.x * 0.7f, 0.55f, -1.0f);
+                wavesSpawned++;
+            }
+        }
+
+        // Aura detrás del luchador, apoyada en sus pies y con el mismo tamaño de pixel que él.
+        private void CreateAura(AttackData attack)
+        {
+            var visual = GetComponentInChildren<FighterVisual>();
+            var visualRenderer = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+            var pixelScale = (visual != null ? Mathf.Abs(visual.transform.lossyScale.y) : 1f) * attack.auraScale;
+
+            var auraObject = new GameObject("Aura " + attack.attackName);
+            auraObject.transform.SetParent(transform, false);
+            auraObject.transform.localScale = new Vector3(pixelScale, pixelScale, 1f);
+
+            aura = auraObject.AddComponent<SpriteRenderer>();
+            aura.sprite = attack.auraFrames[0];
+            aura.sortingOrder = visualRenderer != null ? visualRenderer.sortingOrder - 1 : -1;
+
+            // Los pies están en la base del objeto Visual; el sprite del aura tiene el pivote al centro.
+            var feetY = visual != null ? visual.transform.localPosition.y : 0f;
+            var halfHeight = attack.auraFrames[0].bounds.size.y * pixelScale * 0.5f;
+            auraObject.transform.localPosition = new Vector3(0f, feetY + halfHeight * 0.72f, 0f);
+            auraTimer = 0f;
+        }
+
+        private void UpdateAura(AttackData attack)
+        {
+            if (aura == null)
+            {
+                return;
+            }
+
+            auraTimer += Time.deltaTime;
+            aura.sprite = attack.auraFrames[(int)(auraTimer * 12f) % attack.auraFrames.Length];
+        }
+
+        private void RemoveAura()
+        {
+            if (aura != null)
+            {
+                Destroy(aura.gameObject);
+                aura = null;
+            }
+        }
+
+        private void RemoveActiveEffect()
+        {
+            if (activeEffect != null)
+            {
+                Destroy(activeEffect.gameObject);
+                activeEffect = null;
             }
         }
 
@@ -139,9 +287,19 @@ namespace FightingRivals.Characters
                 stretch.SetAmount(GetStretchAmount(attack));
             }
 
+            UpdateActiveEffect(attack);
+            SpawnWaves(attack);
+            UpdateAura(attack);
+
             if (Phase == AttackPhase.Startup && timer >= attack.startup)
             {
                 Phase = AttackPhase.Active;
+                if (attack.invisibleDuringActive)
+                {
+                    // Súper de Elias: desaparece con destello pero SÍ golpea.
+                    SpawnFlash();
+                }
+
                 if (attack.counterAttack != null)
                 {
                     // Guardia: solo espera a que lo golpeen (CombatResolver lanza el contraataque).
@@ -160,6 +318,11 @@ namespace FightingRivals.Characters
                 {
                     hitbox.Activate(attack, fighter);
                 }
+
+                if (attack.activeEffectFrames != null && attack.activeEffectFrames.Length > 0)
+                {
+                    CreateActiveEffect(attack);
+                }
             }
 
             if (Phase == AttackPhase.Active && timer >= attack.startup + attack.active)
@@ -170,10 +333,16 @@ namespace FightingRivals.Characters
                     hitbox.Deactivate();
                 }
 
+                RemoveActiveEffect();
+
                 if (attack.teleportBehindDistance > 0f)
                 {
                     fighter.TeleportBehindOpponent(attack.teleportBehindDistance);
                     SpawnFlash();
+                }
+                else if (attack.invisibleDuringActive)
+                {
+                    SpawnFlash(); // Reaparece.
                 }
             }
 
@@ -182,6 +351,8 @@ namespace FightingRivals.Characters
                 CurrentAttack = null;
                 Phase = AttackPhase.None;
                 RemoveStretch();
+                RemoveActiveEffect();
+                RemoveAura();
                 fighter.OnAttackFinished();
             }
         }
