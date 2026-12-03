@@ -65,6 +65,7 @@ namespace FightingRivals.EditorTools
             public int[] superFrameOrder;
             public float superAnimSpeed = 1f;       // >1 = el súper se ve más rápido.           // Orden propio de los cuadros del súper (repetir el puñetazo de Alex).            // >0 = el especial se repite en bucle a estos cuadros por segundo (Tornado).                   // true = tiene pesado propio (Data/Combat/Especiales/<Nombre>_Pesado).
             public string super;
+            public bool isBoss;                     // true = jefe final: se genera, pero no sale en la selección.
 
             public CharacterConfig(string name, string lightAttack, string heavyAttack,
                 float sizeMultiplier = 1f, float lightAnimSpeed = 1f, float heavyAnimSpeed = 1f, float blockAnimSpeed = 1f)
@@ -97,6 +98,10 @@ namespace FightingRivals.EditorTools
             new CharacterConfig("Panchito", "Punetazo", "DemoledorAlzar+DemoledorAzote", 1.15f, 1.25f, 1.25f, 1.25f)
                 { super = "SuperAgachar+SuperCarrera+SuperAzote", superAnimSpeed = 1.8f, special = "Tornado", ownHeavy = true, specialLoopFps = 16f },
             new CharacterConfig("Pedro", "Punetazo", "Botellazo", 1f, 1.25f, 1.25f, 1.25f) { super = "SuperEncendedor+SuperEscupir", superAnimSpeed = 1.6f, special = "EmbestidaMoto", specialAnimSpeed = 1f },
+            // El Sinodal (jefe final, solo CPU). Tamaño 1.3: su Idle mide también el martillo sobre el
+            // hombro, así que sin compensar se vería más chico que los demás; así queda un poco más grande.
+            // Especiales y súper se agregan en el paso de programar al jefe.
+            new CharacterConfig("Sinodal", "Punetazo", "Gabinetazo", 1.3f, 1.25f, 1.25f, 1.25f) { isBoss = true },
         };
 
         private int playerIndex = 0;
@@ -173,7 +178,8 @@ namespace FightingRivals.EditorTools
             foreach (var character in Characters)
             {
                 var data = BuildCharacterData(character);
-                if (data != null)
+                // El jefe tiene su CharacterData (para pelear contra él), pero no entra a la selección.
+                if (data != null && !character.isBoss)
                 {
                     list.Add(data);
                 }
@@ -971,11 +977,21 @@ namespace FightingRivals.EditorTools
             var feetX = FeetCenterX(first, firstBounds.yMin);
             DestroyImmediate(first);
 
-            foreach (var path in paths)
+            for (var i = 0; i < paths.Count; i++)
             {
+                var path = paths[i];
                 var texture = LoadReadable(path);
                 var bounds = OpaqueBounds(texture);
-                var pivot = new Vector2(feetX / texture.width, bounds.yMin / (float)texture.height);
+                var bottom = bounds.yMin;
+                // Sinodal: en el último cuadro el martillo tirado queda más abajo que el cuerpo
+                // (está dibujado por delante). El suelo se toma del cuerpo, 26 px más arriba;
+                // si no, el cuerpo acostado se ve flotando.
+                if (i == paths.Count - 1 && path.Contains("/Sinodal/"))
+                {
+                    bottom += 26;
+                }
+
+                var pivot = new Vector2(feetX / texture.width, bottom / (float)texture.height);
                 DestroyImmediate(texture);
                 ApplyPivot(path, pivot);
             }
