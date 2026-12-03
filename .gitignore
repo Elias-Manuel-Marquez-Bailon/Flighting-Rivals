@@ -56,3 +56,6 @@ desktop.ini
 
 # Fotos reales de la universidad (pueden tener personas): solo locales, no subir
 Fotos_Escenarios/
+
+# GIF de simulaciones (se generan con Docs/Simulaciones/generar_simulaciones.py; se comparten por Drive)
+Docs/Simulaciones/**/*.gif
