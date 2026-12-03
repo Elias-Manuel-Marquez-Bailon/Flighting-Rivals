@@ -108,3 +108,14 @@ Fecha de descarga: 01/12/2026
 Uso en el juego: Assets/_Project/Art/Efectos/Impacto/
 Cambios realizados: Escalado a 96x96, cuadros vacíos del final quitados; versión de bloqueo (ImpactoBloqueo_XX) con el tono girado de naranja a azul por script; importados como Sprite, filtro Point, sin compresión
 ```
+
+``` text
+Nombre: Destello eléctrico del Blink de Elias (22 cuadros)
+Autor: Generado por el equipo con el VFX workbench de PixelLab (preset volt_impact ajustado; plan de pago)
+URL de origen: https://pixellab.ai
+Licencia: Términos de servicio de PixelLab; uso propio
+¿Requiere atribución?: No
+Fecha de descarga: 02/12/2026
+Uso en el juego: Assets/_Project/Art/Characters/Elias/Efectos/DestelloElectrico/
+Cambios realizados: Cortado de la hoja de 32 cuadros (se quitaron los 10 finales casi vacíos); importados como Sprite, filtro Point, sin compresión
+```
