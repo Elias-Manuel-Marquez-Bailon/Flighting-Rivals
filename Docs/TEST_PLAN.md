@@ -109,6 +109,19 @@ Pausa y opciones
 - [ ] Caminar, saltar, atacar ligero/pesado, bloquear, recibir golpe y K.O. usan las animaciones del personaje elegido.
 - [ ] Entrar a Play normal (sin "Probar pelea", tras reiniciar Unity) usa los personajes de los prefabs.
 
+## Especiales y barra de súper
+
+Probar con "Probar pelea" (o desde la selección); sin personaje elegido no hay especial.
+
+- [ ] Debajo de cada barra de vida aparece la barra de SÚPER vacía.
+- [ ] La barra sube al golpear (+8), al recibir golpe (+5) y al bloquear (+3); al llenarse se pone amarilla y parpadea "SÚPER LISTO (S)".
+- [ ] La barra se conserva entre rondas.
+- [ ] **Leo — Onda Acústica (E / botón East):** anima el especial y lanza el proyectil hacia donde mira; hace 60 de daño; se puede bloquear (efecto azul, sin daño).
+- [ ] Solo hay una onda de Leo en pantalla: pulsar E mientras vuela no lanza otra.
+- [ ] La onda desaparece al chocar con el rival o al salir de la arena, y al empezar una ronda nueva.
+- [ ] La CPU con Leo lanza ondas cuando el jugador está lejos.
+- [ ] Un personaje sin especial todavía no hace nada al pulsar E.
+
 ## Fase 7 --- Android (pendiente)
 
 Se añadirá cuando existan controles táctiles y una build de Android.

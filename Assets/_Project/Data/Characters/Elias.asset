@@ -27,6 +27,9 @@ MonoBehaviour:
     y: 0.14583333
     width: 0.33898306
     height: 0.6041667
+  heavyAttack: {fileID: 0}
+  specialAttack: {fileID: 0}
+  superAttack: {fileID: 0}
   abilities:
   - name: "Pu\xF1etazo salvaje"
     type: Ataque ligero

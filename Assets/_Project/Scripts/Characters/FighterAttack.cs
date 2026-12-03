@@ -27,9 +27,12 @@ namespace FightingRivals.Characters
         public AttackData CurrentAttack { get; private set; }
         public AttackPhase Phase { get; private set; } = AttackPhase.None;
         public bool IsAttacking => CurrentAttack != null;
+        public bool HasProjectile => projectile != null;
 
         private FighterController fighter;
         private float timer;
+        private Projectile projectile;
+        private StretchEffect stretch;
 
         private void Awake()
         {
@@ -46,6 +49,12 @@ namespace FightingRivals.Characters
             CurrentAttack = attack;
             timer = 0f;
             Phase = AttackPhase.Startup;
+            RemoveStretch();
+            if (attack.stretchSegment != null)
+            {
+                stretch = StretchEffect.Create(attack, fighter);
+            }
+
             AttackStarted?.Invoke(attack);
         }
 
@@ -58,6 +67,26 @@ namespace FightingRivals.Characters
 
             CurrentAttack = null;
             Phase = AttackPhase.None;
+            RemoveStretch();
+        }
+
+        private void RemoveStretch()
+        {
+            if (stretch != null)
+            {
+                Destroy(stretch.gameObject);
+                stretch = null;
+            }
+        }
+
+        // Se usa al empezar una ronda nueva para que no quede un proyectil volando.
+        public void DestroyProjectile()
+        {
+            if (projectile != null)
+            {
+                Destroy(projectile.gameObject);
+                projectile = null;
+            }
         }
 
         private void Update()
@@ -70,10 +99,20 @@ namespace FightingRivals.Characters
             timer += Time.deltaTime;
             var attack = CurrentAttack;
 
+            if (stretch != null)
+            {
+                stretch.SetAmount(GetStretchAmount(attack));
+            }
+
             if (Phase == AttackPhase.Startup && timer >= attack.startup)
             {
                 Phase = AttackPhase.Active;
-                if (hitbox != null)
+                if (attack.kind == AttackKind.Projectile)
+                {
+                    // El proyectil sale de la mano y avanza solo; la hitbox del luchador no se usa.
+                    projectile = Projectile.Spawn(attack, fighter, hitbox != null ? hitbox.hitEffect : null);
+                }
+                else if (hitbox != null)
                 {
                     hitbox.Activate(attack, fighter);
                 }
@@ -92,8 +131,29 @@ namespace FightingRivals.Characters
             {
                 CurrentAttack = null;
                 Phase = AttackPhase.None;
+                RemoveStretch();
                 fighter.OnAttackFinished();
             }
+        }
+
+        // Cuánto está estirado el tentáculo: crece en el arranque, completo en la fase activa
+        // y se recoge en la primera mitad de la recuperación.
+        private float GetStretchAmount(AttackData attack)
+        {
+            if (timer < attack.startup)
+            {
+                // Empieza a salir a la mitad del arranque, así se estira más rápido.
+                return attack.startup > 0f ? Mathf.Clamp01((timer / attack.startup - 0.5f) * 2f) : 1f;
+            }
+
+            if (timer < attack.startup + attack.active)
+            {
+                return 1f;
+            }
+
+            var retract = attack.recovery * 0.5f;
+            var t = timer - attack.startup - attack.active;
+            return retract > 0f ? Mathf.Clamp01(1f - t / retract) : 0f;
         }
     }
 }

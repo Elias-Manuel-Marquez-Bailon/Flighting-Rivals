@@ -49,7 +49,7 @@ namespace FightingRivals.UI
             // Si se sale de la escena estando en pausa, el tiempo vuelve a la normalidad.
             if (IsPaused)
             {
-                Time.timeScale = 1f;
+                Time.timeScale = MatchSetup.TimeScale;
             }
 
             if (runtimeControls != null)
@@ -136,7 +136,7 @@ namespace FightingRivals.UI
             }
 
             IsPaused = false;
-            Time.timeScale = 1f;
+            Time.timeScale = MatchSetup.TimeScale;
 
             if (pausePanel != null)
             {

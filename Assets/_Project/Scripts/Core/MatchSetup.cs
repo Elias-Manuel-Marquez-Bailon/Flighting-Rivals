@@ -21,6 +21,19 @@ namespace FightingRivals.Core
 
         public static bool IsFromMap => MapNodeIndex >= 0;
 
+        // ---------- Modo prueba (solo desde "Probar pelea" en el editor) ----------
+        // Sirven para ver bien los sprites de especiales y súper. En el juego normal quedan apagados.
+        public static bool TestCpuIdle;          // La CPU se queda quieta (no camina, no ataca, no bloquea).
+        public static bool TestFullSuper;        // El jugador siempre tiene la barra de súper llena.
+        public static float TimeScale = 1f;      // 1 = normal, 0.5 = cámara lenta.
+
+        public static void ClearTestMode()
+        {
+            TestCpuIdle = false;
+            TestFullSuper = false;
+            TimeScale = 1f;
+        }
+
         public static void Clear()
         {
             PlayerCharacter = null;

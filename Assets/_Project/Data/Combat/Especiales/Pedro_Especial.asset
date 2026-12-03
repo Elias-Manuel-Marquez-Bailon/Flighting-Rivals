@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e55e4a5cb1b5e9460b3897e7178805f3, type: 3}
+  m_Name: Pedro_Especial
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.AttackData
+  attackName: Embestida en Moto
+  damage: 100
+  farDamage: 0
+  fullDamageDistance: 2
+  startup: 0.26666668
+  active: 0.33333334
+  recovery: 0.43333334
+  hitboxOffset: {x: 0.8, y: -0.3}
+  hitboxSize: {x: 2.6, y: 2.4}
+  hitstun: 0.7
+  blockstun: 0.3
+  knockback: 9
+  kind: 0
+  cooldown: 4
+  superCost: 0
+  dashDistance: 7
+  pullToDistance: 0
+  stretchSegment: {fileID: 0}
+  stretchTip: {fileID: 0}
+  projectileFrames: []
+  projectileSpeed: 9
+  projectileHeight: 0.9
+  projectileFramesPerSecond: 12
+  swingSound: {fileID: 0}
+  hitSound: {fileID: 0}

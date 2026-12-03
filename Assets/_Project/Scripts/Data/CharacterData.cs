@@ -26,6 +26,14 @@ namespace FightingRivals.Data
                  "Sirve para centrarlo y que todos se vean del mismo tamaño en la selección.")]
         public Rect portraitBounds = new Rect(0f, 0f, 1f, 1f);
 
+        [Header("Ataques propios del personaje")]
+        [Tooltip("Ataque pesado propio (botón K). Vacío = usa el pesado común de FighterStats.")]
+        public AttackData heavyAttack;
+        [Tooltip("Ataque especial (botón E). Vacío = este personaje todavía no tiene especial.")]
+        public AttackData specialAttack;
+        [Tooltip("Súper (botón S). Cuesta la barra de súper completa.")]
+        public AttackData superAttack;
+
         [Tooltip("Habilidades que se muestran en la selección de personaje (solo informativo).")]
         public Ability[] abilities;
     }

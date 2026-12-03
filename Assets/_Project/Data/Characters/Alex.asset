@@ -27,6 +27,9 @@ MonoBehaviour:
     y: 0.14583333
     width: 0.43269232
     height: 0.5989583
+  heavyAttack: {fileID: 0}
+  specialAttack: {fileID: 0}
+  superAttack: {fileID: 0}
   abilities:
   - name: Palma de fuego
     type: Ataque ligero

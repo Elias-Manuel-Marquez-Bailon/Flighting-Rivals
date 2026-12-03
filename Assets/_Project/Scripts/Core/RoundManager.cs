@@ -67,6 +67,8 @@ namespace FightingRivals.Core
                 return;
             }
 
+            fighter.SetCharacter(character);
+
             var visual = fighter.GetComponentInChildren<FighterVisual>(true);
             if (visual != null)
             {
@@ -89,6 +91,9 @@ namespace FightingRivals.Core
             playerStartPosition = player.transform.position;
             cpuStartPosition = cpu.transform.position;
 
+            // Modo prueba: cámara lenta (en el juego normal vale 1).
+            Time.timeScale = MatchSetup.TimeScale;
+
             TimeLeft = settings.roundTime;
             UpdateTimerDisplay();
             StartIntro();
@@ -109,6 +114,12 @@ namespace FightingRivals.Core
 
         private void Update()
         {
+            // Modo prueba: barra de súper siempre llena para probar los súper.
+            if (MatchSetup.TestFullSuper && player != null && !player.SuperReady)
+            {
+                player.AddSuperMeter(player.SuperMeterMax);
+            }
+
             switch (phase)
             {
                 case RoundPhase.Intro:

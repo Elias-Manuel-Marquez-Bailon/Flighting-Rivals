@@ -33,12 +33,35 @@ namespace FightingRivals.Combat
             if (defender.IsBlockingAgainst(attackerX))
             {
                 defender.ReceiveBlock(attack, pushDirection);
+                GiveSuperMeter(defender, defender.stats != null ? defender.stats.meterOnBlock : 0);
                 return HitResult.Blocked;
             }
 
             defender.ReceiveHit(attack, pushDirection);
-            defender.Health.TakeDamage(attack.damage);
+            var distance = UnityEngine.Mathf.Abs(defender.Body.position.x - attackerX);
+            defender.Health.TakeDamage(attack.GetDamage(distance));
+
+            if (attack.pullToDistance > 0f)
+            {
+                defender.PullToward(attackerX, attack.pullToDistance);
+            }
+
+            // El súper no carga barra (si no, se podría encadenar uno tras otro).
+            if (attack.superCost == 0)
+            {
+                GiveSuperMeter(attacker, attacker.stats != null ? attacker.stats.meterOnHit : 0);
+            }
+
+            GiveSuperMeter(defender, defender.stats != null ? defender.stats.meterOnGetHit : 0);
             return HitResult.Hit;
+        }
+
+        private static void GiveSuperMeter(FighterController fighter, int amount)
+        {
+            if (fighter.State != FighterState.KO)
+            {
+                fighter.AddSuperMeter(amount);
+            }
         }
     }
 }

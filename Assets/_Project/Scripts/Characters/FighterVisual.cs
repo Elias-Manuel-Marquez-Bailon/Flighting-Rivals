@@ -14,7 +14,7 @@ namespace FightingRivals.Characters
     //       State (Int)       0 Idle, 1 Moving, 2 Jumping, 3 Attacking, 4 Blocking, 5 Hitstun, 6 KO
     //       SpeedX (Float)    velocidad horizontal absoluta
     //       Grounded (Bool)   true si está en el suelo
-    //       AttackType (Int)  1 ligero, 2 pesado (se fija al empezar el ataque)
+    //       AttackType (Int)  1 ligero, 2 pesado, 3 especial, 4 súper (se fija al empezar el ataque)
     //       Attack (Trigger)  se dispara al empezar un ataque
     //       Hit (Trigger)     se dispara al recibir un golpe
     //   - Cuando haya animaciones reales, desmarca "Use Placeholder Effects" para quitar
@@ -152,9 +152,25 @@ namespace FightingRivals.Characters
 
         private void OnAttackStarted(AttackData attack)
         {
-            var isHeavy = fighter.stats != null && attack == fighter.stats.heavyAttack;
-            SetAnimatorInt(AttackTypeParam, isHeavy ? 2 : 1);
+            SetAnimatorInt(AttackTypeParam, GetAttackType(attack));
             SetAnimatorTrigger(AttackParam);
+        }
+
+        // 1 ligero, 2 pesado, 3 especial, 4 súper.
+        private int GetAttackType(AttackData attack)
+        {
+            var character = fighter.Character;
+            if (character != null && attack == character.superAttack)
+            {
+                return 4;
+            }
+
+            if (character != null && attack == character.specialAttack)
+            {
+                return 3;
+            }
+
+            return attack == fighter.HeavyAttackData ? 2 : 1;
         }
 
         private void OnHitReceived(AttackData attack)

@@ -34,6 +34,7 @@ namespace FightingRivals.EditorTools
         private const string CharacterDataFolder = "Assets/_Project/Data/Characters";
         public const string RosterPath = CharacterDataFolder + "/CharacterRoster.asset";
         private const string FightScenePath = "Assets/_Project/Scenes/FightScene.unity";
+        private const string SpecialsFolder = "Assets/_Project/Data/Combat/Especiales";
 
         // Altura que debe medir el personaje en pantalla (unidades del mundo; la cámara ve 10.8 de alto).
         // Todos los personajes se escalan para medir lo mismo, sin importar el tamaño de su lienzo.
@@ -55,6 +56,11 @@ namespace FightingRivals.EditorTools
             public float lightAnimSpeed;
             public float heavyAnimSpeed;
             public float blockAnimSpeed;
+            // Carpetas del especial y del súper (vacío = todavía no tiene).
+            public string special;
+            public float specialAnimSpeed = 1.3f;   // >1 = el especial se ve más rápido.
+            public bool ownHeavy;                   // true = tiene pesado propio (Data/Combat/Especiales/<Nombre>_Pesado).
+            public string super;
 
             public CharacterConfig(string name, string lightAttack, string heavyAttack,
                 float sizeMultiplier = 1f, float lightAnimSpeed = 1f, float heavyAnimSpeed = 1f, float blockAnimSpeed = 1f)
@@ -71,19 +77,22 @@ namespace FightingRivals.EditorTools
 
         private static readonly CharacterConfig[] Characters =
         {
-            new CharacterConfig("Leo", "Punetazo", "Guitarrazo", 1f, 1.25f, 1.25f, 1.25f),
+            new CharacterConfig("Leo", "Punetazo", "Guitarrazo", 1f, 1.25f, 1.25f, 1.25f) { special = "OndaAcustica" },
             new CharacterConfig("Alex", "PalmaDeFuego", "PatadaCarmesi", 1f, 1.25f, 1.25f, 1.25f),
             //                   nombre      ligero             pesado       tamaño ligero pesado bloqueo
             new CharacterConfig("Elias", "PunetazoSalvaje", "Empujon", 1f, 1.25f, 1.25f, 1.25f),
             // Oscar: el más agresivo, sobre todo el látigo del simbionte.
-            new CharacterConfig("Oscar", "Zarpazo", "Latigo", 1f, 1.9f, 2.2f, 1.25f),
+            new CharacterConfig("Oscar", "Zarpazo", "Latigo", 1f, 1.9f, 2.2f, 1.25f) { special = "Tentaculo", ownHeavy = true },
             // Panchito: es el tanque, se ve más grande; la bola de metal (Tornado) más rápida.
             new CharacterConfig("Panchito", "Punetazo", "Tornado", 1.15f, 1.25f, 1.5f, 1.25f),
-            new CharacterConfig("Pedro", "Punetazo", "Botellazo", 1f, 1.25f, 1.25f, 1.25f),
+            new CharacterConfig("Pedro", "Punetazo", "Botellazo", 1f, 1.25f, 1.25f, 1.25f) { special = "EmbestidaMoto", specialAnimSpeed = 1f },
         };
 
         private int playerIndex = 0;
         private int cpuIndex = 1;
+        private bool testCpuIdle = true;
+        private bool testSlowMotion;
+        private bool testFullSuper;
 
         [MenuItem("Fighting Rivals/Sprites en combate...")]
         public static void Open()
@@ -116,8 +125,18 @@ namespace FightingRivals.EditorTools
                 BuildAllCharacterData();
             }
 
+            EditorGUILayout.LabelField("Modo prueba (solo para ver sprites)", EditorStyles.boldLabel);
+            testCpuIdle = EditorGUILayout.Toggle("CPU quieto", testCpuIdle);
+            testSlowMotion = EditorGUILayout.Toggle("Cámara lenta (x0.5)", testSlowMotion);
+            testFullSuper = EditorGUILayout.Toggle("Súper siempre lleno", testFullSuper);
+
             if (GUILayout.Button("Probar pelea con Jugador y CPU elegidos"))
             {
+                MatchSetup.TestCpuIdle = testCpuIdle;
+                MatchSetup.TimeScale = testSlowMotion ? 0.5f : 1f;
+                MatchSetup.TestFullSuper = testFullSuper;
+                // Al salir de Play se apaga el modo prueba para que el juego normal no lo herede.
+                EditorApplication.playModeStateChanged += ClearTestModeOnExit;
                 TestFight(Characters[playerIndex], Characters[cpuIndex]);
             }
         }
@@ -168,6 +187,8 @@ namespace FightingRivals.EditorTools
             data.animator = controller;
             data.visualScale = GetVisualScale(character);
             data.idleSprite = GetFirstIdleSprite(controller);
+            data.specialAttack = EnsureSpecialAttack(character);
+            data.heavyAttack = EnsureOwnHeavyAttack(character);
             EditorUtility.SetDirty(data);
             return data;
         }
@@ -193,6 +214,15 @@ namespace FightingRivals.EditorTools
             MatchSetup.CpuCharacter = cpuData;
             EditorSceneManager.OpenScene(FightScenePath);
             EditorApplication.isPlaying = true;
+        }
+
+        private static void ClearTestModeOnExit(PlayModeStateChange change)
+        {
+            if (change == PlayModeStateChange.EnteredEditMode)
+            {
+                MatchSetup.ClearTestMode();
+                EditorApplication.playModeStateChanged -= ClearTestModeOnExit;
+            }
         }
 
         private static Sprite GetFirstIdleSprite(AnimatorController controller)
@@ -254,6 +284,14 @@ namespace FightingRivals.EditorTools
             var light = BuildClipWithDuration(root, character.lightAttack, outFolder, lightDuration);
             var heavy = BuildClipWithDuration(root, character.heavyAttack, outFolder, heavyDuration);
 
+            AnimationClip special = null;
+            var specialData = EnsureSpecialAttack(character);
+            if (specialData != null)
+            {
+                // El especial se anima durante todo el ataque para que se vea bien el lanzamiento.
+                special = BuildClipWithDuration(root, character.special, outFolder, specialData.TotalDuration / character.specialAnimSpeed);
+            }
+
             if (idle == null)
             {
                 Debug.LogError(character.name + ": falta la carpeta Idle con frames.");
@@ -282,9 +320,140 @@ namespace FightingRivals.EditorTools
             // Los ataques entran con el trigger "Attack" para poder repetir el mismo ataque seguido.
             AddAttackTransition(machine, AddState(machine, "AtaqueLigero", light ?? idle), 1);
             AddAttackTransition(machine, AddState(machine, "AtaquePesado", heavy ?? idle), 2);
+            if (special != null)
+            {
+                AddAttackTransition(machine, AddState(machine, "Especial", special), 3);
+            }
 
             EditorUtility.SetDirty(controller);
             return controller;
+        }
+
+        // ---------- Especiales ----------
+
+        // Crea el AttackData del especial con los valores de la ficha (Docs/Personajes/Ficha_*.md §4)
+        // solo si todavía no existe: si ya existe se respeta lo que se haya ajustado en el Inspector.
+        // Los frames de la ficha están a 60 fps (14 f = 0.233 s).
+        // Pesado propio: copia los tiempos del pesado común y cambia alcance y daño.
+        // Igual que el especial, solo se crea si falta.
+        private static AttackData EnsureOwnHeavyAttack(CharacterConfig character)
+        {
+            if (!character.ownHeavy)
+            {
+                return null;
+            }
+
+            if (!AssetDatabase.IsValidFolder(SpecialsFolder))
+            {
+                AssetDatabase.CreateFolder("Assets/_Project/Data/Combat", "Especiales");
+            }
+
+            var path = SpecialsFolder + "/" + character.name + "_Pesado.asset";
+            var attack = AssetDatabase.LoadAssetAtPath<AttackData>(path);
+            if (attack != null)
+            {
+                return attack;
+            }
+
+            var common = AssetDatabase.LoadAssetAtPath<AttackData>(HeavyAttackPath);
+            attack = common != null ? Instantiate(common) : CreateInstance<AttackData>();
+            switch (character.name)
+            {
+                case "Oscar":
+                    // Látigo de biomasa: llega hasta la punta del dibujo (~5 u).
+                    // De cerca pega fuerte (110) y en la punta poco (40).
+                    attack.attackName = "Látigo de biomasa";
+                    attack.damage = 110;
+                    attack.farDamage = 40;
+                    attack.fullDamageDistance = 2f;
+                    attack.hitboxOffset = new Vector2(2.9f, 0.35f);
+                    attack.hitboxSize = new Vector2(4.4f, 1.05f);
+                    break;
+            }
+
+            AssetDatabase.CreateAsset(attack, path);
+            return attack;
+        }
+
+        private static AttackData EnsureSpecialAttack(CharacterConfig character)
+        {
+            if (string.IsNullOrEmpty(character.special))
+            {
+                return null;
+            }
+
+            if (!AssetDatabase.IsValidFolder(SpecialsFolder))
+            {
+                AssetDatabase.CreateFolder("Assets/_Project/Data/Combat", "Especiales");
+            }
+
+            var path = SpecialsFolder + "/" + character.name + "_Especial.asset";
+            var attack = AssetDatabase.LoadAssetAtPath<AttackData>(path);
+            if (attack != null)
+            {
+                return attack;
+            }
+
+            attack = CreateInstance<AttackData>();
+            switch (character.name)
+            {
+                case "Leo":
+                    // Onda Acústica: proyectil, 60 de daño, solo 1 en pantalla.
+                    attack.attackName = "Onda Acústica";
+                    attack.kind = AttackKind.Projectile;
+                    attack.damage = 60;
+                    attack.startup = 14f / 60f;
+                    attack.active = 0.05f;
+                    attack.recovery = 20f / 60f;
+                    attack.hitboxOffset = new Vector2(1.2f, 0.5f);
+                    attack.hitboxSize = new Vector2(1.1f, 0.8f);
+                    attack.hitstun = 0.3f;
+                    attack.blockstun = 0.2f;
+                    attack.knockback = 3f;
+                    attack.projectileFrames = LoadFrames(CharactersFolder + "/Leo/Proyectil", false).ToArray();
+                    attack.projectileSpeed = 12f;
+                    attack.projectileFramesPerSecond = 16f;
+                    attack.projectileHeight = 0.9f;
+                    break;
+
+                case "Oscar":
+                    // Tentáculo Atractor: golpe largo y recto; si conecta jala al rival junto a Oscar.
+                    // Si lo bloquean no jala y Oscar queda expuesto (recuperación larga).
+                    attack.attackName = "Tentáculo Atractor";
+                    attack.damage = 20;
+                    attack.startup = 14f / 60f;
+                    attack.active = 0.12f;
+                    attack.recovery = 26f / 60f;
+                    attack.hitboxOffset = new Vector2(4.1f, 1.2f);
+                    attack.hitboxSize = new Vector2(3.8f, 0.6f);
+                    attack.hitstun = 0.55f;
+                    attack.blockstun = 0.2f;
+                    attack.knockback = 0f;
+                    attack.pullToDistance = 1.8f;
+                    attack.stretchSegment = AssetDatabase.LoadAssetAtPath<Sprite>(CharactersFolder + "/Oscar/Biomasa/Tentaculo_Tramo.png");
+                    attack.stretchTip = AssetDatabase.LoadAssetAtPath<Sprite>(CharactersFolder + "/Oscar/Biomasa/Tentaculo_Punta.png");
+                    break;
+
+                case "Pedro":
+                    // Embestida en Moto: avanza ~7 u atravesando al rival. Si conecta lo manda lejos.
+                    // Si falla o se la bloquean, termina de espaldas y es castigable. Enfriamiento 4 s.
+                    attack.attackName = "Embestida en Moto";
+                    attack.damage = 100;
+                    attack.startup = 16f / 60f;
+                    attack.active = 20f / 60f;
+                    attack.recovery = 26f / 60f;
+                    attack.dashDistance = 7f;
+                    attack.hitboxOffset = new Vector2(0.8f, -0.3f);
+                    attack.hitboxSize = new Vector2(2.6f, 2.4f);
+                    attack.hitstun = 0.7f;
+                    attack.blockstun = 0.3f;
+                    attack.knockback = 9f;
+                    attack.cooldown = 4f;
+                    break;
+            }
+
+            AssetDatabase.CreateAsset(attack, path);
+            return attack;
         }
 
         private static AnimatorState AddState(AnimatorStateMachine machine, string name, Motion motion)
@@ -365,7 +534,8 @@ namespace FightingRivals.EditorTools
             return clip;
         }
 
-        private static List<Sprite> LoadFrames(string folder)
+        // feetPivot = false para proyectiles y efectos: conservan el pivote al centro.
+        private static List<Sprite> LoadFrames(string folder, bool feetPivot = true)
         {
             var sprites = new List<Sprite>();
             if (!AssetDatabase.IsValidFolder(folder))
@@ -378,7 +548,10 @@ namespace FightingRivals.EditorTools
                 .OrderBy(p => p)
                 .ToList();
 
-            SetFeetPivot(paths);
+            if (feetPivot)
+            {
+                SetFeetPivot(paths);
+            }
 
             foreach (var path in paths)
             {

@@ -23,5 +23,14 @@ namespace FightingRivals.Data
         [Header("Ataques")]
         public AttackData lightAttack;
         public AttackData heavyAttack;
+
+        [Header("Barra de súper")]
+        public int superMeterMax = 100;
+        [Tooltip("Lo que se gana al golpear al rival.")]
+        public int meterOnHit = 8;
+        [Tooltip("Lo que se gana al recibir un golpe.")]
+        public int meterOnGetHit = 5;
+        [Tooltip("Lo que se gana al bloquear.")]
+        public int meterOnBlock = 3;
     }
 }

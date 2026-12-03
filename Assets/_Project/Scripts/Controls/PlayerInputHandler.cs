@@ -22,6 +22,8 @@ namespace FightingRivals.Controls
         private InputAction lightAttackAction;
         private InputAction heavyAttackAction;
         private InputAction blockAction;
+        private InputAction specialAction;
+        private InputAction superAction;
 
         private void Awake()
         {
@@ -43,6 +45,8 @@ namespace FightingRivals.Controls
             lightAttackAction = fighterMap.FindAction("LightAttack", true);
             heavyAttackAction = fighterMap.FindAction("HeavyAttack", true);
             blockAction = fighterMap.FindAction("Block", true);
+            specialAction = fighterMap.FindAction("Special", true);
+            superAction = fighterMap.FindAction("Super", true);
         }
 
         private void OnEnable()
@@ -87,6 +91,16 @@ namespace FightingRivals.Controls
             if (heavyAttackAction.WasPressedThisFrame())
             {
                 fighter.HeavyAttack();
+            }
+
+            if (specialAction.WasPressedThisFrame())
+            {
+                fighter.SpecialAttack();
+            }
+
+            if (superAction.WasPressedThisFrame())
+            {
+                fighter.SuperAttack();
             }
         }
     }
