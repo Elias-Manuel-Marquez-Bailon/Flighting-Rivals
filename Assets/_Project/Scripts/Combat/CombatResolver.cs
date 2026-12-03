@@ -14,15 +14,26 @@ namespace FightingRivals.Combat
 
     public static class CombatResolver
     {
-        public static HitResult ResolveHit(FighterController attacker, FighterController defender, AttackData attack)
+        // isProjectile = true cuando el golpe viene de un proyectil (la guardia de Alex no lo detiene).
+        public static HitResult ResolveHit(FighterController attacker, FighterController defender, AttackData attack,
+            bool isProjectile = false)
         {
             if (attacker == null || defender == null || attack == null)
             {
                 return HitResult.None;
             }
 
-            if (defender.State == FighterState.KO)
+            // KO o invisible (Blink de Elias): el golpe no le hace nada.
+            if (defender.State == FighterState.KO || defender.IsInvisible)
             {
+                return HitResult.None;
+            }
+
+            // Guardia del Dragón: golpe cuerpo a cuerpo (no súper) durante la ventana = sin daño y contraataque.
+            if (!isProjectile && attack.superCost == 0 && defender.Attack.IsGuarding)
+            {
+                attacker.ReceiveCounterFreeze();
+                defender.StartCounter();
                 return HitResult.None;
             }
 

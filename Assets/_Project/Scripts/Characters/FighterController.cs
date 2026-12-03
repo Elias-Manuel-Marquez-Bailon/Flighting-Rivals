@@ -44,8 +44,44 @@ namespace FightingRivals.Characters
         public int SuperMeterMax => stats != null ? stats.superMeterMax : 100;
         public bool SuperReady => SuperMeter >= SuperMeterMax;
 
+        // Barra llena Y el personaje tiene súper (mientras no lo tenga, no se intenta usar).
+        public bool CanUseSuper => SuperReady && Character != null && Character.superAttack != null;
+
         // Segundos que faltan para poder usar otra vez el especial (0 = listo).
         public float SpecialCooldownLeft => Mathf.Max(0f, specialCooldownTimer);
+
+        // Usos del especial que quedan antes del tiempo de espera (Leo: 3 ondas).
+        public int SpecialChargesLeft
+        {
+            get
+            {
+                var special = Character != null ? Character.specialAttack : null;
+                var charges = special != null ? Mathf.Max(1, special.charges) : 1;
+                return charges - specialUsesSpent;
+            }
+        }
+
+        // Invisible e intocable (Blink de Elias, durante su fase activa).
+        public bool IsInvisible => State == FighterState.Attacking && Attack.Phase == FighterAttack.AttackPhase.Active &&
+                                   Attack.CurrentAttack != null && Attack.CurrentAttack.teleportBehindDistance > 0f;
+
+        // Reaparece detrás del rival (del lado de su espalda) y ya mirándolo.
+        public void TeleportBehindOpponent(float distance)
+        {
+            if (opponent == null)
+            {
+                return;
+            }
+
+            var opponentX = opponent.Body.position.x;
+            var side = opponentX >= body.position.x ? 1f : -1f;
+            var newPosition = new Vector2(opponentX + side * distance, body.position.y);
+            body.position = newPosition;
+            transform.position = newPosition;
+            body.linearVelocity = Vector2.zero;
+            FacingDirection = side > 0f ? -1 : 1;
+            ClampInsideArena();
+        }
 
         // Está en plena embestida (avanza solo y atraviesa al rival).
         public bool IsDashing => State == FighterState.Attacking && Attack.Phase == FighterAttack.AttackPhase.Active &&
@@ -61,6 +97,11 @@ namespace FightingRivals.Characters
         private bool blockHeld;
         private float stunTimer;
         private float specialCooldownTimer;
+        private int specialUsesSpent;
+        private float counterFreezeTimer;
+
+        // Congelado por la Guardia del Dragón de Alex (se pinta de azul hielo).
+        public bool IsCounterFrozen => counterFreezeTimer > 0f;
 
         private void Awake()
         {
@@ -204,6 +245,7 @@ namespace FightingRivals.Characters
             blockHeld = false;
             stunTimer = 0f;
             specialCooldownTimer = 0f;
+            specialUsesSpent = 0;
             Attack.DestroyProjectile();
             State = FighterState.Idle;
             body.linearVelocity = Vector2.zero;
@@ -254,6 +296,13 @@ namespace FightingRivals.Characters
                 return;
             }
 
+            // Armadura (Demoledor de Panchito): recibe el daño pero sigue con su ataque.
+            if (State == FighterState.Attacking && Attack.TryUseArmor())
+            {
+                HitReceived?.Invoke(attack);
+                return;
+            }
+
             Attack.CancelAttack();
             stunTimer = attack.hitstun;
             State = FighterState.Hitstun;
@@ -280,6 +329,33 @@ namespace FightingRivals.Characters
             var velocity = body.linearVelocity;
             velocity.x = -Mathf.Sign(dx) * speed;
             body.linearVelocity = velocity;
+        }
+
+        private const float CounterFreezeTime = 0.35f;
+
+        // La guardia de Alex detuvo su golpe: queda congelado un instante (sin daño) para que entre el contraataque.
+        public void ReceiveCounterFreeze()
+        {
+            Attack.CancelAttack();
+            stunTimer = CounterFreezeTime;
+            counterFreezeTimer = CounterFreezeTime;
+            State = FighterState.Hitstun;
+            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+        }
+
+        // Alex responde al golpe con su contraataque (la palma de fuego).
+        public void StartCounter()
+        {
+            var counter = Attack.CurrentAttack != null ? Attack.CurrentAttack.counterAttack : null;
+            if (counter == null)
+            {
+                return;
+            }
+
+            FaceOpponent();
+            Attack.StartAttack(counter);
+            State = FighterState.Attacking;
+            FloatingText.Spawn("¡CONTRA!", (Vector3)body.position + Vector3.up * 2.4f, new Color(1f, 0.55f, 0.1f));
         }
 
         public void ReceiveBlock(AttackData attack, int pushDirection)
@@ -314,6 +390,11 @@ namespace FightingRivals.Characters
             if (specialCooldownTimer > 0f)
             {
                 specialCooldownTimer -= Time.deltaTime;
+            }
+
+            if (counterFreezeTimer > 0f)
+            {
+                counterFreezeTimer -= Time.deltaTime;
             }
 
             if (stunTimer > 0f)
@@ -417,7 +498,13 @@ namespace FightingRivals.Characters
 
             if (attack.cooldown > 0f)
             {
-                specialCooldownTimer = attack.cooldown;
+                // Con varios usos (Leo), la espera empieza al gastar el último.
+                specialUsesSpent++;
+                if (specialUsesSpent >= Mathf.Max(1, attack.charges))
+                {
+                    specialUsesSpent = 0;
+                    specialCooldownTimer = attack.cooldown;
+                }
             }
 
             Attack.StartAttack(attack);

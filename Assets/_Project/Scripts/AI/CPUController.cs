@@ -112,7 +112,8 @@ namespace FightingRivals.AI
         // Reacción al ataque del jugador: tirar "un dado" para ver si bloquea.
         private void OnTargetAttackStarted(AttackData attack)
         {
-            if (settings == null || !fighter.ControlEnabled || !fighter.IsGrounded || MatchSetup.TestCpuIdle)
+            if (settings == null || !fighter.ControlEnabled || !fighter.IsGrounded || MatchSetup.TestCpuIdle ||
+                MatchSetup.TestCpuAggressive)
             {
                 return;
             }
@@ -134,7 +135,7 @@ namespace FightingRivals.AI
             var distance = DistanceToTarget();
 
             // Súper: lo usa en cuanto tiene la barra llena y el jugador está cerca.
-            if (fighter.SuperReady && distance <= settings.attackRange && attackCooldown <= 0f)
+            if (fighter.CanUseSuper && distance <= settings.attackRange && attackCooldown <= 0f)
             {
                 fighter.SuperAttack();
                 attackCooldown = Random.Range(settings.minAttackCooldown, settings.maxAttackCooldown);
@@ -166,9 +167,26 @@ namespace FightingRivals.AI
                 return;
             }
 
+            // Modo prueba "CPU ataca sin parar": solo golpes normales, uno tras otro.
+            if (MatchSetup.TestCpuAggressive)
+            {
+                if (attackCooldown <= 0f)
+                {
+                    fighter.LightAttack();
+                    attackCooldown = 0.6f;
+                }
+
+                intent = Intent.Wait;
+                return;
+            }
+
             if (attackCooldown <= 0f)
             {
-                if (Random.value < settings.heavyAttackChance)
+                if (special != null && distance <= special.Reach && Random.value < settings.specialChance * 0.4f)
+                {
+                    fighter.SpecialAttack();
+                }
+                else if (Random.value < settings.heavyAttackChance)
                 {
                     fighter.HeavyAttack();
                 }

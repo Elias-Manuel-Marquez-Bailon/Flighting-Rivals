@@ -25,12 +25,14 @@ namespace FightingRivals.Core
         // Sirven para ver bien los sprites de especiales y súper. En el juego normal quedan apagados.
         public static bool TestCpuIdle;          // La CPU se queda quieta (no camina, no ataca, no bloquea).
         public static bool TestFullSuper;        // El jugador siempre tiene la barra de súper llena.
+        public static bool TestCpuAggressive;    // La CPU ataca sin parar y nunca bloquea (para probar la guardia de Alex).
         public static float TimeScale = 1f;      // 1 = normal, 0.5 = cámara lenta.
 
         public static void ClearTestMode()
         {
             TestCpuIdle = false;
             TestFullSuper = false;
+            TestCpuAggressive = false;
             TimeScale = 1f;
         }
 

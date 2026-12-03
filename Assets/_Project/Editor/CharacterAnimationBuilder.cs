@@ -59,7 +59,9 @@ namespace FightingRivals.EditorTools
             // Carpetas del especial y del súper (vacío = todavía no tiene).
             public string special;
             public float specialAnimSpeed = 1.3f;   // >1 = el especial se ve más rápido.
-            public bool ownHeavy;                   // true = tiene pesado propio (Data/Combat/Especiales/<Nombre>_Pesado).
+            public bool ownHeavy;
+            public float specialLoopFps;
+            public string counter;                  // Carpeta del contraataque (solo Alex).            // >0 = el especial se repite en bucle a estos cuadros por segundo (Tornado).                   // true = tiene pesado propio (Data/Combat/Especiales/<Nombre>_Pesado).
             public string super;
 
             public CharacterConfig(string name, string lightAttack, string heavyAttack,
@@ -78,13 +80,17 @@ namespace FightingRivals.EditorTools
         private static readonly CharacterConfig[] Characters =
         {
             new CharacterConfig("Leo", "Punetazo", "Guitarrazo", 1f, 1.25f, 1.25f, 1.25f) { special = "OndaAcustica" },
-            new CharacterConfig("Alex", "PalmaDeFuego", "PatadaCarmesi", 1f, 1.25f, 1.25f, 1.25f),
+            new CharacterConfig("Alex", "PalmaDeFuego", "PatadaCarmesi", 1f, 1.25f, 1.25f, 1.25f)
+                { special = "GuardiaDelDragon", counter = "Contraataque", specialAnimSpeed = 1f },
             //                   nombre      ligero             pesado       tamaño ligero pesado bloqueo
-            new CharacterConfig("Elias", "PunetazoSalvaje", "Empujon", 1f, 1.25f, 1.25f, 1.25f),
+            new CharacterConfig("Elias", "PunetazoSalvaje", "Empujon", 1f, 1.25f, 1.25f, 1.25f)
+                { special = "Desaparecer+Reaparecer", specialAnimSpeed = 1f },
             // Oscar: el más agresivo, sobre todo el látigo del simbionte.
             new CharacterConfig("Oscar", "Zarpazo", "Latigo", 1f, 1.9f, 2.2f, 1.25f) { special = "Tentaculo", ownHeavy = true },
             // Panchito: es el tanque, se ve más grande; la bola de metal (Tornado) más rápida.
-            new CharacterConfig("Panchito", "Punetazo", "Tornado", 1.15f, 1.25f, 1.5f, 1.25f),
+            // Pesado = Demoledor (une las carpetas DemoledorAlzar y DemoledorAzote); especial = Tornado en bucle.
+            new CharacterConfig("Panchito", "Punetazo", "DemoledorAlzar+DemoledorAzote", 1.15f, 1.25f, 1.25f, 1.25f)
+                { special = "Tornado", ownHeavy = true, specialLoopFps = 16f },
             new CharacterConfig("Pedro", "Punetazo", "Botellazo", 1f, 1.25f, 1.25f, 1.25f) { special = "EmbestidaMoto", specialAnimSpeed = 1f },
         };
 
@@ -93,6 +99,7 @@ namespace FightingRivals.EditorTools
         private bool testCpuIdle = true;
         private bool testSlowMotion;
         private bool testFullSuper;
+        private bool testCpuAggressive;
 
         [MenuItem("Fighting Rivals/Sprites en combate...")]
         public static void Open()
@@ -129,12 +136,25 @@ namespace FightingRivals.EditorTools
             testCpuIdle = EditorGUILayout.Toggle("CPU quieto", testCpuIdle);
             testSlowMotion = EditorGUILayout.Toggle("Cámara lenta (x0.5)", testSlowMotion);
             testFullSuper = EditorGUILayout.Toggle("Súper siempre lleno", testFullSuper);
+            testCpuAggressive = EditorGUILayout.Toggle("CPU ataca sin parar", testCpuAggressive);
+            if (testCpuIdle && testCpuAggressive)
+            {
+                EditorGUILayout.HelpBox("Desmarca \"CPU quieto\" para que la CPU ataque.", MessageType.Warning);
+            }
 
             if (GUILayout.Button("Probar pelea con Jugador y CPU elegidos"))
             {
+                if (EditorApplication.isPlaying)
+                {
+                    EditorUtility.DisplayDialog("Probar pelea",
+                        "Primero detén la pelea que está corriendo (botón Play) y vuelve a pulsar.", "OK");
+                    return;
+                }
+
                 MatchSetup.TestCpuIdle = testCpuIdle;
                 MatchSetup.TimeScale = testSlowMotion ? 0.5f : 1f;
                 MatchSetup.TestFullSuper = testFullSuper;
+                MatchSetup.TestCpuAggressive = testCpuAggressive;
                 // Al salir de Play se apaga el modo prueba para que el juego normal no lo herede.
                 EditorApplication.playModeStateChanged += ClearTestModeOnExit;
                 TestFight(Characters[playerIndex], Characters[cpuIndex]);
@@ -267,7 +287,8 @@ namespace FightingRivals.EditorTools
             }
 
             var lightData = AssetDatabase.LoadAssetAtPath<AttackData>(LightAttackPath);
-            var heavyData = AssetDatabase.LoadAssetAtPath<AttackData>(HeavyAttackPath);
+            // Si el personaje tiene pesado propio (Oscar, Panchito) la animación usa sus tiempos.
+            var heavyData = EnsureOwnHeavyAttack(character) ?? AssetDatabase.LoadAssetAtPath<AttackData>(HeavyAttackPath);
             // La animación del ataque dura solo el arranque + golpe + un poco de recuperación;
             // el resto de la recuperación se queda en el último cuadro. Así se ve más rápida
             // sin cambiar los tiempos del combate (AttackData).
@@ -289,7 +310,9 @@ namespace FightingRivals.EditorTools
             if (specialData != null)
             {
                 // El especial se anima durante todo el ataque para que se vea bien el lanzamiento.
-                special = BuildClipWithDuration(root, character.special, outFolder, specialData.TotalDuration / character.specialAnimSpeed);
+                special = character.specialLoopFps > 0f
+                    ? BuildClip(root, character.special, outFolder, true, character.specialLoopFps)
+                    : BuildClipWithDuration(root, character.special, outFolder, specialData.TotalDuration / character.specialAnimSpeed);
             }
 
             if (idle == null)
@@ -323,6 +346,16 @@ namespace FightingRivals.EditorTools
             if (special != null)
             {
                 AddAttackTransition(machine, AddState(machine, "Especial", special), 3);
+            }
+
+            if (specialData != null && specialData.counterAttack != null && !string.IsNullOrEmpty(character.counter))
+            {
+                var counterClip = BuildClipWithDuration(root, character.counter, outFolder,
+                    GetAnimationDuration(specialData.counterAttack));
+                if (counterClip != null)
+                {
+                    AddAttackTransition(machine, AddState(machine, "Contraataque", counterClip), 5);
+                }
             }
 
             EditorUtility.SetDirty(controller);
@@ -369,6 +402,21 @@ namespace FightingRivals.EditorTools
                     attack.hitboxOffset = new Vector2(2.9f, 0.35f);
                     attack.hitboxSize = new Vector2(4.4f, 1.05f);
                     break;
+
+                case "Panchito":
+                    // Demoledor: alza la bola y la azota. Lento y castigable, pero con armadura de 1 golpe.
+                    attack.attackName = "Demoledor";
+                    attack.damage = 160;
+                    attack.startup = 18f / 60f;
+                    attack.active = 5f / 60f;
+                    attack.recovery = 26f / 60f;
+                    attack.hitboxOffset = new Vector2(2.0f, -0.3f);
+                    attack.hitboxSize = new Vector2(2.6f, 2.0f);
+                    attack.hitstun = 0.6f;
+                    attack.blockstun = 0.3f;
+                    attack.knockback = 7f;
+                    attack.armorHits = 1;
+                    break;
             }
 
             AssetDatabase.CreateAsset(attack, path);
@@ -391,6 +439,7 @@ namespace FightingRivals.EditorTools
             var attack = AssetDatabase.LoadAssetAtPath<AttackData>(path);
             if (attack != null)
             {
+                FillMissingEffects(character, attack);
                 return attack;
             }
 
@@ -413,6 +462,8 @@ namespace FightingRivals.EditorTools
                     attack.projectileFrames = LoadFrames(CharactersFolder + "/Leo/Proyectil", false).ToArray();
                     attack.projectileSpeed = 12f;
                     attack.projectileFramesPerSecond = 16f;
+                    attack.cooldown = 4f;           // 5 ondas seguidas y luego 4 s de espera.
+                    attack.charges = 5;
                     attack.projectileHeight = 0.9f;
                     break;
 
@@ -434,6 +485,52 @@ namespace FightingRivals.EditorTools
                     attack.stretchTip = AssetDatabase.LoadAssetAtPath<Sprite>(CharactersFolder + "/Oscar/Biomasa/Tentaculo_Punta.png");
                     break;
 
+                case "Panchito":
+                    // Tornado: gira con la bola, 4 golpes de 35 y destruye proyectiles. Castigable al terminar.
+                    attack.attackName = "Tornado";
+                    attack.damage = 35;
+                    attack.farDamage = 10;          // En la punta de la cadena pega menos.
+                    attack.fullDamageDistance = 2f;
+                    attack.hitCount = 4;
+                    attack.destroysProjectiles = true;
+                    attack.cooldown = 4f;           // Para que no se abuse (igual que la moto de Pedro).
+                    attack.startup = 10f / 60f;
+                    attack.active = 40f / 60f;
+                    attack.recovery = 24f / 60f;
+                    attack.hitboxOffset = new Vector2(2.0f, 0f);   // Llega hasta la punta de la bola (~5.6 u).
+                    attack.hitboxSize = new Vector2(7.2f, 2.0f);
+                    attack.hitstun = 0.25f;
+                    attack.blockstun = 0.15f;
+                    attack.knockback = 1f;
+                    break;
+
+                case "Elias":
+                    // Blink Trasero: se agacha y desaparece (destello), invisible e intocable un instante,
+                    // y reaparece detrás del rival. No golpea. Enfriamiento 3 s.
+                    // Tiempos pensados para que los 4 cuadros de Desaparecer cubran arranque + invisible
+                    // y los 4 de Reaparecer la recuperación.
+                    attack.attackName = "Blink Trasero";
+                    attack.damage = 0;
+                    attack.startup = 0.25f;
+                    attack.active = 0.1f;
+                    attack.recovery = 0.35f;
+                    attack.teleportBehindDistance = 1.8f;
+                    attack.cooldown = 3f;
+                    break;
+
+                case "Alex":
+                    // Guardia del Dragón: postura con ventana de ~0.45 s. Si lo golpean cuerpo a cuerpo
+                    // no recibe daño y responde con la palma de fuego (130). Si nadie lo golpea
+                    // queda expuesto 22 f. No sirve contra proyectiles ni súper. Enfriamiento 3 s.
+                    attack.attackName = "Guardia del Dragón";
+                    attack.damage = 0;
+                    attack.startup = 2f / 60f;
+                    attack.active = 0.45f;          // Ventana alargada (la ficha decía 14 f) para que sea más fácil atinarle.
+                    attack.recovery = 22f / 60f;
+                    attack.cooldown = 3f;
+                    attack.counterAttack = EnsureCounterAttack();
+                    break;
+
                 case "Pedro":
                     // Embestida en Moto: avanza ~7 u atravesando al rival. Si conecta lo manda lejos.
                     // Si falla o se la bloquean, termina de espaldas y es castigable. Enfriamiento 4 s.
@@ -449,11 +546,71 @@ namespace FightingRivals.EditorTools
                     attack.blockstun = 0.3f;
                     attack.knockback = 9f;
                     attack.cooldown = 4f;
+                    attack.armorHits = 1;           // Aguanta 1 golpe de frente sin perder la moto.
                     break;
             }
 
             AssetDatabase.CreateAsset(attack, path);
+            FillMissingEffects(character, attack);
             return attack;
+        }
+
+        // Palma de fuego del contraataque de Alex: rápida, 130 de daño y manda lejos al rival.
+        private static AttackData EnsureCounterAttack()
+        {
+            var path = SpecialsFolder + "/Alex_Contraataque.asset";
+            var attack = AssetDatabase.LoadAssetAtPath<AttackData>(path);
+            if (attack != null)
+            {
+                return attack;
+            }
+
+            attack = CreateInstance<AttackData>();
+            attack.attackName = "Palma de Fuego (contra)";
+            attack.damage = 130;
+            attack.startup = 0.05f;
+            attack.active = 0.1f;
+            attack.recovery = 0.3f;
+            attack.hitboxOffset = new Vector2(1.8f, 0.6f);   // La palma llega a ~2.9 u.
+            attack.hitboxSize = new Vector2(2.4f, 1.2f);
+            attack.hitstun = 0.7f;
+            attack.blockstun = 0.3f;
+            attack.knockback = 9f;
+            AssetDatabase.CreateAsset(attack, path);
+            return attack;
+        }
+
+        // Efectos visuales que se agregaron después de crear el ataque (no pisa los que ya tenga).
+        private static void FillMissingEffects(CharacterConfig character, AttackData attack)
+        {
+            if (character.name == "Elias" && attack.teleportEffect == null)
+            {
+                attack.teleportEffect = EnsureEffect("Elias_DestelloElectrico",
+                    CharactersFolder + "/Elias/Efectos/DestelloElectrico", 30f, 1.9f);
+                EditorUtility.SetDirty(attack);
+            }
+        }
+
+        // Crea un HitEffectData con los cuadros de una carpeta (pivote al centro).
+        private static HitEffectData EnsureEffect(string assetName, string framesFolder, float framesPerSecond, float scale)
+        {
+            var path = SpecialsFolder + "/" + assetName + ".asset";
+            var effect = AssetDatabase.LoadAssetAtPath<HitEffectData>(path);
+            if (effect == null)
+            {
+                effect = CreateInstance<HitEffectData>();
+                effect.framesPerSecond = framesPerSecond;
+                effect.scale = scale;
+                AssetDatabase.CreateAsset(effect, path);
+            }
+
+            if (effect.frames == null || effect.frames.Length == 0)
+            {
+                effect.frames = LoadFrames(framesFolder, false).ToArray();
+                EditorUtility.SetDirty(effect);
+            }
+
+            return effect;
         }
 
         private static AnimatorState AddState(AnimatorStateMachine machine, string name, Motion motion)
@@ -528,7 +685,7 @@ namespace FightingRivals.EditorTools
             settings.loopTime = loop;
             AnimationUtility.SetAnimationClipSettings(clip, settings);
 
-            var clipPath = outFolder + "/" + folder + ".anim";
+            var clipPath = outFolder + "/" + folder.Replace("+", "") + ".anim";
             AssetDatabase.DeleteAsset(clipPath);
             AssetDatabase.CreateAsset(clip, clipPath);
             return clip;
@@ -537,6 +694,21 @@ namespace FightingRivals.EditorTools
         // feetPivot = false para proyectiles y efectos: conservan el pivote al centro.
         private static List<Sprite> LoadFrames(string folder, bool feetPivot = true)
         {
+            // "Carpeta1+Carpeta2" une los cuadros de varias carpetas en una sola animación.
+            var slash = folder.LastIndexOf('/');
+            var names = folder.Substring(slash + 1);
+            if (names.Contains("+"))
+            {
+                var parent = folder.Substring(0, slash + 1);
+                var joined = new List<Sprite>();
+                foreach (var name in names.Split('+'))
+                {
+                    joined.AddRange(LoadFrames(parent + name, feetPivot));
+                }
+
+                return joined;
+            }
+
             var sprites = new List<Sprite>();
             if (!AssetDatabase.IsValidFolder(folder))
             {

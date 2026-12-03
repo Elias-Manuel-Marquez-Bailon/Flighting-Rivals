@@ -14,7 +14,7 @@ namespace FightingRivals.Characters
     //       State (Int)       0 Idle, 1 Moving, 2 Jumping, 3 Attacking, 4 Blocking, 5 Hitstun, 6 KO
     //       SpeedX (Float)    velocidad horizontal absoluta
     //       Grounded (Bool)   true si está en el suelo
-    //       AttackType (Int)  1 ligero, 2 pesado, 3 especial, 4 súper (se fija al empezar el ataque)
+    //       AttackType (Int)  1 ligero, 2 pesado, 3 especial, 4 súper, 5 contraataque (se fija al empezar el ataque)
     //       Attack (Trigger)  se dispara al empezar un ataque
     //       Hit (Trigger)     se dispara al recibir un golpe
     //   - Cuando haya animaciones reales, desmarca "Use Placeholder Effects" para quitar
@@ -142,11 +142,16 @@ namespace FightingRivals.Characters
             }
 
             spriteRenderer.flipX = fighter.FacingDirection < 0;
+            spriteRenderer.enabled = !fighter.IsInvisible; // Blink de Elias.
             UpdateAnimator();
 
             if (usePlaceholderEffects)
             {
                 UpdatePlaceholderEffects();
+            }
+            else
+            {
+                UpdateSpecialTint();
             }
         }
 
@@ -170,6 +175,12 @@ namespace FightingRivals.Characters
                 return 3;
             }
 
+            // 5 = contraataque de la guardia (Alex).
+            if (character != null && character.specialAttack != null && attack == character.specialAttack.counterAttack)
+            {
+                return 5;
+            }
+
             return attack == fighter.HeavyAttackData ? 2 : 1;
         }
 
@@ -187,6 +198,25 @@ namespace FightingRivals.Characters
             if (animatorParameters.Contains(SpeedXParam))
             {
                 animator.SetFloat(SpeedXParam, Mathf.Abs(fighter.Body.linearVelocity.x));
+            }
+        }
+
+        // Colores de los especiales: naranja que palpita en la Guardia del Dragón (Alex)
+        // y azul hielo cuando el rival quedó congelado por el contraataque.
+        private void UpdateSpecialTint()
+        {
+            if (fighter.Attack != null && fighter.Attack.IsGuarding)
+            {
+                var pulse = 0.35f + 0.25f * Mathf.Sin(Time.time * 30f);
+                spriteRenderer.color = Color.Lerp(Color.white, new Color(1f, 0.5f, 0.1f), pulse);
+            }
+            else if (fighter.IsCounterFrozen)
+            {
+                spriteRenderer.color = new Color(0.55f, 0.85f, 1f);
+            }
+            else
+            {
+                spriteRenderer.color = baseColor;
             }
         }
 

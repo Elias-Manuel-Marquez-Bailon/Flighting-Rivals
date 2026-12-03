@@ -28,7 +28,7 @@ MonoBehaviour:
     width: 0.33898306
     height: 0.6041667
   heavyAttack: {fileID: 0}
-  specialAttack: {fileID: 0}
+  specialAttack: {fileID: 11400000, guid: 9a092927f228b2f49ad3170f732d8341, type: 2}
   superAttack: {fileID: 0}
   abilities:
   - name: "Pu\xF1etazo salvaje"

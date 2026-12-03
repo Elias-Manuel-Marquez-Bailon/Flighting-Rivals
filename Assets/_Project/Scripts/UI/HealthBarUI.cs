@@ -141,9 +141,11 @@ namespace FightingRivals.UI
             var left = fighter.SpecialCooldownLeft;
             SetFill(specialFill, 1f - Mathf.Clamp01(left / specialCooldown));
             specialFillImage.color = left > 0f ? SpecialChargingColor : SpecialReadyColor;
+            var charges = fighter.SpecialChargesLeft;
+            var chargesText = fighter.Character.specialAttack.charges > 1 ? " x" + charges : "";
             specialText.text = left > 0f
                 ? "  ESPECIAL " + Mathf.CeilToInt(left) + " s  "
-                : "  ESPECIAL LISTO (E)  ";
+                : "  ESPECIAL LISTO (E)" + chargesText + "  ";
         }
 
         private void RefreshSuper(int current, int max)

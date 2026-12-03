@@ -51,12 +51,34 @@ namespace FightingRivals.Data
         public AttackKind kind = AttackKind.Normal;
         [Tooltip("Segundos de espera antes de poder usarlo otra vez (0 = sin espera).")]
         public float cooldown = 0f;
+        [Tooltip("Usos seguidos antes de que empiece el tiempo de espera (Leo = 3 ondas). 1 = espera después de cada uso.")]
+        public int charges = 1;
         [Tooltip("Barra de súper que cuesta (0 = gratis; el súper cuesta la barra completa, 100).")]
         public int superCost = 0;
+
+        [Header("Varios golpes / armadura / proyectiles (p. ej. Panchito)")]
+        [Tooltip("Cuántas veces puede golpear al mismo rival durante la fase activa (Tornado = 4).")]
+        public int hitCount = 1;
+        [Tooltip("Golpes que aguanta sin ser interrumpido durante el arranque y la fase activa (recibe el daño igual).")]
+        public int armorHits = 0;
+        [Tooltip("Si está activo, destruye los proyectiles del rival que toque.")]
+        public bool destroysProjectiles = false;
 
         [Header("Embestida (p. ej. Moto de Pedro)")]
         [Tooltip("Distancia que avanza el luchador durante la fase activa. Mientras avanza atraviesa al rival.")]
         public float dashDistance = 0f;
+
+        [Header("Contraataque (p. ej. Guardia del Dragón de Alex)")]
+        [Tooltip("Si tiene un ataque aquí, este ataque es una GUARDIA: si lo golpean cuerpo a cuerpo durante " +
+                 "la fase activa, no recibe daño y responde con este ataque. No sirve contra proyectiles ni súper.")]
+        public AttackData counterAttack;
+
+        [Header("Teletransporte (p. ej. Blink de Elias)")]
+        [Tooltip("Si es mayor que 0: durante la fase activa es invisible e intocable y al terminarla " +
+                 "reaparece detrás del rival a esta distancia. No golpea.")]
+        public float teleportBehindDistance = 0f;
+        [Tooltip("Efecto al desaparecer y al reaparecer (vacío = destello azul del bloqueo).")]
+        public HitEffectData teleportEffect;
 
         [Header("Jalón (p. ej. Tentáculo de Oscar)")]
         [Tooltip("Si es mayor que 0 y el golpe conecta (no bloqueado), el rival es jalado hasta quedar a esta distancia.")]
@@ -83,6 +105,13 @@ namespace FightingRivals.Data
         public AudioClip hitSound;
 
         public float TotalDuration => startup + active + recovery;
+
+        // Rectángulo de la hitbox en el mundo para un luchador en "position" mirando a "facing".
+        public Rect GetWorldHitbox(Vector2 position, int facing)
+        {
+            var center = position + new Vector2(hitboxOffset.x * facing, hitboxOffset.y);
+            return new Rect(center - hitboxSize * 0.5f, hitboxSize);
+        }
 
         // Hasta dónde llega la hitbox, medido desde el centro del luchador.
         public float Reach => Mathf.Abs(hitboxOffset.x) + hitboxSize.x * 0.5f + dashDistance;

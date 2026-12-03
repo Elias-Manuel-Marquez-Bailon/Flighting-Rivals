@@ -23,6 +23,7 @@ namespace FightingRivals.Combat
         private ContactFilter2D filter;
         private FighterController owner;
         private AttackData attack;
+        private float hitTimer;
 
         private void Awake()
         {
@@ -40,6 +41,7 @@ namespace FightingRivals.Combat
             attack = attackData;
             owner = attacker;
             alreadyHit.Clear();
+            hitTimer = 0f;
 
             UpdatePlacement();
             SetDebugVisible(showDebugHitbox);
@@ -57,6 +59,18 @@ namespace FightingRivals.Combat
             if (!IsActive)
             {
                 return;
+            }
+
+            // Ataques de varios golpes (Tornado): cada cierto tiempo puede volver a golpear al mismo rival.
+            if (attack.hitCount > 1)
+            {
+                hitTimer += Time.fixedDeltaTime;
+                var interval = attack.active / attack.hitCount;
+                if (hitTimer >= interval)
+                {
+                    hitTimer -= interval;
+                    alreadyHit.Clear();
+                }
             }
 
             UpdatePlacement();

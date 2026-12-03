@@ -88,7 +88,28 @@ namespace FightingRivals.Combat
                 return;
             }
 
+            if (IsDestroyedByOpponent())
+            {
+                HitEffect.Spawn(hitEffect, transform.position, true);
+                Destroy(gameObject);
+                return;
+            }
+
             CheckHit();
+        }
+
+        // El Tornado de Panchito (o cualquier ataque con destroysProjectiles) deshace el proyectil.
+        private bool IsDestroyedByOpponent()
+        {
+            var rival = owner != null ? owner.opponent : null;
+            if (rival == null || !rival.Attack.DestroysProjectiles)
+            {
+                return false;
+            }
+
+            var box = rival.Attack.CurrentAttack.GetWorldHitbox(rival.Body.position, rival.FacingDirection);
+            var mine = new Rect((Vector2)transform.position - attack.hitboxSize * 0.5f, attack.hitboxSize);
+            return box.Overlaps(mine);
         }
 
         private void Animate()
@@ -125,7 +146,7 @@ namespace FightingRivals.Combat
                     continue;
                 }
 
-                var result = CombatResolver.ResolveHit(owner, target, attack);
+                var result = CombatResolver.ResolveHit(owner, target, attack, true);
                 if (result != HitResult.None)
                 {
                     HitEffect.Spawn(hitEffect, transform.position, result == HitResult.Blocked);

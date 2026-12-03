@@ -23,7 +23,8 @@ MonoBehaviour:
   blockstun: 0.2
   knockback: 3
   kind: 1
-  cooldown: 0
+  cooldown: 4
+  charges: 5
   superCost: 0
   projectileFrames:
   - {fileID: 21300000, guid: d20f5c7028fe21a44b9b4518fda85328, type: 3}

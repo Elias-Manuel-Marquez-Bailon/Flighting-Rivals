@@ -26,6 +26,7 @@ MonoBehaviour:
   knockback: 9
   kind: 0
   cooldown: 4
+  armorHits: 1
   superCost: 0
   dashDistance: 7
   pullToDistance: 0

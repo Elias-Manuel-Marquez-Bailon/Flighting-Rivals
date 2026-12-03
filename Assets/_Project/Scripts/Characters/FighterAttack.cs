@@ -33,6 +33,25 @@ namespace FightingRivals.Characters
         private float timer;
         private Projectile projectile;
         private StretchEffect stretch;
+        private int armorLeft;
+
+        // ¿Está en la fase activa de un ataque que destruye proyectiles? (Tornado de Panchito)
+        public bool DestroysProjectiles => Phase == AttackPhase.Active && CurrentAttack != null && CurrentAttack.destroysProjectiles;
+
+        // ¿Está en la ventana de una guardia (Guardia del Dragón)?
+        public bool IsGuarding => Phase == AttackPhase.Active && CurrentAttack != null && CurrentAttack.counterAttack != null;
+
+        // Gasta un golpe de armadura si le queda (solo durante el arranque y la fase activa).
+        public bool TryUseArmor()
+        {
+            if (armorLeft <= 0 || (Phase != AttackPhase.Startup && Phase != AttackPhase.Active))
+            {
+                return false;
+            }
+
+            armorLeft--;
+            return true;
+        }
 
         private void Awake()
         {
@@ -49,6 +68,7 @@ namespace FightingRivals.Characters
             CurrentAttack = attack;
             timer = 0f;
             Phase = AttackPhase.Startup;
+            armorLeft = attack.armorHits;
             RemoveStretch();
             if (attack.stretchSegment != null)
             {
@@ -68,6 +88,21 @@ namespace FightingRivals.Characters
             CurrentAttack = null;
             Phase = AttackPhase.None;
             RemoveStretch();
+        }
+
+        // Destello al desaparecer/reaparecer: el efecto propio del ataque (eléctrico en Elias)
+        // o, si no tiene, el destello azul del bloqueo.
+        private void SpawnFlash()
+        {
+            var position = (Vector3)fighter.Body.position + Vector3.up * 0.3f;
+            if (CurrentAttack != null && CurrentAttack.teleportEffect != null)
+            {
+                HitEffect.Spawn(CurrentAttack.teleportEffect, position, false);
+            }
+            else if (hitbox != null)
+            {
+                HitEffect.Spawn(hitbox.hitEffect, position, true);
+            }
         }
 
         private void RemoveStretch()
@@ -107,7 +142,16 @@ namespace FightingRivals.Characters
             if (Phase == AttackPhase.Startup && timer >= attack.startup)
             {
                 Phase = AttackPhase.Active;
-                if (attack.kind == AttackKind.Projectile)
+                if (attack.counterAttack != null)
+                {
+                    // Guardia: solo espera a que lo golpeen (CombatResolver lanza el contraataque).
+                }
+                else if (attack.teleportBehindDistance > 0f)
+                {
+                    // Blink: destello al desaparecer; no hay golpe.
+                    SpawnFlash();
+                }
+                else if (attack.kind == AttackKind.Projectile)
                 {
                     // El proyectil sale de la mano y avanza solo; la hitbox del luchador no se usa.
                     projectile = Projectile.Spawn(attack, fighter, hitbox != null ? hitbox.hitEffect : null);
@@ -124,6 +168,12 @@ namespace FightingRivals.Characters
                 if (hitbox != null)
                 {
                     hitbox.Deactivate();
+                }
+
+                if (attack.teleportBehindDistance > 0f)
+                {
+                    fighter.TeleportBehindOpponent(attack.teleportBehindDistance);
+                    SpawnFlash();
                 }
             }
 
