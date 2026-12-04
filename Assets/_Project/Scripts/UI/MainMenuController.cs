@@ -12,12 +12,33 @@ namespace FightingRivals.UI
         private void Awake()
         {
             ClosePanels();
+
+            // Fondo animado tipo póster (se arma por código; no cambia la escena).
+            if (GetComponent<MainMenuPoster>() == null)
+            {
+                gameObject.AddComponent<MainMenuPoster>();
+            }
         }
 
-        // JUGAR abre la selección de personaje y luego el mapa del campus (modo historia).
+        private AccountPanel accountPanel;
+
+        // JUGAR abre el panel de cuentas; al elegir cuenta sigue la selección de personaje
+        // y luego el mapa del campus (modo historia).
         public void Play()
         {
-            GetGameManager().LoadSelectScene();
+            if (accountPanel == null)
+            {
+                var canvas = FindAnyObjectByType<Canvas>();
+                if (canvas == null)
+                {
+                    GetGameManager().LoadSelectScene();
+                    return;
+                }
+
+                accountPanel = AccountPanel.Create(canvas, GetGameManager());
+            }
+
+            accountPanel.Open();
         }
 
         public void OpenOptions()

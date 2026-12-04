@@ -1,0 +1,665 @@
+fileFormatVersion: 2
+guid: b2ae382bb1f58654297621d148633802
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7517018090836228130
+    second: MenuRayosVerdes_0
+  - first:
+      213: -3574817003428402710
+    second: MenuRayosVerdes_1
+  - first:
+      213: -7812189977021449948
+    second: MenuRayosVerdes_2
+  - first:
+      213: -4045711156834792529
+    second: MenuRayosVerdes_3
+  - first:
+      213: -5849574614939697455
+    second: MenuRayosVerdes_4
+  - first:
+      213: -5050121995313463147
+    second: MenuRayosVerdes_5
+  - first:
+      213: 4998359428467640190
+    second: MenuRayosVerdes_6
+  - first:
+      213: -5006391182759485514
+    second: MenuRayosVerdes_7
+  - first:
+      213: 1627784451168262256
+    second: MenuRayosVerdes_8
+  - first:
+      213: 7312749463130283904
+    second: MenuRayosVerdes_9
+  - first:
+      213: -3992057724991773177
+    second: MenuRayosVerdes_10
+  - first:
+      213: 8856061624754720322
+    second: MenuRayosVerdes_11
+  - first:
+      213: -5737837705986810152
+    second: MenuRayosVerdes_12
+  - first:
+      213: -3448901294417188849
+    second: MenuRayosVerdes_13
+  - first:
+      213: 508684729871551416
+    second: MenuRayosVerdes_14
+  - first:
+      213: 4546622209312438564
+    second: MenuRayosVerdes_15
+  - first:
+      213: 8054022008820956380
+    second: MenuRayosVerdes_16
+  - first:
+      213: -3733806510414692831
+    second: MenuRayosVerdes_17
+  - first:
+      213: -715156198085589963
+    second: MenuRayosVerdes_18
+  - first:
+      213: 5176203591488657275
+    second: MenuRayosVerdes_19
+  - first:
+      213: 4955240376153930863
+    second: MenuRayosVerdes_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MenuRayosVerdes_0
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 749
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2287a727020d15860800000000000000
+      internalID: 7517018090836228130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_1
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 666
+        width: 70
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae9af9520e2b36ec0800000000000000
+      internalID: -3574817003428402710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_2
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 644
+        width: 108
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 429f4cd4b96859390800000000000000
+      internalID: -7812189977021449948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_3
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 718
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab0701532fbad7c0800000000000000
+      internalID: -4045711156834792529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_4
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 702
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de706d41e222dea0800000000000000
+      internalID: -5849574614939697455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_5
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 455
+        width: 164
+        height: 260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59044fc4dcc5ae9b0800000000000000
+      internalID: -5050121995313463147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_6
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 662
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77c981fa6dbd5540800000000000000
+      internalID: 4998359428467640190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_7
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 639
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bf19f88eb9b58ab0800000000000000
+      internalID: -5006391182759485514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_8
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 573
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 078d9ce755d079610800000000000000
+      internalID: 1627784451168262256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_9
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 545
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08f1f4164ea1c7560800000000000000
+      internalID: 7312749463130283904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_10
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 509
+        width: 31
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 706e20366ac5998c0800000000000000
+      internalID: -3992057724991773177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_11
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 534
+        width: 75
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e4974502d07ea70800000000000000
+      internalID: 8856061624754720322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_12
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 507
+        width: 78
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8de50dbb10b1f50b0800000000000000
+      internalID: -5737837705986810152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_13
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 504
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f08e0e8bb8a0320d0800000000000000
+      internalID: -3448901294417188849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_14
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 514
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bbc8a211163f0700800000000000000
+      internalID: 508684729871551416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_15
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 485
+        width: 33
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42938f17fc8d81f30800000000000000
+      internalID: 4546622209312438564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_16
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 519
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc73f05852a5cf60800000000000000
+      internalID: 8054022008820956380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_17
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 497
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ef0b6e2cade2cc0800000000000000
+      internalID: -3733806510414692831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_18
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 498
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53480361a314316f0800000000000000
+      internalID: -715156198085589963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_19
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 455
+        width: 39
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7758c3edb195d740800000000000000
+      internalID: 5176203591488657275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosVerdes_20
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 438
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6cf35d3edc84c440800000000000000
+      internalID: 4955240376153930863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MenuRayosVerdes_0: 7517018090836228130
+      MenuRayosVerdes_1: -3574817003428402710
+      MenuRayosVerdes_10: -3992057724991773177
+      MenuRayosVerdes_11: 8856061624754720322
+      MenuRayosVerdes_12: -5737837705986810152
+      MenuRayosVerdes_13: -3448901294417188849
+      MenuRayosVerdes_14: 508684729871551416
+      MenuRayosVerdes_15: 4546622209312438564
+      MenuRayosVerdes_16: 8054022008820956380
+      MenuRayosVerdes_17: -3733806510414692831
+      MenuRayosVerdes_18: -715156198085589963
+      MenuRayosVerdes_19: 5176203591488657275
+      MenuRayosVerdes_2: -7812189977021449948
+      MenuRayosVerdes_20: 4955240376153930863
+      MenuRayosVerdes_3: -4045711156834792529
+      MenuRayosVerdes_4: -5849574614939697455
+      MenuRayosVerdes_5: -5050121995313463147
+      MenuRayosVerdes_6: 4998359428467640190
+      MenuRayosVerdes_7: -5006391182759485514
+      MenuRayosVerdes_8: 1627784451168262256
+      MenuRayosVerdes_9: 7312749463130283904
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

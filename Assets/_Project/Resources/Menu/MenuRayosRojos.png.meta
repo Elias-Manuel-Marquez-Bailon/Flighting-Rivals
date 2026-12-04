@@ -1,0 +1,717 @@
+fileFormatVersion: 2
+guid: d4f0a7b1cb5e0c14ba0d773b4ff6fea9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4709323505391372548
+    second: MenuRayosRojos_0
+  - first:
+      213: 2753147409464151983
+    second: MenuRayosRojos_1
+  - first:
+      213: -3194882728009222232
+    second: MenuRayosRojos_2
+  - first:
+      213: 1758779649350974232
+    second: MenuRayosRojos_3
+  - first:
+      213: 2383535477571961703
+    second: MenuRayosRojos_4
+  - first:
+      213: -200168976798062323
+    second: MenuRayosRojos_5
+  - first:
+      213: -8095766598931209913
+    second: MenuRayosRojos_6
+  - first:
+      213: 3251178735761123564
+    second: MenuRayosRojos_7
+  - first:
+      213: 7206323064810770562
+    second: MenuRayosRojos_8
+  - first:
+      213: -8471772802135150497
+    second: MenuRayosRojos_9
+  - first:
+      213: -4705471076878441741
+    second: MenuRayosRojos_10
+  - first:
+      213: 362407972802296436
+    second: MenuRayosRojos_11
+  - first:
+      213: -7000475705092016664
+    second: MenuRayosRojos_12
+  - first:
+      213: 7966455586950577417
+    second: MenuRayosRojos_13
+  - first:
+      213: 2131443136626358994
+    second: MenuRayosRojos_14
+  - first:
+      213: 4240232785169877139
+    second: MenuRayosRojos_15
+  - first:
+      213: -5281833063536272371
+    second: MenuRayosRojos_16
+  - first:
+      213: -7314456180486431151
+    second: MenuRayosRojos_17
+  - first:
+      213: -2337433583579310891
+    second: MenuRayosRojos_18
+  - first:
+      213: 5809290624109001423
+    second: MenuRayosRojos_19
+  - first:
+      213: 3674624300176997154
+    second: MenuRayosRojos_20
+  - first:
+      213: -4041165183518414210
+    second: MenuRayosRojos_21
+  - first:
+      213: 462700451820969711
+    second: MenuRayosRojos_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MenuRayosRojos_0
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 501
+        width: 239
+        height: 232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 409004fe6c0ea5140800000000000000
+      internalID: 4709323505391372548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 723
+        width: 37
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fafc56b6bf4253620800000000000000
+      internalID: 2753147409464151983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_2
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 490
+        width: 509
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7baf9061f79a3d0800000000000000
+      internalID: -3194882728009222232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_3
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 711
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81b30cdc5c0786810800000000000000
+      internalID: 1758779649350974232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_4
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 701
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 763c73a63e4041120800000000000000
+      internalID: 2383535477571961703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_5
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 692
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d09e5ea406bd83df0800000000000000
+      internalID: -200168976798062323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_6
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 629
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741ab36eb2f06af80800000000000000
+      internalID: -8095766598931209913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_7
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 428
+        width: 367
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8685ea5d18e1d20800000000000000
+      internalID: 3251178735761123564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_8
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 607
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28010ce85a0020460800000000000000
+      internalID: 7206323064810770562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_9
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 609
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f503be695873e6a80800000000000000
+      internalID: -8471772802135150497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_10
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 613
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f229c97cfec2beb0800000000000000
+      internalID: -4705471076878441741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_11
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 593
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47a76a29128870500800000000000000
+      internalID: 362407972802296436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_12
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 567
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5fc33bf6059de90800000000000000
+      internalID: -7000475705092016664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_13
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 515
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90d7d13f5298e8e60800000000000000
+      internalID: 7966455586950577417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_14
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 480
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dafe896d38649d10800000000000000
+      internalID: 2131443136626358994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_15
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 445
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398040d904558da30800000000000000
+      internalID: 4240232785169877139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_16
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 442
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0cd10520d823b6b0800000000000000
+      internalID: -5281833063536272371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_17
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 459
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e12f48bd4dd7a90800000000000000
+      internalID: -7314456180486431151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_18
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 438
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4dfac3a84cf8fd0800000000000000
+      internalID: -2337433583579310891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_19
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 439
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca360f2b0fbe9050800000000000000
+      internalID: 5809290624109001423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_20
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 427
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22b711ff453eef230800000000000000
+      internalID: 3674624300176997154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_21
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 422
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a65b53da5eae7c0800000000000000
+      internalID: -4041165183518414210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuRayosRojos_22
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 422
+        width: 18
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee93340c97db6600800000000000000
+      internalID: 462700451820969711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MenuRayosRojos_0: 4709323505391372548
+      MenuRayosRojos_1: 2753147409464151983
+      MenuRayosRojos_10: -4705471076878441741
+      MenuRayosRojos_11: 362407972802296436
+      MenuRayosRojos_12: -7000475705092016664
+      MenuRayosRojos_13: 7966455586950577417
+      MenuRayosRojos_14: 2131443136626358994
+      MenuRayosRojos_15: 4240232785169877139
+      MenuRayosRojos_16: -5281833063536272371
+      MenuRayosRojos_17: -7314456180486431151
+      MenuRayosRojos_18: -2337433583579310891
+      MenuRayosRojos_19: 5809290624109001423
+      MenuRayosRojos_2: -3194882728009222232
+      MenuRayosRojos_20: 3674624300176997154
+      MenuRayosRojos_21: -4041165183518414210
+      MenuRayosRojos_22: 462700451820969711
+      MenuRayosRojos_3: 1758779649350974232
+      MenuRayosRojos_4: 2383535477571961703
+      MenuRayosRojos_5: -200168976798062323
+      MenuRayosRojos_6: -8095766598931209913
+      MenuRayosRojos_7: 3251178735761123564
+      MenuRayosRojos_8: 7206323064810770562
+      MenuRayosRojos_9: -8471772802135150497
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

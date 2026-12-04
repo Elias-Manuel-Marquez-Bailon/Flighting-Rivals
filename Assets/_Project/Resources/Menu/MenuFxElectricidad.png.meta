@@ -1,0 +1,1861 @@
+fileFormatVersion: 2
+guid: 75c198d97bb16f846bb74c7700e4dab1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4174249644211966359
+    second: MenuFxElectricidad_0
+  - first:
+      213: -4256502758534497939
+    second: MenuFxElectricidad_1
+  - first:
+      213: 5321369936579697097
+    second: MenuFxElectricidad_2
+  - first:
+      213: 1926550270009350393
+    second: MenuFxElectricidad_3
+  - first:
+      213: -4044825583070041447
+    second: MenuFxElectricidad_4
+  - first:
+      213: -5085887897933133857
+    second: MenuFxElectricidad_5
+  - first:
+      213: 3231449460338712984
+    second: MenuFxElectricidad_6
+  - first:
+      213: 5811208047505785414
+    second: MenuFxElectricidad_7
+  - first:
+      213: 9072762878338500654
+    second: MenuFxElectricidad_8
+  - first:
+      213: -6662619816270273638
+    second: MenuFxElectricidad_9
+  - first:
+      213: 4243706995386783992
+    second: MenuFxElectricidad_10
+  - first:
+      213: 1952665198709767080
+    second: MenuFxElectricidad_11
+  - first:
+      213: 5085596537531838661
+    second: MenuFxElectricidad_12
+  - first:
+      213: 7421848475313339230
+    second: MenuFxElectricidad_13
+  - first:
+      213: 447828936300035984
+    second: MenuFxElectricidad_14
+  - first:
+      213: -4982593984108761239
+    second: MenuFxElectricidad_15
+  - first:
+      213: 1488355654971219070
+    second: MenuFxElectricidad_16
+  - first:
+      213: 6471387635631914350
+    second: MenuFxElectricidad_17
+  - first:
+      213: -2091534593541856984
+    second: MenuFxElectricidad_18
+  - first:
+      213: 3511378785352755941
+    second: MenuFxElectricidad_19
+  - first:
+      213: -1163113210686733442
+    second: MenuFxElectricidad_20
+  - first:
+      213: 763047608881445792
+    second: MenuFxElectricidad_21
+  - first:
+      213: 465055169866353624
+    second: MenuFxElectricidad_22
+  - first:
+      213: 2843541325241725225
+    second: MenuFxElectricidad_23
+  - first:
+      213: 1337148710398364198
+    second: MenuFxElectricidad_24
+  - first:
+      213: 400946056768868002
+    second: MenuFxElectricidad_25
+  - first:
+      213: 2826886928549399610
+    second: MenuFxElectricidad_26
+  - first:
+      213: -6593869849178112641
+    second: MenuFxElectricidad_27
+  - first:
+      213: -7924142802400570740
+    second: MenuFxElectricidad_28
+  - first:
+      213: -6123237298971714971
+    second: MenuFxElectricidad_29
+  - first:
+      213: -6876583310245155495
+    second: MenuFxElectricidad_30
+  - first:
+      213: 8812904871397644308
+    second: MenuFxElectricidad_31
+  - first:
+      213: 442068172936595082
+    second: MenuFxElectricidad_32
+  - first:
+      213: -7246026570949293652
+    second: MenuFxElectricidad_33
+  - first:
+      213: -2962288514665272725
+    second: MenuFxElectricidad_34
+  - first:
+      213: -4530844759107366892
+    second: MenuFxElectricidad_35
+  - first:
+      213: 4280944272000660823
+    second: MenuFxElectricidad_36
+  - first:
+      213: 3490327274867577742
+    second: MenuFxElectricidad_37
+  - first:
+      213: -9109786489209546736
+    second: MenuFxElectricidad_38
+  - first:
+      213: 8456672337424463488
+    second: MenuFxElectricidad_39
+  - first:
+      213: 642047237704446185
+    second: MenuFxElectricidad_40
+  - first:
+      213: -1621378420113062601
+    second: MenuFxElectricidad_41
+  - first:
+      213: 6164895167195798440
+    second: MenuFxElectricidad_42
+  - first:
+      213: 865567925402372004
+    second: MenuFxElectricidad_43
+  - first:
+      213: -3910370178514915834
+    second: MenuFxElectricidad_44
+  - first:
+      213: 5370664566175748359
+    second: MenuFxElectricidad_45
+  - first:
+      213: -7774902433741656665
+    second: MenuFxElectricidad_46
+  - first:
+      213: -6353693695805090644
+    second: MenuFxElectricidad_47
+  - first:
+      213: -3755115393035949434
+    second: MenuFxElectricidad_48
+  - first:
+      213: -588747749179159347
+    second: MenuFxElectricidad_49
+  - first:
+      213: -5385709826484318706
+    second: MenuFxElectricidad_50
+  - first:
+      213: 7483270480687026211
+    second: MenuFxElectricidad_51
+  - first:
+      213: 4217852016988242305
+    second: MenuFxElectricidad_52
+  - first:
+      213: 834380730791315262
+    second: MenuFxElectricidad_53
+  - first:
+      213: -3248635800018632435
+    second: MenuFxElectricidad_54
+  - first:
+      213: -286768711436725388
+    second: MenuFxElectricidad_55
+  - first:
+      213: 818190322773876097
+    second: MenuFxElectricidad_56
+  - first:
+      213: -3595111397956818270
+    second: MenuFxElectricidad_57
+  - first:
+      213: -4153319335849512955
+    second: MenuFxElectricidad_58
+  - first:
+      213: -1445380061665687873
+    second: MenuFxElectricidad_59
+  - first:
+      213: 6533368828194065014
+    second: MenuFxElectricidad_60
+  - first:
+      213: -807970093473073328
+    second: MenuFxElectricidad_61
+  - first:
+      213: 4681106191585123368
+    second: MenuFxElectricidad_62
+  - first:
+      213: 9106541266771846323
+    second: MenuFxElectricidad_63
+  - first:
+      213: 301053484854920724
+    second: MenuFxElectricidad_64
+  - first:
+      213: -1064051444511898919
+    second: MenuFxElectricidad_65
+  - first:
+      213: 8663790579775341987
+    second: MenuFxElectricidad_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MenuFxElectricidad_0
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 552
+        width: 101
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7911e0f6fe9ede930800000000000000
+      internalID: 4174249644211966359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_1
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 453
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69b4140b4ddde4c0800000000000000
+      internalID: -4256502758534497939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_2
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 475
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9964473cd49d940800000000000000
+      internalID: 5321369936579697097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_3
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 416
+        width: 47
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f817d5634b7cba10800000000000000
+      internalID: 1926550270009350393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_4
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 430
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99aa2b60094edd7c0800000000000000
+      internalID: -4044825583070041447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_5
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 408
+        width: 96
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7cc3c27eb4b69b0800000000000000
+      internalID: -5085887897933133857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_6
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 356
+        width: 46
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 891ed19c92a68dc20800000000000000
+      internalID: 3231449460338712984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_7
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 350
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 642497b1eee85a050800000000000000
+      internalID: 5811208047505785414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_8
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 332
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2887bea4cde8ed70800000000000000
+      internalID: 9072762878338500654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_9
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 281
+        width: 7
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a936bb1c39e9983a0800000000000000
+      internalID: -6662619816270273638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_10
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 292
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f89ed6370da4ea30800000000000000
+      internalID: 4243706995386783992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_11
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 297
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8abfc5e07a2491b10800000000000000
+      internalID: 1952665198709767080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_12
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 276
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c0ba823b1ba39640800000000000000
+      internalID: 5085596537531838661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_13
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 275
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5b73db9dd3bff660800000000000000
+      internalID: 7421848475313339230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_14
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 275
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09ffd4c7b02073600800000000000000
+      internalID: 447828936300035984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_15
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 258
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96fe23d9b254adab0800000000000000
+      internalID: -4982593984108761239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_16
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 206
+        width: 37
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7cd0022593b7a410800000000000000
+      internalID: 1488355654971219070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_17
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 273
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6df1b984ccfec950800000000000000
+      internalID: 6471387635631914350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_18
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 258
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8212f7c5e5069f2e0800000000000000
+      internalID: -2091534593541856984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_19
+      rect:
+        serializedVersion: 2
+        x: 1079
+        y: 235
+        width: 66
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ea2bc4b66ceab030800000000000000
+      internalID: 3511378785352755941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_20
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 264
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73047382bacbdfe0800000000000000
+      internalID: -1163113210686733442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_21
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 247
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0abf61ae1c3e69a00800000000000000
+      internalID: 763047608881445792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_22
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 264
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dbc7d88635347600800000000000000
+      internalID: 465055169866353624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_23
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 230
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9213d2305c9467720800000000000000
+      internalID: 2843541325241725225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_24
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 218
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a8a27eaa18e8210800000000000000
+      internalID: 1337148710398364198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_25
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 214
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae4dc77052709500800000000000000
+      internalID: 400946056768868002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_26
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 195
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3cc16c1fae1b3720800000000000000
+      internalID: 2826886928549399610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_27
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 177
+        width: 31
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7d7498de4edd74a0800000000000000
+      internalID: -6593869849178112641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_28
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 200
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c821279ea1ac70290800000000000000
+      internalID: -7924142802400570740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_29
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 166
+        width: 25
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56a5e5f6e14e50ba0800000000000000
+      internalID: -6123237298971714971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_30
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 184
+        width: 34
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d257cb9e77190a0800000000000000
+      internalID: -6876583310245155495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_31
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 165
+        width: 11
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41857faa94abd4a70800000000000000
+      internalID: 8812904871397644308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_32
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 155
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a86446e39aa822600800000000000000
+      internalID: 442068172936595082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_33
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 154
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca9868d8931f07b90800000000000000
+      internalID: -7246026570949293652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_34
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 166
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a28217a46d3e6d0800000000000000
+      internalID: -2962288514665272725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_35
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 137
+        width: 21
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41017f072b43f11c0800000000000000
+      internalID: -4530844759107366892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_36
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 143
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 755b7db4228f86b30800000000000000
+      internalID: 4280944272000660823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_37
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 130
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83d658f922207030800000000000000
+      internalID: 3490327274867577742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_38
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 149
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 018130b2479839180800000000000000
+      internalID: -9109786489209546736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_39
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 109
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 086be0e7fa22c5570800000000000000
+      internalID: 8456672337424463488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_40
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 103
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e0f46c9f8209e800800000000000000
+      internalID: 642047237704446185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_41
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 120
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7354da6dae4bf79e0800000000000000
+      internalID: -1621378420113062601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_42
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 104
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab5a36dd7b1e8550800000000000000
+      internalID: 6164895167195798440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_43
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 110
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a78492317d130c00800000000000000
+      internalID: 865567925402372004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_44
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 132
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60e66596a039bb9c0800000000000000
+      internalID: -3910370178514915834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_45
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 120
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 701deaac7fe688a40800000000000000
+      internalID: 5370664566175748359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_46
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 85
+        width: 32
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad22810e6ff91490800000000000000
+      internalID: -7774902433741656665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_47
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 108
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca416e93f3523d7a0800000000000000
+      internalID: -6353693695805090644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_48
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 103
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68aad7b027623ebc0800000000000000
+      internalID: -3755115393035949434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_49
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 80
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcc8ddb9a0954d7f0800000000000000
+      internalID: -588747749179159347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_50
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 114
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e4211927d1245b0800000000000000
+      internalID: -5385709826484318706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_51
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 132
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3205487aadae9d760800000000000000
+      internalID: 7483270480687026211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_52
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 110
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181cfb3ff02d88a30800000000000000
+      internalID: 4217852016988242305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_53
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 86
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e374f3a9ad0549b00800000000000000
+      internalID: 834380730791315262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_54
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 92
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01c54fa3f68ae2d0800000000000000
+      internalID: -3248635800018632435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_55
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 91
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4731e165061350cf0800000000000000
+      internalID: -286768711436725388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_56
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 97
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d599b73cbca5b00800000000000000
+      internalID: 818190322773876097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_57
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 65
+        width: 39
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa63d43b399b1ec0800000000000000
+      internalID: -3595111397956818270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_58
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 80
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 500bdebb1127c56c0800000000000000
+      internalID: -4153319335849512955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_59
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 80
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb60cfaed7af0fbe0800000000000000
+      internalID: -1445380061665687873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_60
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 74
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67a0e1f75503baa50800000000000000
+      internalID: 6533368828194065014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_61
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 80
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 057f5651b7389c4f0800000000000000
+      internalID: -807970093473073328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_62
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 81
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c10599741a6f040800000000000000
+      internalID: 4681106191585123368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_63
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 69
+        width: 23
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b42f5a980fe06e70800000000000000
+      internalID: 9106541266771846323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_64
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 62
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 416cb27ac8e8d2400800000000000000
+      internalID: 301053484854920724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_65
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 52
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d2802b49dabb31f0800000000000000
+      internalID: -1064051444511898919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuFxElectricidad_66
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 57
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a582eb21a7fb3870800000000000000
+      internalID: 8663790579775341987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MenuFxElectricidad_0: 4174249644211966359
+      MenuFxElectricidad_1: -4256502758534497939
+      MenuFxElectricidad_10: 4243706995386783992
+      MenuFxElectricidad_11: 1952665198709767080
+      MenuFxElectricidad_12: 5085596537531838661
+      MenuFxElectricidad_13: 7421848475313339230
+      MenuFxElectricidad_14: 447828936300035984
+      MenuFxElectricidad_15: -4982593984108761239
+      MenuFxElectricidad_16: 1488355654971219070
+      MenuFxElectricidad_17: 6471387635631914350
+      MenuFxElectricidad_18: -2091534593541856984
+      MenuFxElectricidad_19: 3511378785352755941
+      MenuFxElectricidad_2: 5321369936579697097
+      MenuFxElectricidad_20: -1163113210686733442
+      MenuFxElectricidad_21: 763047608881445792
+      MenuFxElectricidad_22: 465055169866353624
+      MenuFxElectricidad_23: 2843541325241725225
+      MenuFxElectricidad_24: 1337148710398364198
+      MenuFxElectricidad_25: 400946056768868002
+      MenuFxElectricidad_26: 2826886928549399610
+      MenuFxElectricidad_27: -6593869849178112641
+      MenuFxElectricidad_28: -7924142802400570740
+      MenuFxElectricidad_29: -6123237298971714971
+      MenuFxElectricidad_3: 1926550270009350393
+      MenuFxElectricidad_30: -6876583310245155495
+      MenuFxElectricidad_31: 8812904871397644308
+      MenuFxElectricidad_32: 442068172936595082
+      MenuFxElectricidad_33: -7246026570949293652
+      MenuFxElectricidad_34: -2962288514665272725
+      MenuFxElectricidad_35: -4530844759107366892
+      MenuFxElectricidad_36: 4280944272000660823
+      MenuFxElectricidad_37: 3490327274867577742
+      MenuFxElectricidad_38: -9109786489209546736
+      MenuFxElectricidad_39: 8456672337424463488
+      MenuFxElectricidad_4: -4044825583070041447
+      MenuFxElectricidad_40: 642047237704446185
+      MenuFxElectricidad_41: -1621378420113062601
+      MenuFxElectricidad_42: 6164895167195798440
+      MenuFxElectricidad_43: 865567925402372004
+      MenuFxElectricidad_44: -3910370178514915834
+      MenuFxElectricidad_45: 5370664566175748359
+      MenuFxElectricidad_46: -7774902433741656665
+      MenuFxElectricidad_47: -6353693695805090644
+      MenuFxElectricidad_48: -3755115393035949434
+      MenuFxElectricidad_49: -588747749179159347
+      MenuFxElectricidad_5: -5085887897933133857
+      MenuFxElectricidad_50: -5385709826484318706
+      MenuFxElectricidad_51: 7483270480687026211
+      MenuFxElectricidad_52: 4217852016988242305
+      MenuFxElectricidad_53: 834380730791315262
+      MenuFxElectricidad_54: -3248635800018632435
+      MenuFxElectricidad_55: -286768711436725388
+      MenuFxElectricidad_56: 818190322773876097
+      MenuFxElectricidad_57: -3595111397956818270
+      MenuFxElectricidad_58: -4153319335849512955
+      MenuFxElectricidad_59: -1445380061665687873
+      MenuFxElectricidad_6: 3231449460338712984
+      MenuFxElectricidad_60: 6533368828194065014
+      MenuFxElectricidad_61: -807970093473073328
+      MenuFxElectricidad_62: 4681106191585123368
+      MenuFxElectricidad_63: 9106541266771846323
+      MenuFxElectricidad_64: 301053484854920724
+      MenuFxElectricidad_65: -1064051444511898919
+      MenuFxElectricidad_66: 8663790579775341987
+      MenuFxElectricidad_7: 5811208047505785414
+      MenuFxElectricidad_8: 9072762878338500654
+      MenuFxElectricidad_9: -6662619816270273638
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
