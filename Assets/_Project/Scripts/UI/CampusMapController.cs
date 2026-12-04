@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FightingRivals.Audio;
 using FightingRivals.Core;
 using FightingRivals.Data;
 using UnityEngine;
@@ -50,6 +51,8 @@ namespace FightingRivals.UI
 
         private void Start()
         {
+            AudioManager.EnsureExists();
+
             if (roster == null || roster.characters == null || roster.characters.Length == 0)
             {
                 Debug.LogError("CampusMapController: falta la lista de personajes.", this);
@@ -64,7 +67,66 @@ namespace FightingRivals.UI
                 characterIndex = 0;
             }
 
+            ShowAccountInTitle();
+            ApplyPixelStyle();
             Refresh();
+        }
+
+        // Barras y botones estilo pixel art (por código, sin tocar MapScene.unity).
+        private void ApplyPixelStyle()
+        {
+            var canvas = FindAnyObjectByType<Canvas>();
+            if (canvas == null)
+            {
+                return;
+            }
+
+            foreach (var barName in new[] { "TopBar", "BottomBar" })
+            {
+                var bar = canvas.transform.Find(barName);
+                if (bar != null)
+                {
+                    PixelUI.StylePanel(bar.GetComponent<Image>(), PixelUI.WinePanel);
+                    foreach (var button in bar.GetComponentsInChildren<Button>(true))
+                    {
+                        PixelUI.StyleButton(button);
+                    }
+
+                    foreach (var text in bar.GetComponentsInChildren<Text>(true))
+                    {
+                        PixelUI.AddShadow(text.gameObject);
+                    }
+                }
+            }
+
+            var title = canvas.transform.Find("TopBar/Title");
+            if (title != null)
+            {
+                title.GetComponent<Text>().color = PixelUI.Gold;
+            }
+
+            // Los puntos del mapa: forma pixel y marco; el color (bloqueado/abierto/ganado) lo pone Refresh.
+            foreach (var node in nodes)
+            {
+                PixelUI.StyleShapeOnly(node.button);
+            }
+        }
+
+        // "MAPA DEL CAMPUS - Nombre de la cuenta" (el título está junto al nombre del personaje en la barra de arriba).
+        private void ShowAccountInTitle()
+        {
+            if (!PlayerAccounts.HasCurrent || characterText == null)
+            {
+                return;
+            }
+
+            var title = characterText.transform.parent.Find("Title");
+            var titleText = title != null ? title.GetComponent<Text>() : null;
+            if (titleText != null)
+            {
+                titleText.text = "MAPA DEL CAMPUS - " + PlayerAccounts.Current.ToUpper();
+                titleText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            }
         }
 
         private void Update()
@@ -92,12 +154,17 @@ namespace FightingRivals.UI
 
         public void PlayNode(int index)
         {
-            if (index < 0 || index >= nodes.Length || !CampaignProgress.IsUnlocked(Player.displayName, index))
+            if (index < 0 || index >= nodes.Length || !CampaignProgress.IsUnlocked(PlayerAccounts.Current, Player.displayName, index))
             {
                 return;
             }
 
             MatchSetup.PlayerCharacter = Player;
+            if (PlayerAccounts.HasCurrent)
+            {
+                PlayerAccounts.SetLastCharacter(PlayerAccounts.Current, Player.displayName);
+            }
+
             MatchSetup.CpuCharacter = GetRival(index);
             MatchSetup.Stage = nodes[index].stage;
             MatchSetup.MapNodeIndex = index;
@@ -113,7 +180,7 @@ namespace FightingRivals.UI
 
         public void ResetProgress()
         {
-            CampaignProgress.ResetCharacter(Player.displayName, nodes.Length);
+            CampaignProgress.ResetCharacter(PlayerAccounts.Current, Player.displayName, nodes.Length);
             Refresh();
         }
 
@@ -136,8 +203,8 @@ namespace FightingRivals.UI
             for (int i = 0; i < nodes.Length; i++)
             {
                 var node = nodes[i];
-                bool unlocked = CampaignProgress.IsUnlocked(Player.displayName, i);
-                int stars = CampaignProgress.GetStars(Player.displayName, i);
+                bool unlocked = CampaignProgress.IsUnlocked(PlayerAccounts.Current, Player.displayName, i);
+                int stars = CampaignProgress.GetStars(PlayerAccounts.Current, Player.displayName, i);
 
                 if (node.button != null)
                 {
@@ -243,7 +310,7 @@ namespace FightingRivals.UI
                 rivalName = bossCharacter != null ? bossCharacter.displayName : "El Sinodal (provisional: " + rivalName + ")";
             }
 
-            int stars = CampaignProgress.GetStars(Player.displayName, index);
+            int stars = CampaignProgress.GetStars(PlayerAccounts.Current, Player.displayName, index);
             infoText.text = (index + 1) + ". " + nodes[index].placeName +
                             "   |   Rival: " + rivalName +
                             "   |   Estrellas: " + ResultPanelController.StarText(stars);

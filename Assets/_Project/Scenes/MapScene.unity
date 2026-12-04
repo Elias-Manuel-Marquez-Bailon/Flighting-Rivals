@@ -2473,23 +2473,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.UI.CampusMapController
   gameManager: {fileID: 1759487069}
   roster: {fileID: 11400000, guid: 92b9677c2cd99354baac39808cd178d2, type: 2}
-  bossCharacter: {fileID: 0}
+  bossCharacter: {fileID: 11400000, guid: 7b93454a11389f84da129ef960d8ac48, type: 2}
   penultimateRivalName: Pedro
   nodes:
   - placeName: "Jard\xEDn de la fuente"
     stage: {fileID: 11400000, guid: c262a297a7af45e4dabfb9c6a8fcaf74, type: 2}
     button: {fileID: 2008964844}
     label: {fileID: 841507787}
-  - placeName: Pasillo de docencia
-    stage: {fileID: 11400000, guid: 28f3f8f3e1338f4449966bf1bb7e4b68, type: 2}
-    button: {fileID: 1714358551}
-    label: {fileID: 43507887}
   - placeName: Andador
     stage: {fileID: 11400000, guid: e85649cac2ed1b4419265c0bc39a9aaa, type: 2}
-    button: {fileID: 1511254039}
-    label: {fileID: 66778429}
+    button: {fileID: 1714358551}
+    label: {fileID: 43507887}
   - placeName: Estacionamiento
     stage: {fileID: 11400000, guid: f1aff4b6ce414254ba88fe7d05778cd3, type: 2}
+    button: {fileID: 1511254039}
+    label: {fileID: 66778429}
+  - placeName: Pasillo de docencia
+    stage: {fileID: 11400000, guid: 28f3f8f3e1338f4449966bf1bb7e4b68, type: 2}
     button: {fileID: 2008182222}
     label: {fileID: 1382107046}
   - placeName: Canchas

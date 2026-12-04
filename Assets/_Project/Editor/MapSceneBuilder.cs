@@ -23,9 +23,9 @@ namespace FightingRivals.EditorTools
         private static readonly (string place, string stage, Vector2 position)[] MapNodes =
         {
             ("Jardín de la fuente", "JardinFuente", new Vector2(68f, -157f)),
-            ("Pasillo de docencia", "Pasillo", new Vector2(-133f, 257f)),
-            ("Andador", "Andador", new Vector2(-195f, 394f)),
-            ("Estacionamiento", "Estacionamiento", new Vector2(160f, 388f)),
+            ("Andador", "Andador", new Vector2(-133f, 257f)),
+            ("Estacionamiento", "Estacionamiento", new Vector2(-195f, 394f)),
+            ("Pasillo de docencia", "Pasillo", new Vector2(160f, 388f)),
             ("Canchas", "Canchas", new Vector2(-541f, 76f)),
             ("Entrada (de noche)", "EntradaNoche", new Vector2(63f, -375f)),
         };
@@ -87,6 +87,7 @@ namespace FightingRivals.EditorTools
             var map = systems.AddComponent<CampusMapController>();
             map.gameManager = gameManager;
             map.roster = roster;
+            map.bossCharacter = AssetDatabase.LoadAssetAtPath<CharacterData>("Assets/_Project/Data/Characters/Sinodal.asset");
             map.characterText = characterText;
             map.infoText = infoText;
 
