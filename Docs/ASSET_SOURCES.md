@@ -152,3 +152,31 @@ Fecha de descarga: 03/12/2026
 Uso en el juego: Assets/_Project/Art/Characters/Panchito/Efectos/Terremoto/
 Cambios realizados: Cortado de su hoja (se quitó el cuadro vacío final); importados como Sprite, filtro Point, sin compresión
 ```
+
+## Música local (SOLO demo en clase, NO distribuible)
+
+Canciones con copyright, usadas únicamente para presentar el juego en clase. Están en
+`Assets/_Project/Audio/Musica_Local/Resources/MusicaLocal/` (carpeta ignorada por git, nunca se sube).
+Se comparten con el equipo por Drive/USB. `AudioManager` las carga por nombre; si faltan, no suena música.
+
+| Archivo en el juego | Canción original | Uso | Licencia |
+|---|---|---|---|
+| Menu.mp3 | 1-04. Main Menu (KOF) | Menú principal | Copyright — solo demo en clase, no distribuible |
+| Seleccion.mp3 | 1-06. Character Select (KOF) | Selección y mapa | Copyright — solo demo en clase, no distribuible |
+| Pelea1.mp3 | 04 Esaka (KOF) | Pelea (punto 1 del mapa) | Copyright — solo demo en clase, no distribuible |
+| Pelea2.mp3 | 22 Esaka (Alternate) (KOF) | Pelea (punto 2) | Copyright — solo demo en clase, no distribuible |
+| Pelea3.mp3 | 10 Bloody (KOF) | Pelea (punto 3) | Copyright — solo demo en clase, no distribuible |
+| Pelea4.mp3 | 17 Rhythmic Hallucination (KOF) | Pelea (punto 4) | Copyright — solo demo en clase, no distribuible |
+| Pelea5.mp3 | Joshua McLean - Mountain Trials | Pelea (punto 5) | Anunciada como "no copyright"; verificar licencia antes de distribuir |
+| Jefe.mp3 | 19 Mad Fantasy (KOF) | Pelea contra El Sinodal | Copyright — solo demo en clase, no distribuible |
+| Derrota.mp3 | 1-21. Loser (KOF) | Al perder (una vez) | Copyright — solo demo en clase, no distribuible |
+| Continuar.mp3 | 1-22. Continue (KOF) | Después de perder, en bucle | Copyright — solo demo en clase, no distribuible |
+| FinDelJuego.mp3 | 2-12 The End [Game Over] (KOF) | Al perder contra el jefe final | Copyright — solo demo en clase, no distribuible |
+| SFX/Interfaz/Seleccionar-boton.mp3 | Origen sin confirmar | Clic de todos los botones (si falta, suena `10_clic_menu`) | Tratado como copyright — solo demo en clase, no distribuible |
+| SFX/Interfaz/Pasar-recuadros.mp3 | Origen sin confirmar | Al pasar por las cartas de selección y en la ruleta | Tratado como copyright — solo demo en clase, no distribuible |
+
+## Imágenes de resultado
+| Archivo | Origen | Uso |
+|---|---|---|
+| Resources/Resultado/Septimo.png | Tarjeta de materias del 7.º cuatrimestre (UTEZ) convertida a pixel art con Gemini | Pantalla «te regresas a séptimo» al perder contra el jefe |
+| Birrete y diploma (pantalla de graduación) | Dibujados por código en `GraduationScreen.cs` (referencias de estilo, no copiadas) | Pantalla de graduación al vencer al jefe |
