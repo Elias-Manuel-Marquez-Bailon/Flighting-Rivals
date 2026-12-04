@@ -59,3 +59,7 @@ Fotos_Escenarios/
 
 # GIF de simulaciones (se generan con Docs/Simulaciones/generar_simulaciones.py; se comparten por Drive)
 Docs/Simulaciones/**/*.gif
+
+# Música con copyright: SOLO demo en clase, nunca subir (ver CLAUDE.md)
+Assets/_Project/Audio/Musica_Local/
+Assets/_Project/Audio/Musica_Local.meta

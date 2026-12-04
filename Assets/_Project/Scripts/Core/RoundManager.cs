@@ -336,7 +336,7 @@ namespace FightingRivals.Core
             }
 
             MatchSetup.LastStars = stars;
-            CampaignProgress.SaveStars(MatchSetup.PlayerCharacter.displayName, MatchSetup.MapNodeIndex, stars);
+            CampaignProgress.SaveStars(PlayerAccounts.Current, MatchSetup.PlayerCharacter.displayName, MatchSetup.MapNodeIndex, stars);
         }
 
         private void SetFightersControl(bool enabled)
