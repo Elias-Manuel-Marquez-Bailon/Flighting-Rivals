@@ -1,4 +1,5 @@
 using FightingRivals.Characters;
+using FightingRivals.Core;
 using FightingRivals.Data;
 using UnityEngine;
 
@@ -77,14 +78,16 @@ namespace FightingRivals.AI
                 return;
             }
 
-            if (!fighter.ControlEnabled || fighter.State == FighterState.KO)
+            // Modo prueba ("CPU quieto"): se queda parado como costal de entrenamiento.
+            if (!fighter.ControlEnabled || fighter.State == FighterState.KO || MatchSetup.TestCpuIdle)
             {
                 fighter.SetMoveInput(0f);
                 fighter.SetBlockHeld(false);
                 return;
             }
 
-            attackCooldown -= Time.deltaTime;
+            // Fase 2 del jefe: piensa y ataca más seguido.
+            attackCooldown -= fighter.InPhaseTwo ? Time.deltaTime * 1.5f : Time.deltaTime;
             decisionTimer -= Time.deltaTime;
 
             // Mientras bloquea, no hace nada más.
@@ -110,7 +113,8 @@ namespace FightingRivals.AI
         // Reacción al ataque del jugador: tirar "un dado" para ver si bloquea.
         private void OnTargetAttackStarted(AttackData attack)
         {
-            if (settings == null || !fighter.ControlEnabled || !fighter.IsGrounded)
+            if (settings == null || !fighter.ControlEnabled || !fighter.IsGrounded || MatchSetup.TestCpuIdle ||
+                MatchSetup.TestCpuAggressive)
             {
                 return;
             }
@@ -131,6 +135,38 @@ namespace FightingRivals.AI
         {
             var distance = DistanceToTarget();
 
+            // Súper: lo usa en cuanto tiene la barra llena y el jugador está cerca.
+            if (fighter.CanUseSuper && distance <= settings.attackRange && attackCooldown <= 0f)
+            {
+                fighter.SuperAttack();
+                attackCooldown = Random.Range(settings.minAttackCooldown, settings.maxAttackCooldown);
+                intent = Intent.Wait;
+                return;
+            }
+
+            // Jefe: Sello de Reprobado (onda por el suelo) a media o larga distancia.
+            var extra = fighter.Character != null ? fighter.Character.extraSpecialAttack : null;
+            if (extra != null && distance > settings.attackRange * 1.5f && attackCooldown <= 0f &&
+                Random.value < settings.specialChance * 0.5f)
+            {
+                fighter.ExtraSpecialAttack();
+                attackCooldown = Random.Range(settings.minAttackCooldown, settings.maxAttackCooldown);
+                intent = Intent.Wait;
+                return;
+            }
+
+            // Especial a media o larga distancia: el proyectil de lejos; los de cuerpo a cuerpo
+            // (tentáculo, embestida...) solo si el rival está dentro de su alcance.
+            var special = fighter.Character != null ? fighter.Character.specialAttack : null;
+            if (special != null && distance > settings.attackRange * 1.5f && distance <= GetReach(special) &&
+                attackCooldown <= 0f && Random.value < settings.specialChance)
+            {
+                fighter.SpecialAttack();
+                attackCooldown = Random.Range(settings.minAttackCooldown, settings.maxAttackCooldown);
+                intent = Intent.Wait;
+                return;
+            }
+
             if (distance > settings.attackRange)
             {
                 intent = Intent.Approach;
@@ -143,9 +179,26 @@ namespace FightingRivals.AI
                 return;
             }
 
+            // Modo prueba "CPU ataca sin parar": solo golpes normales, uno tras otro.
+            if (MatchSetup.TestCpuAggressive)
+            {
+                if (attackCooldown <= 0f)
+                {
+                    fighter.LightAttack();
+                    attackCooldown = 0.6f;
+                }
+
+                intent = Intent.Wait;
+                return;
+            }
+
             if (attackCooldown <= 0f)
             {
-                if (Random.value < settings.heavyAttackChance)
+                if (special != null && distance <= special.Reach && Random.value < settings.specialChance * 0.4f)
+                {
+                    fighter.SpecialAttack();
+                }
+                else if (Random.value < settings.heavyAttackChance)
                 {
                     fighter.HeavyAttack();
                 }
@@ -197,6 +250,17 @@ namespace FightingRivals.AI
                     fighter.SetMoveInput(0f);
                     break;
             }
+        }
+
+        // Hasta dónde llega un ataque (el proyectil llega a toda la pantalla).
+        private static float GetReach(AttackData attack)
+        {
+            if (attack.kind == AttackKind.Projectile)
+            {
+                return float.MaxValue;
+            }
+
+            return attack.Reach;
         }
 
         private float DistanceToTarget()

@@ -14,7 +14,7 @@ namespace FightingRivals.Characters
     //       State (Int)       0 Idle, 1 Moving, 2 Jumping, 3 Attacking, 4 Blocking, 5 Hitstun, 6 KO
     //       SpeedX (Float)    velocidad horizontal absoluta
     //       Grounded (Bool)   true si está en el suelo
-    //       AttackType (Int)  1 ligero, 2 pesado (se fija al empezar el ataque)
+    //       AttackType (Int)  1 ligero, 2 pesado, 3 especial, 4 súper, 5 contraataque, 6 especial 2 (jefe) (se fija al empezar el ataque)
     //       Attack (Trigger)  se dispara al empezar un ataque
     //       Hit (Trigger)     se dispara al recibir un golpe
     //   - Cuando haya animaciones reales, desmarca "Use Placeholder Effects" para quitar
@@ -38,6 +38,9 @@ namespace FightingRivals.Characters
         private FighterAttack fighterAttack;
         private SpriteRenderer spriteRenderer;
         private Color baseColor;
+        private float armorFlashTimer;
+        private SpriteRenderer phaseTwoAura;
+        private float phaseTwoTimer;
         private Vector3 baseLocalPosition;
         private float flashTimer;
 
@@ -54,6 +57,49 @@ namespace FightingRivals.Characters
                 animator = GetComponent<Animator>();
             }
 
+            CacheAnimatorParameters();
+        }
+
+        // Cambia el aspecto del luchador por el personaje elegido (lo llama RoundManager al cargar la pelea).
+        public void ApplyCharacter(CharacterData character)
+        {
+            if (character == null || character.animator == null)
+            {
+                return;
+            }
+
+            // Puede llamarse antes que Awake, por eso se buscan aquí los componentes.
+            if (spriteRenderer == null)
+            {
+                spriteRenderer = GetComponent<SpriteRenderer>();
+            }
+
+            if (animator == null)
+            {
+                animator = GetComponent<Animator>();
+            }
+
+            if (animator == null)
+            {
+                animator = gameObject.AddComponent<Animator>();
+            }
+
+            animator.runtimeAnimatorController = character.animator;
+            transform.localScale = new Vector3(character.visualScale, character.visualScale, 1f);
+            if (character.idleSprite != null)
+            {
+                spriteRenderer.sprite = character.idleSprite;
+            }
+
+            spriteRenderer.color = Color.white;
+            baseColor = Color.white;
+            usePlaceholderEffects = false;
+            CacheAnimatorParameters();
+        }
+
+        private void CacheAnimatorParameters()
+        {
+            animatorParameters.Clear();
             if (animator != null && animator.runtimeAnimatorController != null)
             {
                 foreach (var parameter in animator.parameters)
@@ -74,6 +120,7 @@ namespace FightingRivals.Characters
             if (fighterAttack != null)
             {
                 fighterAttack.AttackStarted += OnAttackStarted;
+                fighterAttack.ArmorAbsorbed += OnArmorAbsorbed;
             }
         }
 
@@ -88,6 +135,7 @@ namespace FightingRivals.Characters
             if (fighterAttack != null)
             {
                 fighterAttack.AttackStarted -= OnAttackStarted;
+                fighterAttack.ArmorAbsorbed -= OnArmorAbsorbed;
             }
         }
 
@@ -99,25 +147,99 @@ namespace FightingRivals.Characters
             }
 
             spriteRenderer.flipX = fighter.FacingDirection < 0;
+            spriteRenderer.enabled = !fighter.IsInvisible; // Blink de Elias.
             UpdateAnimator();
+            UpdatePhaseTwoAura();
 
             if (usePlaceholderEffects)
             {
                 UpdatePlaceholderEffects();
             }
+            else
+            {
+                UpdateSpecialTint();
+            }
         }
 
         private void OnAttackStarted(AttackData attack)
         {
-            var isHeavy = fighter.stats != null && attack == fighter.stats.heavyAttack;
-            SetAnimatorInt(AttackTypeParam, isHeavy ? 2 : 1);
+            SetAnimatorInt(AttackTypeParam, GetAttackType(attack));
             SetAnimatorTrigger(AttackParam);
+        }
+
+        // 1 ligero, 2 pesado, 3 especial, 4 súper.
+        private int GetAttackType(AttackData attack)
+        {
+            var character = fighter.Character;
+            if (character != null && attack == character.superAttack)
+            {
+                return 4;
+            }
+
+            if (character != null && attack == character.specialAttack)
+            {
+                return 3;
+            }
+
+            // 6 = segundo especial (Sello de Reprobado del jefe).
+            if (character != null && attack == character.extraSpecialAttack)
+            {
+                return 6;
+            }
+
+            // 5 = contraataque de la guardia (Alex).
+            if (character != null && character.specialAttack != null && attack == character.specialAttack.counterAttack)
+            {
+                return 5;
+            }
+
+            return attack == fighter.HeavyAttackData ? 2 : 1;
         }
 
         private void OnHitReceived(AttackData attack)
         {
             flashTimer = 0.08f;
             SetAnimatorTrigger(HitParam);
+        }
+
+        // Rayos alrededor del jefe durante la fase 2 (detrás de él, apoyados en sus pies).
+        private void UpdatePhaseTwoAura()
+        {
+            var frames = fighter.Character != null ? fighter.Character.phaseTwoAuraFrames : null;
+            var show = fighter.InPhaseTwo && fighter.State != FighterState.KO && frames != null && frames.Length > 0;
+            if (!show)
+            {
+                if (phaseTwoAura != null)
+                {
+                    phaseTwoAura.enabled = false;
+                }
+
+                return;
+            }
+
+            if (phaseTwoAura == null)
+            {
+                var auraObject = new GameObject("Rayos fase 2");
+                auraObject.transform.SetParent(transform.parent, false);
+                phaseTwoAura = auraObject.AddComponent<SpriteRenderer>();
+                phaseTwoAura.sortingLayerID = spriteRenderer.sortingLayerID;
+                phaseTwoAura.sortingOrder = spriteRenderer.sortingOrder - 1;
+            }
+
+            // Mismo tamaño de pixel que el personaje (x2.2, como los rayos del súper).
+            var scale = Mathf.Abs(transform.localScale.y) * 2.2f;
+            phaseTwoAura.transform.localScale = new Vector3(scale, scale, 1f);
+            var halfHeight = frames[0].bounds.size.y * scale * 0.5f;
+            phaseTwoAura.transform.localPosition = new Vector3(0f, transform.localPosition.y + halfHeight * 0.72f, 0f);
+            phaseTwoAura.enabled = spriteRenderer.enabled;
+            phaseTwoTimer += Time.deltaTime;
+            phaseTwoAura.sprite = frames[(int)(phaseTwoTimer * 12f) % frames.Length];
+        }
+
+        // Aguantó un golpe con armadura (Gabinetazo, Demoledor, Moto): parpadeo rojo.
+        private void OnArmorAbsorbed()
+        {
+            armorFlashTimer = 0.15f;
         }
 
         private void UpdateAnimator()
@@ -128,6 +250,30 @@ namespace FightingRivals.Characters
             if (animatorParameters.Contains(SpeedXParam))
             {
                 animator.SetFloat(SpeedXParam, Mathf.Abs(fighter.Body.linearVelocity.x));
+            }
+        }
+
+        // Colores de los especiales: naranja que palpita en la Guardia del Dragón (Alex)
+        // y azul hielo cuando el rival quedó congelado por el contraataque.
+        private void UpdateSpecialTint()
+        {
+            if (armorFlashTimer > 0f)
+            {
+                armorFlashTimer -= Time.deltaTime;
+                spriteRenderer.color = new Color(1f, 0.35f, 0.35f);
+            }
+            else if (fighter.Attack != null && fighter.Attack.IsGuarding)
+            {
+                var pulse = 0.35f + 0.25f * Mathf.Sin(Time.time * 30f);
+                spriteRenderer.color = Color.Lerp(Color.white, new Color(1f, 0.5f, 0.1f), pulse);
+            }
+            else if (fighter.IsCounterFrozen)
+            {
+                spriteRenderer.color = new Color(0.55f, 0.85f, 1f);
+            }
+            else
+            {
+                spriteRenderer.color = baseColor;
             }
         }
 

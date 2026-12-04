@@ -17,8 +17,8 @@ MonoBehaviour:
   startup: 0.22
   active: 0.12
   recovery: 0.4
-  hitboxOffset: {x: 1, y: 0.2}
-  hitboxSize: {x: 1.2, y: 0.6}
+  hitboxOffset: {x: 1.8, y: 0.35}
+  hitboxSize: {x: 2.1, y: 1.05}
   hitstun: 0.5
   blockstun: 0.25
   knockback: 6

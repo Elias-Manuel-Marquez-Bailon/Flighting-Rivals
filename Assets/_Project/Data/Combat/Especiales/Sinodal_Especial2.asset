@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e55e4a5cb1b5e9460b3897e7178805f3, type: 3}
+  m_Name: Sinodal_Especial2
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.AttackData
+  attackName: Sello de Reprobado
+  damage: 120
+  farDamage: 0
+  fullDamageDistance: 2
+  startup: 0.3
+  active: 0.05
+  recovery: 0.6
+  hitboxOffset: {x: 1.6, y: -1.3}
+  hitboxSize: {x: 1.4, y: 0.7}
+  hitstun: 0.5
+  blockstun: 0.25
+  knockback: 4
+  kind: 1
+  cooldown: 0
+  charges: 1
+  superCost: 0
+  hitCount: 1
+  armorHits: 0
+  destroysProjectiles: 0
+  dashDistance: 0
+  stopDashOnHit: 0
+  activeEffectFrames: []
+  activeEffectGrow: 1
+  waveFrames: []
+  auraFrames: []
+  auraScale: 1
+  hitEffectOverride: {fileID: 0}
+  impactOffset: {x: 0, y: 0}
+  invisibleDuringActive: 0
+  ghostFrames: []
+  scatterImpacts: 0
+  finalHitDamage: 0
+  finalHitEffect: {fileID: 0}
+  finalHitShake: 0
+  counterAttack: {fileID: 0}
+  teleportBehindDistance: 0
+  teleportEffect: {fileID: 0}
+  pullToDistance: 0
+  stretchSegment: {fileID: 0}
+  stretchTip: {fileID: 0}
+  projectileFrames:
+  - {fileID: 21300000, guid: 82b435b696ac43d8a97f5c34e2620183, type: 3}
+  - {fileID: 21300000, guid: bf66a945076d47e38db3f40b7088f958, type: 3}
+  - {fileID: 21300000, guid: cb1ba309319a41cabca28bc910398553, type: 3}
+  - {fileID: 21300000, guid: 68ef10d8fe7b47c4ae836e04d50b4f7d, type: 3}
+  - {fileID: 21300000, guid: 49722855c44f4be7905613a837a0e25f, type: 3}
+  - {fileID: 21300000, guid: 4dca4338b3524b7fad2c9997176896b2, type: 3}
+  - {fileID: 21300000, guid: 90e120cc0f574c2f96c91c0cbdd5e584, type: 3}
+  - {fileID: 21300000, guid: 2161b1e34d2a44c0a6dc96654a0b9a11, type: 3}
+  projectileSpeed: 6
+  projectileHeight: 0.9
+  projectileFramesPerSecond: 12
+  projectileCount: 1
+  projectileSpreadAngle: 0
+  projectileSpin: 0
+  projectileWobble: 0
+  swingSound: {fileID: 0}
+  hitSound: {fileID: 0}

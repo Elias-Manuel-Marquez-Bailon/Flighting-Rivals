@@ -26,6 +26,8 @@ namespace FightingRivals.Data
         [Range(0f, 1f)] public float heavyAttackChance = 0.3f;
         [Range(0f, 1f)] public float blockChance = 0.4f;
         [Range(0f, 1f)] public float retreatChance = 0.25f;
+        [Tooltip("Probabilidad de usar el especial cuando está a buena distancia.")]
+        [Range(0f, 1f)] public float specialChance = 0.35f;
 
         [Header("Bloqueo")]
         public float blockHoldTime = 0.5f;

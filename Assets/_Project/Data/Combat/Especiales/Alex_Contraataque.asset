@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e55e4a5cb1b5e9460b3897e7178805f3, type: 3}
+  m_Name: Alex_Contraataque
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.AttackData
+  attackName: Palma de Fuego (contra)
+  damage: 130
+  farDamage: 0
+  fullDamageDistance: 2
+  startup: 0.05
+  active: 0.1
+  recovery: 0.3
+  hitboxOffset: {x: 1.8, y: 0.6}
+  hitboxSize: {x: 2.4, y: 1.2}
+  hitstun: 0.7
+  blockstun: 0.3
+  knockback: 9
+  kind: 0
+  cooldown: 0
+  superCost: 0
+  hitCount: 1
+  armorHits: 0
+  destroysProjectiles: 0
+  dashDistance: 0
+  counterAttack: {fileID: 0}
+  teleportBehindDistance: 0
+  teleportEffect: {fileID: 0}
+  pullToDistance: 0
+  stretchSegment: {fileID: 0}
+  stretchTip: {fileID: 0}
+  projectileFrames: []
+  projectileSpeed: 9
+  projectileHeight: 0.9
+  projectileFramesPerSecond: 12
+  swingSound: {fileID: 0}
+  hitSound: {fileID: 0}

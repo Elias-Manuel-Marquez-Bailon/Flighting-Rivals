@@ -93,6 +93,35 @@ Pausa y opciones
 -   [ ] En Opciones, los sliders de Música y Efectos se guardan al volver a
     entrar al juego (se escuchan cuando haya audio asignado).
 
+## Pelea al mejor de 3 rondas
+
+- [ ] Al empezar se muestra "RONDA 1" y luego "¡PELEA!"; nadie se mueve hasta "¡PELEA!".
+- [ ] Al ganar una ronda (K.O. o tiempo), ambos vuelven a su posición inicial con la vida llena y empieza "RONDA 2".
+- [ ] Ganar 2 rondas termina la pelea: aparece GANASTE o PERDISTE.
+- [ ] Con 1-1 la tercera ronda dice "RONDA FINAL".
+- [ ] Una ronda empatada no suma; al terminar la ronda 3 gana quien lleve más rondas (con las mismas rondas: EMPATE).
+- [ ] El luchador que quedó en K.O. se levanta (anima Idle) al empezar la siguiente ronda.
+
+## Personaje elegido en la pelea
+
+- [ ] `Fighting Rivals > Sprites en combate...` → "Generar los 6 personajes" crea `Data/Characters/<Nombre>.asset` y `CharacterRoster.asset` sin errores.
+- [ ] "Probar pelea" con cualquier combinación (p. ej. Pedro vs Oscar) abre FightScene y cada lado muestra el personaje elegido, del mismo tamaño y con los pies en el suelo.
+- [ ] Caminar, saltar, atacar ligero/pesado, bloquear, recibir golpe y K.O. usan las animaciones del personaje elegido.
+- [ ] Entrar a Play normal (sin "Probar pelea", tras reiniciar Unity) usa los personajes de los prefabs.
+
+## Especiales y barra de súper
+
+Probar con "Probar pelea" (o desde la selección); sin personaje elegido no hay especial.
+
+- [ ] Debajo de cada barra de vida aparece la barra de SÚPER vacía.
+- [ ] La barra sube al golpear (+8), al recibir golpe (+5) y al bloquear (+3); al llenarse se pone amarilla y parpadea "SÚPER LISTO (S)".
+- [ ] La barra se conserva entre rondas.
+- [ ] **Leo — Onda Acústica (E / botón East):** anima el especial y lanza el proyectil hacia donde mira; hace 60 de daño; se puede bloquear (efecto azul, sin daño).
+- [ ] Solo hay una onda de Leo en pantalla: pulsar E mientras vuela no lanza otra.
+- [ ] La onda desaparece al chocar con el rival o al salir de la arena, y al empezar una ronda nueva.
+- [ ] La CPU con Leo lanza ondas cuando el jugador está lejos.
+- [ ] Un personaje sin especial todavía no hace nada al pulsar E.
+
 ## Fase 7 --- Android (pendiente)
 
 Se añadirá cuando existan controles táctiles y una build de Android.

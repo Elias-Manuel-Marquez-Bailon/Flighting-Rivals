@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69d3ec54897a57d498ae41ea7867f70f, type: 3}
+  m_Name: Panchito_Terremoto
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.HitEffectData
+  frames:
+  - {fileID: 21300000, guid: 2b8657ef6d0b4a0a8e77332cb3b14a05, type: 3}
+  - {fileID: 21300000, guid: fdbc9ed7c2404fb7bba6d9dc1555fdf1, type: 3}
+  - {fileID: 21300000, guid: 950f7bed686a4651b1ea0ecfbc183a25, type: 3}
+  - {fileID: 21300000, guid: dcbe2f70c1e94d7494434d48c949fa36, type: 3}
+  - {fileID: 21300000, guid: bcef91f8ba714d7197fb7c8b0ab490cf, type: 3}
+  - {fileID: 21300000, guid: d7506e0e8bd349b392e631086fbf3cf4, type: 3}
+  - {fileID: 21300000, guid: fdd12f3dc8124c64bdd5f549ed15e6f3, type: 3}
+  - {fileID: 21300000, guid: ca13a5f98d07449e909fadb3ea1b6a5f, type: 3}
+  - {fileID: 21300000, guid: 87b21086ceac43428c43f758910872e7, type: 3}
+  - {fileID: 21300000, guid: f5e3cd3a49c5441988b1e6384c42d856, type: 3}
+  - {fileID: 21300000, guid: abf7890be36a48ebbc4b1cd4bed379af, type: 3}
+  - {fileID: 21300000, guid: a1194b5597334d4e8457c965ac5f2b7f, type: 3}
+  - {fileID: 21300000, guid: 32a4dc487d794fe885badb7ae26dda5a, type: 3}
+  blockFrames: []
+  framesPerSecond: 16
+  scale: 3.2
+  hitColor: {r: 1, g: 1, b: 1, a: 1}
+  blockColor: {r: 1, g: 1, b: 1, a: 1}

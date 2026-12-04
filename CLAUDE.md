@@ -11,6 +11,12 @@ The imported `AGENTS.md` above covers stack, layout, conventions and gotchas. Th
 - `Docs/PROJECT_MASTER.md` is the scope source of truth: §11 lists the *proposed* script names/responsibilities (`FighterController`, `FighterInput`, `Health`, `CombatResolver`, `CPUController`, `RoundManager`, `CombatHUD`, ...), §12 the fighter state machine (start with Idle/Moving/Attacking/Hitstun/KO), §13 combat rules, §18 the phase plan (Phases 2–6 done; Phase 7 = Android/touch is next). Work one phase at a time.
 - Code should stay simple and readable for someone learning Unity — no enterprise patterns, no third-party packages without justification.
 
+## Estado actual y pendientes (retomar aquí)
+- El estado completo del proyecto y la lista priorizada de pendientes están en `AGENTS.md` → "Current state" / "In progress" / "Pending". Actualizarla al terminar cada bloque de trabajo.
+- Flujo de trabajo de arte que funciona: previsualizar con **Gemini** (gratis) y solo después gastar generaciones de PixelLab; para recortar, pedir a Gemini **fondo verde #00FF00** (no blanco) y quitar el tinte verde solo en los bordes.
+- Usar referencias externas (pósters, Shutterstock) solo como estilo, nunca copiarlas; los poderes y nombres salen de las fichas (`Docs/Personajes/`), sin inventar lore.
+- Con Unity abierto no se puede compilar en batch: revisar el código con cuidado y pedir al usuario que pruebe en el Editor (log real: `Logs/Editor.log`). Los errores `NoSubscription` de Unity AI y "Mismatched state in DefaultScenario" no son del juego.
+
 ## Música con derechos de autor (solo demo en clase)
 - El juego **no se publicará**; solo se presenta en clase, así que se permite usar canciones con copyright **localmente**.
 - **Nunca subirlas a git/GitHub** (subirlas = distribuirlas). Guardarlas en `Assets/_Project/Audio/Musica_Local/` y agregar esa carpeta (con su `.meta`) al `.gitignore` antes de usarla. Compartirlas con el equipo por Drive/USB.

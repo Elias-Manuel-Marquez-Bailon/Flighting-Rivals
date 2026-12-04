@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69d3ec54897a57d498ae41ea7867f70f, type: 3}
+  m_Name: Alex_GolpeFuego
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.HitEffectData
+  frames:
+  - {fileID: 21300000, guid: 1469577ad1d546719de7fb9e68a59ca4, type: 3}
+  - {fileID: 21300000, guid: eab36ce62aed411185caa8b240b8388f, type: 3}
+  - {fileID: 21300000, guid: cc487a1718894d16a1e601c4fa2879c9, type: 3}
+  - {fileID: 21300000, guid: a0081c3d5f494247a98dcdd5214d6b15, type: 3}
+  - {fileID: 21300000, guid: 7d22cb5ef44c44e69691673757c9d99a, type: 3}
+  - {fileID: 21300000, guid: cdd7d75682c44540a1e02a61ddeb20ce, type: 3}
+  - {fileID: 21300000, guid: ec03fef3eee4457bb10b086008b4cd29, type: 3}
+  - {fileID: 21300000, guid: bff5926037bb42a083204f8affb381e8, type: 3}
+  - {fileID: 21300000, guid: 27e02762c06c45c897cbad1a992138ed, type: 3}
+  blockFrames: []
+  framesPerSecond: 20
+  scale: 2.2
+  hitColor: {r: 1, g: 1, b: 1, a: 1}
+  blockColor: {r: 1, g: 1, b: 1, a: 1}

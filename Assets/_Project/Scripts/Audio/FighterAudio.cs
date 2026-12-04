@@ -33,6 +33,7 @@ namespace FightingRivals.Audio
             fighter.HitBlocked += OnHitBlocked;
             fighter.KnockedOut += OnKnockedOut;
             fighter.GetComponent<FighterAttack>().AttackStarted += OnAttackStarted;
+            fighter.GetComponent<FighterAttack>().ArmorAbsorbed += OnArmorAbsorbed;
         }
 
         private void OnDisable()
@@ -42,32 +43,66 @@ namespace FightingRivals.Audio
             fighter.HitBlocked -= OnHitBlocked;
             fighter.KnockedOut -= OnKnockedOut;
             fighter.GetComponent<FighterAttack>().AttackStarted -= OnAttackStarted;
+            fighter.GetComponent<FighterAttack>().ArmorAbsorbed -= OnArmorAbsorbed;
         }
 
         private void OnJumped()
         {
-            Play(jumpClip);
+            Play(jumpClip != null ? jumpClip : SfxLibrary.Get(SfxLibrary.Jump));
         }
 
+        // Al lanzar: sonido propio del ataque (archivo con el mismo nombre que el asset) o el "whoosh" común.
         private void OnAttackStarted(AttackData attack)
         {
-            Play(attack.swingSound);
+            if (attack.swingSound != null)
+            {
+                Play(attack.swingSound);
+                return;
+            }
+
+            CharacterData character = fighter.Character;
+            if (character != null && attack == character.superAttack)
+            {
+                Play(SfxLibrary.Get(SfxLibrary.SuperStart));
+            }
+
+            AudioClip own = SfxLibrary.Get(attack.name);
+
+            // Ataques compartidos (LightAttack/HeavyAttack): se busca "<Personaje>_Pesado" o "<Personaje>_Ligero".
+            if (own == null && character != null)
+            {
+                if (attack.name == "HeavyAttack") own = SfxLibrary.Get(character.name + "_Pesado");
+                else if (attack.name == "LightAttack") own = SfxLibrary.Get(character.name + "_Ligero");
+            }
+
+            Play(own != null ? own : SfxLibrary.Get(IsHeavy(attack) ? SfxLibrary.HeavySwing : SfxLibrary.LightSwing));
         }
 
         private void OnHitReceived(AttackData attack)
         {
-            Play(attack.hitSound);
-            Play(hurtClip);
+            AudioClip hit = attack.hitSound != null ? attack.hitSound : SfxLibrary.Get(attack.name + "_Impacto");
+            Play(hit != null ? hit : SfxLibrary.Get(IsHeavy(attack) ? SfxLibrary.HeavyHit : SfxLibrary.LightHit));
+            Play(hurtClip != null ? hurtClip : SfxLibrary.Get(SfxLibrary.Hurt));
         }
 
         private void OnHitBlocked(AttackData attack)
         {
-            Play(blockClip);
+            Play(blockClip != null ? blockClip : SfxLibrary.Get(SfxLibrary.Block));
         }
 
         private void OnKnockedOut()
         {
-            Play(knockoutClip);
+            Play(knockoutClip != null ? knockoutClip : SfxLibrary.Get(SfxLibrary.Knockout));
+        }
+
+        private void OnArmorAbsorbed()
+        {
+            Play(SfxLibrary.Get(SfxLibrary.Armor));
+        }
+
+        private static bool IsHeavy(AttackData attack)
+        {
+            return attack.damage >= SfxLibrary.HeavyDamageThreshold;
         }
 
         private static void Play(AudioClip clip)

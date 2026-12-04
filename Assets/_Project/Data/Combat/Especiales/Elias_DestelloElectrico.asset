@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69d3ec54897a57d498ae41ea7867f70f, type: 3}
+  m_Name: Elias_DestelloElectrico
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.HitEffectData
+  frames:
+  - {fileID: 21300000, guid: 8d2c6d281fd44fa598fe1139dda3a0e8, type: 3}
+  - {fileID: 21300000, guid: 2cc187cc22f5456ab514e4370b7ad10e, type: 3}
+  - {fileID: 21300000, guid: 2a494833a76742b586e48db49c1ba92f, type: 3}
+  - {fileID: 21300000, guid: d7e24242ed3b4783b050b5bc5ae06794, type: 3}
+  - {fileID: 21300000, guid: 13114a72e32a40e5b95a7ee363cfbd54, type: 3}
+  - {fileID: 21300000, guid: 2a45ad219f684f7bbf648d56ba6917f6, type: 3}
+  - {fileID: 21300000, guid: 0348eb88c1d94cb69d58fe26bfed2e76, type: 3}
+  - {fileID: 21300000, guid: da7f6dd6d06344acb857fd9544a83f16, type: 3}
+  - {fileID: 21300000, guid: c98f4a8f20f34780b36e22f58062bc0f, type: 3}
+  - {fileID: 21300000, guid: c5047c2cee9a4537b8e2a6af49330e3d, type: 3}
+  - {fileID: 21300000, guid: a945fc2bb0e64240a0d5d467e5de3af7, type: 3}
+  - {fileID: 21300000, guid: 07265f3efd704bf4a7c5a4cbdd017dd3, type: 3}
+  - {fileID: 21300000, guid: c6134b336a804a70aa33bc3493479c9a, type: 3}
+  - {fileID: 21300000, guid: 7233b32259eb4ef9a4e999eee7a5b306, type: 3}
+  - {fileID: 21300000, guid: e9efc785936447a8b894fda76f2b0f48, type: 3}
+  - {fileID: 21300000, guid: f107fafff79c41e786f2ae64636c3846, type: 3}
+  - {fileID: 21300000, guid: 9e7f658c21674397a9fa6b3144797c20, type: 3}
+  - {fileID: 21300000, guid: 5fde319836474e95828b4a260e01cdc3, type: 3}
+  - {fileID: 21300000, guid: d29ad50eb23f4f2aa04bc4e1e2605285, type: 3}
+  - {fileID: 21300000, guid: 7fc4f02961204d32aba7df2ae0e1dc92, type: 3}
+  - {fileID: 21300000, guid: 20094cbe1ff24f12828ceeae7bd32fa5, type: 3}
+  - {fileID: 21300000, guid: 9b557d4e62eb488bb5ee279f1b1f9235, type: 3}
+  blockFrames: []
+  framesPerSecond: 30
+  scale: 1.9
+  hitColor: {r: 1, g: 1, b: 1, a: 1}
+  blockColor: {r: 1, g: 1, b: 1, a: 1}

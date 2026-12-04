@@ -11,6 +11,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/FightScene.unity
     guid: 46d5026e313b0ba4c9dd7816756faea7
+  - enabled: 1
+    path: Assets/_Project/Scenes/MapScene.unity
+    guid: 4efd5ddc4812d7c439dc4442ddac417d
+  - enabled: 1
+    path: Assets/_Project/Scenes/SelectScene.unity
+    guid: 9f2fab049adf0e9498e598cca37a047d
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

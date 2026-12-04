@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e55e4a5cb1b5e9460b3897e7178805f3, type: 3}
+  m_Name: Sinodal_Super
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.AttackData
+  attackName: Examen Extraordinario
+  damage: 250
+  farDamage: 0
+  fullDamageDistance: 2
+  startup: 0.6
+  active: 0.3
+  recovery: 0.5833333
+  hitboxOffset: {x: 2, y: 0.2}
+  hitboxSize: {x: 3.2, y: 3}
+  hitstun: 0.6
+  blockstun: 0.3
+  knockback: 6
+  kind: 0
+  cooldown: 0
+  charges: 1
+  superCost: 100
+  hitCount: 2
+  armorHits: 0
+  destroysProjectiles: 0
+  dashDistance: 0
+  stopDashOnHit: 0
+  activeEffectFrames: []
+  activeEffectGrow: 1
+  waveFrames: []
+  auraFrames:
+  - {fileID: 21300000, guid: e7bd51d47d5f4503b24e088a3a7b0330, type: 3}
+  - {fileID: 21300000, guid: 388bd0cac984441fa61c4caa620f6636, type: 3}
+  - {fileID: 21300000, guid: 3a44e05b034942b1ae76387d081effb7, type: 3}
+  - {fileID: 21300000, guid: 3d7c3ff2f5244593bd15bd54e6753430, type: 3}
+  - {fileID: 21300000, guid: 8fcd7aca328c441381be54784b26f53b, type: 3}
+  - {fileID: 21300000, guid: 4a16b30a55e7437a878c87e4c401e5f8, type: 3}
+  - {fileID: 21300000, guid: de79c3933f574dfd8c96a8cfef4b48cb, type: 3}
+  - {fileID: 21300000, guid: 7d017b45fdcc45dbbd4a2989942d3787, type: 3}
+  - {fileID: 21300000, guid: f9cfa36f79ca4b16af85b32a63dafb3d, type: 3}
+  - {fileID: 21300000, guid: 89163f3a6fe048ddaddf713983303e98, type: 3}
+  - {fileID: 21300000, guid: cca41308dd7544a8aad48df1c6f3b955, type: 3}
+  - {fileID: 21300000, guid: 2ade8e33fc0647ed89e71cfa2a6565c5, type: 3}
+  auraScale: 2.2
+  hitEffectOverride: {fileID: 0}
+  impactOffset: {x: 0, y: 0}
+  invisibleDuringActive: 0
+  ghostFrames: []
+  scatterImpacts: 0
+  finalHitDamage: 100
+  finalHitEffect: {fileID: 11400000, guid: 9b34dd9c6434ec246aa14c564f8f9a54, type: 2}
+  finalHitShake: 0.45
+  counterAttack: {fileID: 0}
+  teleportBehindDistance: 0
+  teleportEffect: {fileID: 0}
+  pullToDistance: 0
+  stretchSegment: {fileID: 0}
+  stretchTip: {fileID: 0}
+  projectileFrames: []
+  projectileSpeed: 9
+  projectileHeight: 0.9
+  projectileFramesPerSecond: 12
+  projectileCount: 1
+  projectileSpreadAngle: 0
+  projectileSpin: 0
+  projectileWobble: 1
+  swingSound: {fileID: 0}
+  hitSound: {fileID: 0}

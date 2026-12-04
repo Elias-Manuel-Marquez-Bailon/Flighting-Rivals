@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e55e4a5cb1b5e9460b3897e7178805f3, type: 3}
+  m_Name: Sinodal_Especial
+  m_EditorClassIdentifier: Assembly-CSharp::FightingRivals.Data.AttackData
+  attackName: "Lluvia de Ex\xE1menes"
+  damage: 40
+  farDamage: 0
+  fullDamageDistance: 2
+  startup: 0.2
+  active: 0.05
+  recovery: 0.26666668
+  hitboxOffset: {x: 1.4, y: 0.9}
+  hitboxSize: {x: 0.6, y: 0.6}
+  hitstun: 0.3
+  blockstun: 0.15
+  knockback: 2
+  kind: 1
+  cooldown: 3
+  charges: 1
+  superCost: 0
+  hitCount: 1
+  armorHits: 0
+  destroysProjectiles: 0
+  dashDistance: 0
+  stopDashOnHit: 0
+  activeEffectFrames: []
+  activeEffectGrow: 1
+  waveFrames: []
+  auraFrames: []
+  auraScale: 1
+  hitEffectOverride: {fileID: 0}
+  impactOffset: {x: 0, y: 0}
+  invisibleDuringActive: 0
+  ghostFrames: []
+  scatterImpacts: 0
+  finalHitDamage: 0
+  finalHitEffect: {fileID: 0}
+  finalHitShake: 0
+  counterAttack: {fileID: 0}
+  teleportBehindDistance: 0
+  teleportEffect: {fileID: 0}
+  pullToDistance: 0
+  stretchSegment: {fileID: 0}
+  stretchTip: {fileID: 0}
+  projectileFrames:
+  - {fileID: 21300000, guid: 6cfc2fc888c74f49a9a0ea1e85fca084, type: 3}
+  - {fileID: 21300000, guid: ba749a66fa3345dd92cb48b598c2aa99, type: 3}
+  - {fileID: 21300000, guid: d69149bc99644c848c50ee3030a83551, type: 3}
+  - {fileID: 21300000, guid: 035b86e78fbe493ca759c7268be1538d, type: 3}
+  projectileSpeed: 8
+  projectileHeight: 0.6
+  projectileFramesPerSecond: 10
+  projectileCount: 3
+  projectileSpreadAngle: 9
+  projectileSpin: 360
+  projectileWobble: 0
+  swingSound: {fileID: 0}
+  hitSound: {fileID: 0}

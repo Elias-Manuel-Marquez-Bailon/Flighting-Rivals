@@ -56,10 +56,20 @@ namespace FightingRivals.EditorTools
         {
             var scenes = EditorBuildSettings.scenes;
 
-            if (scenes.Length != 2)
+            if (scenes.Length != 4)
             {
-                errors.Add("Build Settings debe contener exactamente dos escenas.");
+                errors.Add("Build Settings debe contener cuatro escenas (MainMenu, FightScene, MapScene, SelectScene).");
                 return;
+            }
+
+            if (scenes[2].path != GameSceneBuilder.MapScenePath || !scenes[2].enabled)
+            {
+                errors.Add("MapScene.unity debe ser la tercera escena habilitada.");
+            }
+
+            if (scenes[3].path != GameSceneBuilder.SelectScenePath || !scenes[3].enabled)
+            {
+                errors.Add("SelectScene.unity debe ser la cuarta escena habilitada.");
             }
 
             if (scenes[0].path != GameSceneBuilder.MainMenuPath || !scenes[0].enabled)
